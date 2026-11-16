@@ -36,6 +36,7 @@
     "check:deps": "npx expo install --check",
     "test:e2e:web": "npx --yes --package=playwright@1.56.1 --package=tsx --package=axe-core@4.10.3 -- tsx scripts/test-web-routing-e2e.ts",
     "check:a11y:contrast": "node scripts/check-accessibility-contrast.cjs",
+    "check:docs": "node scripts/check-docs-consistency.cjs",
     "delete": "git branch --list \"feat/spec*\" | xargs -r git branch -D",
     "exclusive-committs": "git log --reverse --oneline origin/main..origin/[nome da branch]",
     "push-in-other-branch": "git push origin [branch auxiliar]:[branch de trabalho] --force-with-lease"
