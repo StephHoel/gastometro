@@ -1,6 +1,6 @@
 # Gastômetro
 
-[![Release](https://img.shields.io/badge/Release-v1.12.0-blue)](docs/CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v1.13.0-blue)](docs/CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/active/05-testes-automatizados.md)
 [![Coverage](https://img.shields.io/badge/Coverage-93.38%25-brightgreen)](docs/coverages/)
 
@@ -37,15 +37,15 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 
 ## Stack
 
-- Expo 56.
-- React Native 0.85.
-- React 19.
-- TypeScript com modo estrito.
+- Expo SDK 58 (`expo ~58.0.25`).
+- React Native 0.88.1.
+- React 19.3.0.
+- TypeScript ~6.0.3 com modo estrito.
 - Expo Router para rotas.
 - NativeWind/Tailwind para estilos.
 - Zustand para estado global.
 - AsyncStorage para persistência local.
-- Node 24 conforme `.nvmrc`.
+- Node 24 conforme `.nvmrc` e npm 11.
 
 O foco atual da plataforma é Android. A versão web compatível com GitHub Pages já está disponível com limitações documentadas.
 
@@ -55,11 +55,14 @@ Compatibilidade atual de plataforma:
 - Build Android local e preview priorizam arquitetura `arm64-v8a` para reduzir tamanho de artefato.
 - Build de produção Android usa AAB (`app-bundle`) para distribuição mais eficiente.
 
+## Em implementação (aguardando validação dos PRs)
+
+- [Consistência e validação da documentação técnica](docs/specs/active/22-consistencia-documentacao-tecnica.md)
+
 ## Funcionalidades planejadas
 
 As funcionalidades planejadas são documentadas em mini-specs dentro de [`docs/specs/planned/`](docs/specs/planned/):
 
-- [Consistência e validação da documentação técnica](docs/specs/planned/22-consistencia-documentacao-tecnica.md)
 - [Feedback com toast e disparo de lembretes na web](docs/specs/planned/23-feedback-toast-e-lembretes-web.md)
 
 ### Comparação de preços
@@ -124,6 +127,8 @@ npm run build:local:eas
 npm run check:ts
 npm run check:biome
 npm run check:expo
+npm run check:docs
+npm run check:a11y:contrast
 npm run deps:audit
 ```
 
