@@ -37,23 +37,34 @@ export function Form({ data = undefined, buttonTitle, children }: FormProps<Prod
 
   useInitAlert(alertRef)
 
+  function showValidationError(message: string, field: keyof ProductFormData): void {
+    AlertService.ok(ERROR.alert_title, message, () => {
+      setTimeout(() => setFocus(field), 0)
+    })
+  }
+
   function onSubmit(formData: ProductFormData): void {
     Keyboard.dismiss()
 
     const trimmedItem = formData.item.trim()
 
     if (trimmedItem === "") {
-      AlertService.ok(ERROR.alert_title, ERROR.required_fields)
+      showValidationError(ERROR.required_fields, "item")
       return
     }
 
-    if (HasNegativeSignal(formData.qtt) || HasNegativeSignal(formData.price)) {
-      AlertService.ok(ERROR.alert_title, ERROR.negative_value)
+    if (HasNegativeSignal(formData.qtt)) {
+      showValidationError(ERROR.negative_value, "qtt")
+      return
+    }
+
+    if (HasNegativeSignal(formData.price)) {
+      showValidationError(ERROR.negative_value, "price")
       return
     }
 
     if (ProductService.isDuplicateItem(trimmedItem, cartStore.products, data?.id)) {
-      AlertService.ok(ERROR.alert_title, ERROR.duplicate_item)
+      showValidationError(ERROR.duplicate_item, "item")
       return
     }
 
@@ -116,7 +127,7 @@ export function Form({ data = undefined, buttonTitle, children }: FormProps<Prod
         onSubmit={() => handleSubmit(onSubmit)()}
       />
 
-      <Button onPress={() => handleSubmit(onSubmit)()}>
+      <Button onPress={() => handleSubmit(onSubmit)()} accessibilityLabel={data ? "Salvar alterações do produto " + data.item : "Adicionar produto à lista"}>
         <Button.Icon>{children}</Button.Icon>
         <Button.Text>{buttonTitle}</Button.Text>
       </Button>

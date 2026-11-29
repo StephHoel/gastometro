@@ -1,6 +1,6 @@
 # Gastômetro
 
-[![Release](https://img.shields.io/badge/Release-v1.11.0-blue)](docs/CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v1.12.0-blue)](docs/CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/active/05-testes-automatizados.md)
 [![Coverage](https://img.shields.io/badge/Coverage-93.38%25-brightgreen)](docs/coverages/)
 
@@ -33,6 +33,7 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 - Sincroniza lembretes de forma idempotente, sem reagendar notificações válidas após alterações nos produtos.
 - Valida e migra dados locais do carrinho e dos lembretes, preservando cópias de recuperação antes de reparos e informando o usuário sobre ocorrências.
 - Exporta e restaura backup JSON versionado com listas, produtos, lembretes, contas e comparações de preços, por substituição ou mesclagem com resolução explícita de conflitos.
+- Inclui rótulos e estados acessíveis nos principais controles, suíte unitária dedicada com testes de interação assistiva separados dos testes funcionais, auditoria axe-core WCAG A/AA inclusive com diálogos abertos e filtros de lembretes, diálogos web com nome acessível e estado modal, navegação E2E por teclado, verificação do indicador de foco e de controles sem corte horizontal com zoom de 200% e inventário automatizado de contraste WCAG AA. A validação manual com TalkBack, leitor de tela, teclado e ampliação foi concluída.
 
 ## Stack
 
@@ -58,7 +59,6 @@ Compatibilidade atual de plataforma:
 
 As funcionalidades planejadas são documentadas em mini-specs dentro de [`docs/specs/planned/`](docs/specs/planned/):
 
-- [Acessibilidade e usabilidade assistiva](docs/specs/planned/21-acessibilidade-e-usabilidade-assistiva.md)
 - [Consistência e validação da documentação técnica](docs/specs/planned/22-consistencia-documentacao-tecnica.md)
 - [Feedback com toast e disparo de lembretes na web](docs/specs/planned/23-feedback-toast-e-lembretes-web.md)
 
@@ -73,12 +73,15 @@ Funcionalidades concluídas recentemente:
 - Sincronização idempotente de lembretes, com preservação de notificações válidas, reconciliação granular e limpeza resiliente de órfãos (mini-spec 18 em `docs/specs/done/`).
 - Integridade e migração versionada dos dados locais, com validação, recuperação segura e proteção contra sobrescrita de dados inválidos ou de versões futuras (mini-spec 19 em `docs/specs/done/`).
 - Backup e restauração local em JSON v2, abrangendo listas, lembretes, contas e comparação de preços, com migração v1, mesclagem com conflitos e rollback coordenado (mini-spec 20 em `docs/specs/done/`).
+- Acessibilidade e usabilidade assistiva, com rótulos e estados acessíveis, testes dedicados, auditoria axe-core, navegação por teclado, zoom de 200%, contraste e validação manual concluída (mini-spec 21 em `docs/specs/done/`).
 
 - Compatibilidade web com GitHub Pages (mini-spec 08 em `docs/specs/done/`).
 - Múltiplas listas com gerenciamento dedicado (mini-spec 09 em `docs/specs/done/`).
 - Notificações e lembretes locais (mini-spec 10 em `docs/specs/done/`).
 - Service Worker para funcionamento offline em web (mini-spec 13 em `docs/specs/done/`).
 - Refatoração de formulários para `react-hook-form` (mini-spec 16 em `docs/specs/done/`).
+
+Consulte também o [guia de acessibilidade](docs/ACCESSIBILITY.md) para os critérios e a validação manual.
 
 Antes de implementar uma feature maior, consulte o [`docs/SPEC.md`](docs/SPEC.md) e a mini-spec correspondente.
 

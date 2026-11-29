@@ -37,6 +37,7 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 - [Sincronização eficiente de lembretes](./done/18-sincronizacao-eficiente-de-lembretes.md)
 - [Integridade e migração de dados locais](./done/19-integridade-e-migracao-de-dados-locais.md)
 - [Backup e restauração local](./done/20-backup-e-restauracao-local.md)
+- [Acessibilidade e usabilidade assistiva](./done/21-acessibilidade-usabilidade-assistiva.md)
 
 ### Ativas/Em andamento
 
@@ -44,6 +45,5 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 
 ### Planejadas (ordem de prioridade)
 
-1. [Acessibilidade e usabilidade assistiva](./planned/21-acessibilidade-e-usabilidade-assistiva.md)
-2. [Consistência e validação da documentação técnica](./planned/22-consistencia-documentacao-tecnica.md)
-3. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)
+1. [Consistência e validação da documentação técnica](./planned/22-consistencia-documentacao-tecnica.md)
+2. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)

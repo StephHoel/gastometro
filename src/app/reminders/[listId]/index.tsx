@@ -3,7 +3,7 @@ import type { CustomAlertRef } from '@/interfaces/CustomAlertRef'
 import { useInitAlert } from '@/hooks/useInitAlert'
 import { useRouter } from 'expo-router'
 import React, { useMemo, useRef } from 'react'
-import { FlatList, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { useCartStore } from '@/stores/CartStore'
 import { useReminderStore } from '@/stores/ReminderStore'
 import { REMINDERS } from '@/constants/text/reminders'
@@ -32,30 +32,32 @@ export default function ListReminders() {
     <Page alertRef={alertRef}>
       {!list && (
         <View className="px-4 py-6 gap-4">
-          <TextWhite className='text-center'>{REMINDERS.invalid_list}</TextWhite>
+          <TextWhite accessibilityLiveRegion="assertive" className='text-center'>{REMINDERS.invalid_list}</TextWhite>
           <TouchableOpacity
-            className="bg-lime-400 rounded-lg px-3 py-2 self-start"
+            className="min-h-11 bg-lime-400 rounded-lg px-3 py-2 self-start justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
+            accessibilityRole="button"
+            accessibilityLabel="Voltar para as listas"
             onPress={() => router.push(ROUTES.List.Index)}
           >
-            <TextWhite className="text-black">{REMINDERS.back_to_lists}</TextWhite>
+            <Text className="text-black">{REMINDERS.back_to_lists}</Text>
           </TouchableOpacity>
         </View>
       )}
 
       {list && (<>
-        <TextWhite className="py-2 text-lg font-bold text-center">{REMINDERS.list_title(list.name)}</TextWhite>
+        <TextWhite accessibilityRole="header" className="py-2 text-lg font-bold text-center">{REMINDERS.list_title(list.name)}</TextWhite>
 
         <FlatList
           data={reminders}
           keyExtractor={(item) => item.id}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
           ListEmptyComponent={
-            <TextWhite className="text-slate-400 mt-2 text-center">{REMINDERS.empty_list}</TextWhite>
+            <TextWhite accessibilityLiveRegion="polite" className="text-slate-400 mt-2 text-center">{REMINDERS.empty_list}</TextWhite>
           }
           renderItem={({ item }) => <ReminderItem item={item} alertRef={alertRef} />}
         />
 
-        <Add action={() => router.push(ROUTES.Reminder.New(listId))} />
+        <Add action={() => router.push(ROUTES.Reminder.New(listId))} accessibilityLabel={"Adicionar lembrete para " + list.name} />
       </>)}
     </Page>
   )
