@@ -117,6 +117,27 @@ test('detecta versão mínima do npm divergente', () => {
   })
 })
 
+test('detecta versão do aplicativo divergente no app.config.js', () => {
+  withFixture((root) => {
+    fs.writeFileSync(path.join(root, 'app.config.js'), "export default { expo: { version: '0.9.0' } }")
+    const result = run(root)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /app.config.js version/)
+  })
+})
+
+test('detecta dependência resolvida divergente no lockfile', () => {
+  withFixture((root) => {
+    const lockPath = path.join(root, 'package-lock.json')
+    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'))
+    lock.packages['node_modules/react-native'].version = '0.87.0'
+    fs.writeFileSync(lockPath, JSON.stringify(lock))
+    const result = run(root)
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /package-lock.json React Native/)
+  })
+})
+
 test('rejeita badge estático de cobertura', () => {
   withFixture((root) => {
     const readme = path.join(root, 'README.md')
