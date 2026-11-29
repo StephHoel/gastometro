@@ -19,7 +19,12 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(screen.getByText('Remover conta').props.accessibilityRole).toBe('header')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityRole).toBe('alert')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityLiveRegion).toBe('assertive')
-    expect(screen.getByTestId('custom-alert-dialog').props.role).toBe('dialog')
+    const dialog = screen.getByTestId('custom-alert-dialog')
+    expect(dialog.props.accessibilityLabel).toBe('Remover conta')
+    expect(dialog.props.role).toBe('dialog')
+    expect(dialog.props['aria-modal']).toBe('true')
+    expect(dialog.props['aria-label']).toBe('Remover conta')
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 
   it('oferece ações com nomes claros e executa confirmação uma única vez', async () => {
@@ -112,8 +117,11 @@ describe('Acessibilidade de alertas e diálogos', () => {
       })
     })
 
-    const dialog = screen.getByTestId('custom-alert-content')
-    await act(() => dialog.props.onKeyDown({ nativeEvent: { key: 'Escape' }, preventDefault: jest.fn() }))
+    const dialog = screen.getByTestId('custom-alert-dialog')
+    const preventDefault = jest.fn()
+
+    await act(() => dialog.props.onKeyDown({ nativeEvent: { key: 'Escape' }, preventDefault }))
+    expect(preventDefault).toHaveBeenCalledTimes(1)
     expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
   })
 

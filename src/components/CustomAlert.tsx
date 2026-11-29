@@ -106,6 +106,7 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
       visible={isVisible}
       onShow={focusDialog}
       onRequestClose={internalHideAlert}
+      accessibilityLabel={title}
     >
       <Pressable
         accessible={false}
@@ -123,8 +124,8 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
             'aria-label': title,
             onKeyDown: handleDialogKeyDown,
             tabIndex: -1,
+            testID: 'custom-alert-dialog',
           } as any)}
-          testID="custom-alert-dialog"
           className="p-5 bg-slate-700 rounded-lg items-center"
           style={{ width: alertWidth }}
         >

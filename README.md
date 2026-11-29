@@ -33,7 +33,7 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 - Sincroniza lembretes de forma idempotente, sem reagendar notificações válidas após alterações nos produtos.
 - Valida e migra dados locais do carrinho e dos lembretes, preservando cópias de recuperação antes de reparos e informando o usuário sobre ocorrências.
 - Exporta e restaura backup JSON versionado com listas, produtos, lembretes, contas e comparações de preços, por substituição ou mesclagem com resolução explícita de conflitos.
-- Inclui rótulos e estados acessíveis nos principais controles, suíte unitária dedicada com testes de interação assistiva separados dos testes funcionais, auditoria axe-core WCAG A/AA inclusive com diálogos abertos, navegação E2E por teclado, verificação de controles sem corte horizontal com zoom de 200% e inventário automatizado de contraste WCAG AA. A validação manual com TalkBack e leitor de tela permanece pendente.
+- Inclui rótulos e estados acessíveis nos principais controles, suíte unitária dedicada com testes de interação assistiva separados dos testes funcionais, auditoria axe-core WCAG A/AA inclusive com diálogos abertos e filtros de lembretes, diálogos web com nome acessível e estado modal, navegação E2E por teclado, verificação do indicador de foco e de controles sem corte horizontal com zoom de 200% e inventário automatizado de contraste WCAG AA. A validação manual com TalkBack e leitor de tela permanece pendente.
 
 ## Stack
 

@@ -38,12 +38,13 @@ O comando:
 - A rota /calculator abre diretamente, sem navegação prévia.
 - Atualizar a página em /calculator preserva a tela e a URL.
 - Navegar pela interface permite alternar entre início, listas e calculadora; voltar/avançar do navegador valida o histórico entre início e calculadora.
-- A calculadora pode ser percorrida com Tab e Shift+Tab, respeita a ordem de foco entre preço, quantidade e ações e exibe indicador de foco visível.
+- A calculadora pode ser percorrida com Tab e Shift+Tab, respeita a ordem de foco entre preço, quantidade e ações e exibe indicador de foco visível, validando largura, estilo e cor não transparente do contorno.
 - A tela da calculadora permanece utilizável com ampliação de 200% e viewport reduzido, mantendo os controles de ação disponíveis.
 - A auditoria axe-core executa WCAG 2.0/2.1 A e AA na tela inicial, calculadora, listas, contas, central de lembretes e comparação de preços; também verifica formulários e diálogos de validação/remoção enquanto estão abertos.
 - Nas telas de listas, contas, lembretes e comparação, a navegação E2E verifica foco por teclado, avanço com Tab e retorno com Shift+Tab ao controle anterior, dimensões visíveis dos controles, alvos de ícone/checkbox com pelo menos 44 × 44 px e ausência de corte horizontal dos controles interativos após a rolagem em zoom de 200%.
 - Um cenário dedicado abre o formulário de contas, aciona e audita o alerta de validação, cria listas, abre o diálogo de remoção e audita o conteúdo modal e a tela após o fechamento.
-- O gerenciamento de listas é percorrido por teclado: criação, seleção, renomeação, cancelamento da remoção por Escape, retorno do foco ao acionador e confirmação da remoção por Enter.
+- O gerenciamento de listas é percorrido por teclado: criação, seleção, renomeação, cancelamento da remoção por Escape, retorno do foco ao acionador e confirmação da remoção por Enter. O `Modal` externo é o único elemento com papel semântico `dialog`, expõe nome acessível e `aria-modal="true"`, e o E2E falha se houver mais de um diálogo na árvore de acessibilidade.
+- A auditoria axe-core também é executada após cada filtro da central de lembretes, verificando os estados ativos, desativados e vencidos.
 - O fluxo de contas cria e edita uma conta por teclado e alterna seu estado de pagamento com Espaço. O cenário específico de pagamento também verifica a alternância nos dois sentidos.
 - Uma rota inexistente recebe a resposta 404 do servidor estático, executa o redirecionamento de `404.html`, restaura o caminho original e exibe a tela própria `Página não encontrada`.
 - O fluxo de comparação cadastra quatro lugares e um item com preços empatados, confere os destaques de menor e maior oferta e a diferença percentual, verifica a chave `gastometro-price-comparisons` no armazenamento local e recarrega a página para confirmar a persistência.\n- O fluxo de backup prepara dados sintéticos não vazios nas seis coleções (listas, produtos, lembretes, contas, locais e comparações), incluindo referências entre lembrete/lista/produto e preço/local. Exporta o JSON v2 e verifica IDs, valores e referências no conteúdo do arquivo.

@@ -25,6 +25,7 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - Contraste de texto, ícones e estados interativos deve atender ao nível AA aplicável da WCAG.
 - Áreas de toque devem ser dimensionadas para interação confortável, especialmente em ações frequentes na lista.
 - Alertas e erros devem ser anunciados sem exigir que o usuário descubra visualmente a mensagem.
+- Diálogos web devem expor papel `dialog`, nome acessível contextual e estado modal para a árvore de acessibilidade do navegador.
 
 ## Telas e componentes afetados
 
@@ -88,7 +89,9 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - Os testes dedicados verificam interações, incluindo alternância de pagamento, criação/seleção/renomeação/remoção confirmada de listas, ordenação de comparação, filtros vazios anunciados por região viva, ações de teclado em campos, bloqueio de botões desabilitados e cancelamento de diálogos.
 - A suíte E2E web verifica avanço de foco com Tab e retorno com Shift+Tab nas telas principais, limites horizontais dos controles interativos após rolagem com zoom de 200%, dimensões mínimas de alvos, foco visível e axe-core. Também percorre por teclado a criação, seleção, renomeação e remoção de listas, além da criação, edição e alternância de pagamento de contas. Nos diálogos, valida foco inicial, contenção bidirecional de Tab/Shift+Tab, ativação de cancelamento pelo teclado e retorno ao acionador. Também verifica alternância de pagamento e ordenação por teclado.
 - O inventário de contraste cobre explicitamente combinações de texto, filtros, ações, ícones, estados selecionados e foco; o contorno de foco web e o filtro selecionado usam lime-300 para manter contraste mínimo de 3:1 sobre fundos escuros. O inventário não representa inspeção automática de todos os estilos em runtime.
-- A suíte E2E web usa axe-core para auditar critérios WCAG 2.0/2.1 A e AA nas telas principais, além de cobrir navegação por teclado, foco e ampliação de 200%.
+- A suíte E2E web usa axe-core para auditar critérios WCAG 2.0/2.1 A e AA nas telas principais e após cada filtro de lembretes, além de cobrir navegação por teclado, foco e ampliação de 200%.
+- O contêiner externo do `Modal` de confirmação expõe papel `dialog`, `aria-modal="true"` e nome acessível derivado do título. O conteúdo interno não declara um segundo papel `dialog`, evitando duplicidade na árvore de acessibilidade. Testes unitários verificam as propriedades do `Modal` e o E2E confirma a existência de exatamente um diálogo nomeado no DOM web.
+- O E2E valida o indicador de foco por largura, estilo e cor não transparente, além da disponibilidade dos controles em ampliação de 200%.
 - A verificação manual com TalkBack e leitor de tela permanece obrigatória e pendente até execução documentada em dispositivos e tecnologias assistivas reais.
 
 ## Matriz de rastreabilidade da cobertura assistiva

@@ -339,10 +339,13 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
       "Tab deve mover o foco para a ação de calcular",
     )
 
-    const outlineWidth = await page.evaluate(() =>
-      window.getComputedStyle(document.activeElement as Element).outlineWidth
-    )
-    assert.notEqual(outlineWidth, "0px", "O controle focado deve exibir indicador visual")
+    const focusIndicator = await page.evaluate(() => {
+      const style = window.getComputedStyle(document.activeElement as Element)
+      return { width: style.outlineWidth, style: style.outlineStyle, color: style.outlineColor }
+    })
+    assert.notEqual(focusIndicator.width, "0px", "O controle focado deve exibir indicador visual")
+    assert.notEqual(focusIndicator.style, "none", "O indicador de foco deve ter contorno visível")
+    assert.notEqual(focusIndicator.color, "rgba(0, 0, 0, 0)", "O indicador de foco não pode ser transparente")
 
     await page.keyboard.press("Enter")
     await page.getByText(/Preço por Unidade:\s*R\$\s*5,00/).waitFor()
@@ -530,8 +533,9 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.waitForTimeout(600)
     await auditWebAccessibility(page)
 
-    const dialog = page.getByRole("dialog")
+    const dialog = page.getByRole("dialog", { name: "Remover lista" })
     await dialog.waitFor()
+    assert.equal(await page.getByRole("dialog").count(), 1, "A árvore de acessibilidade deve expor um único diálogo")
     const dialogButtons = dialog.getByRole("button")
     assert.equal(await dialogButtons.count(), 2, "O diálogo de remoção deve expor confirmação e cancelamento")
     const confirmAction = dialogButtons.nth(0)
@@ -607,6 +611,9 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.keyboard.press("Enter")
     const dialog = page.getByRole("dialog")
     await dialog.waitFor()
+    assert.equal(await dialog.count(), 1, "A página deve expor exatamente um diálogo")
+    assert.equal(await dialog.getAttribute("aria-modal"), "true", "O diálogo deve declarar modalidade")
+    assert.equal(await dialog.getAttribute("aria-label"), "Remover lista", "O diálogo deve expor título acessível")
     await page.keyboard.press("Escape")
     await dialog.waitFor({ state: "detached" })
     await page.waitForFunction(
@@ -617,6 +624,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await removeButton.focus()
     await page.keyboard.press("Enter")
     await dialog.waitFor()
+    assert.equal(await dialog.getAttribute("aria-modal"), "true", "O diálogo confirmado deve permanecer modal")
     await page.keyboard.press("Enter")
     await page.getByRole("button", { name: "Remover lista Lista teclado renomeada" }).waitFor({ state: "detached" })
     await auditWebAccessibility(page)
@@ -678,10 +686,12 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor()
     await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()
     await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor({ state: "detached" })
+    await auditWebAccessibility(page)
 
     await activateFilter("Desativados")
     await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor()
     await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor({ state: "detached" })
+    await auditWebAccessibility(page)
 
     await activateFilter("Vencidos")
     await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()

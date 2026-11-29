@@ -118,7 +118,7 @@ jobs:
   web-routing-e2e:
     name: Roteamento web SPA
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
