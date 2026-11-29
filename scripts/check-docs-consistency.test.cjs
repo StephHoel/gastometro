@@ -62,7 +62,7 @@ function fixture() {
     '## Implementadas',
     '- [Primeira](./done/01-primeira.md)',
     '## Ativas',
-    '- [Segunda](./active/02-segunda.md)',
+    '- [Segunda](./active/05-testes-automatizados.md)',
     '## Planejadas',
     '- [Terceira](./planned/03-terceira.md)',
   ].join('\n'))
