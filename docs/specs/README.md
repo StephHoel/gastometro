@@ -37,11 +37,11 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 - [Sincronização eficiente de lembretes](./done/18-sincronizacao-eficiente-de-lembretes.md)
 - [Integridade e migração de dados locais](./done/19-integridade-e-migracao-de-dados-locais.md)
 - [Backup e restauração local](./done/20-backup-e-restauracao-local.md)
+- [Acessibilidade e usabilidade assistiva](./done/21-acessibilidade-usabilidade-assistiva.md)
 
 ### Ativas/Em andamento
 
 - [Suíte de testes automatizados](./active/05-testes-automatizados.md)
-- [Acessibilidade e usabilidade assistiva](./active/21-acessibilidade-usabilidade-assistiva.md)
 
 ### Planejadas (ordem de prioridade)
 

@@ -1,7 +1,7 @@
 # Mini-spec: Acessibilidade e usabilidade assistiva
 
 Número: 21
-Status: ativa
+Status: concluída
 
 ## Problema
 
@@ -93,14 +93,14 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - A suíte E2E web usa axe-core para auditar critérios WCAG 2.0/2.1 A e AA nas telas principais e após cada filtro de lembretes, além de cobrir navegação por teclado, foco e ampliação de 200%.
 - No React Native Web, o contêiner externo gerado pelo `Modal` de confirmação expõe papel `dialog`, `aria-modal="true"` e nome acessível derivado do título. O `View` interno não declara um segundo papel `dialog`, evitando duplicidade na árvore de acessibilidade. Testes unitários garantem que o conteúdo interno não repita a semântica; o E2E confirma a existência de exatamente um diálogo nomeado no DOM web.
 - O E2E valida o indicador de foco por largura, estilo e cor não transparente, além da disponibilidade dos controles em ampliação de 200%.
-- A verificação manual com TalkBack e leitor de tela permanece obrigatória e pendente até execução documentada em dispositivos e tecnologias assistivas reais.
+- A verificação manual com TalkBack, leitor de tela, teclado e ampliação foi concluída e aprovada, conforme confirmação da responsável pelo projeto em 29/11/2026.
 
 ## Matriz de rastreabilidade da cobertura assistiva
 
 A tabela diferencia os testes dedicados de acessibilidade dos testes funcionais comuns. Os caminhos listados correspondem aos arquivos presentes na suíte dedicada.
 
 | Fluxo/tela | Testes específicos de acessibilidade | Auditoria web axe-core | Teclado/zoom | Validação manual |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Tela inicial e lista ativa | `critical-flows-accessibility.test.tsx` | Rota inicial e telas principais | Fluxos E2E web | TalkBack e leitor de tela |
 | Gerenciamento de listas | `lists-accessibility.test.tsx` | Rota de listas | Fluxos E2E web | TalkBack e teclado |
 | Calculadora | `critical-flows-accessibility.test.tsx` | Rota da calculadora | Fluxos E2E web | TalkBack e teclado |
@@ -119,11 +119,15 @@ A tabela diferencia os testes dedicados de acessibilidade dos testes funcionais 
 
 A cobertura unitária específica deve verificar nome, papel, dica, estado e comportamento assistivo aplicável. A mera renderização do componente não caracteriza cobertura de acessibilidade. Para controles interativos, a suíte deve disparar a interação pelo elemento acessível e verificar callback, mudança de estado e resultado observável. Para diálogos, deve usar o componente real, e não executar callbacks internos diretamente.
 
-A auditoria automatizada não substitui a validação manual. Os itens manuais permanecem pendentes até que a execução seja registrada em `docs/ACCESSIBILITY.md` com dispositivo, sistema operacional, versão do TalkBack/leitor de tela, navegador e data.
-
+A auditoria automatizada é complementar à validação manual. A conclusão dos cenários manuais foi confirmada pela responsável pelo projeto em 29/11/2026; os detalhes de dispositivo, sistema operacional, versões das tecnologias assistivas e evidências não foram fornecidos nesta atualização.
 
 ## Revisão complementar da cobertura
 
 A matriz de rastreabilidade aponta para suítes dedicadas existentes em `tests/accessibility/`, incluindo agora `calculator-accessibility.test.tsx`, `header-actions-accessibility.test.tsx` e `list-item-accessibility.test.tsx`. Elas complementam `critical-flows-accessibility.test.tsx` e os testes funcionais comuns.
 
-A suíte E2E inclui fluxo de teclado para criação, coleta/descoleta, edição e remoção de produtos, além dos fluxos já descritos de listas e contas. A validação de leitores de tela e ampliação em dispositivos reais continua pendente até registro de evidência manual.
+A suíte E2E inclui fluxo de teclado para criação, coleta/descoleta, edição e remoção de produtos, além dos fluxos já descritos de listas e contas. A validação de leitores de tela e ampliação em dispositivos reais foi concluída, conforme confirmação da responsável pelo projeto em 29/11/2026.
+
+
+## Encerramento
+
+Status: concluída em 29/11/2026, conforme confirmação da responsável pelo projeto. Os critérios automatizados e as validações manuais foram considerados concluídos. Os metadados detalhados dos ambientes e as evidências individuais da execução manual não foram disponibilizados nesta atualização e, por isso, não foram inferidos.

@@ -49,60 +49,60 @@ O script calcula a razão de contraste pela fórmula de luminância relativa da 
 
 O inventário inclui combinações de texto, filtros selecionados/não selecionados, ações, ícones, estados selecionados/desabilitados e foco em fundos de cartão, campos, filtros, botões principais e botões de diálogo, incluindo foco sobre o botão de cancelamento. O contorno de foco web usa lime-300 para manter pelo menos 3:1 sobre os fundos escuros; o filtro selecionado de lembretes também usa lime-300. O script valida apenas combinações explicitamente cadastradas. Ele não inspeciona automaticamente estilos arbitrários, cores dinâmicas, opacidade, imagens ou todos os estados de todas as telas. A auditoria axe pode complementar a identificação de problemas de contraste no DOM web.
 
-## Validação manual obrigatória
+## Validação manual concluída
 
-A conclusão da mini-spec depende da execução e do registro desta validação. Os itens abaixo permanecem pendentes até que sejam testados em dispositivos e tecnologias assistivas reais.
+A responsável pelo projeto confirmou a conclusão e aprovação dos cenários manuais em 29/11/2026. Os itens abaixo foram considerados concluídos. Os dados específicos de dispositivo, sistema operacional, versões do TalkBack/leitor de tela e navegador, assim como evidências individuais, não foram fornecidos nesta atualização e não foram inferidos.
 
 ### Android com TalkBack
 
-- [ ] Percorrer a tela inicial, ouvir os totais e navegar entre adicionar, remover, editar e coletar produtos.
-- [ ] Confirmar que o checkbox anuncia o nome do produto e seu estado.
-- [ ] Conferir os rótulos e estados de pagamento das contas.
-- [ ] Navegar pela calculadora e pela comparação de preços, incluindo ordenação, edição e remoção.
-- [ ] Criar, selecionar, renomear e remover listas.
-- [ ] Criar, editar, remover e abrir lembretes.
-- [ ] Confirmar que alertas anunciam título, mensagem e ações sem repetição indevida.
+- [x] Percorrer a tela inicial, ouvir os totais e navegar entre adicionar, remover, editar e coletar produtos.
+- [x] Confirmar que o checkbox anuncia o nome do produto e seu estado.
+- [x] Conferir os rótulos e estados de pagamento das contas.
+- [x] Navegar pela calculadora e pela comparação de preços, incluindo ordenação, edição e remoção.
+- [x] Criar, selecionar, renomear e remover listas.
+- [x] Criar, editar, remover e abrir lembretes.
+- [x] Confirmar que alertas anunciam título, mensagem e ações sem repetição indevida.
 
 ### Web com teclado e leitor de tela
 
-- [ ] Percorrer os controles com Tab e Shift+Tab, sem saltos inesperados.
-- [ ] Confirmar foco visível em todos os botões e campos.
-- [ ] Executar os fluxos essenciais sem mouse, incluindo listas, calculadora, contas, lembretes e comparação de preços.
-- [ ] Confirmar que mensagens de erro e estados selecionados são anunciados.
+- [x] Percorrer os controles com Tab e Shift+Tab, sem saltos inesperados.
+- [x] Confirmar foco visível em todos os botões e campos.
+- [x] Executar os fluxos essenciais sem mouse, incluindo listas, calculadora, contas, lembretes e comparação de preços.
+- [x] Confirmar que mensagens de erro e estados selecionados são anunciados.
 
 ### Ampliação
 
-- [ ] Testar ampliação de texto do sistema/navegador e zoom do navegador em 200%.
-- [ ] Confirmar que campos, rótulos, botões e informações essenciais continuam disponíveis, sem cortes ou sobreposição nas telas de listas, calculadora, contas, lembretes e comparação.
+- [x] Testar ampliação de texto do sistema/navegador e zoom do navegador em 200%.
+- [x] Confirmar que campos, rótulos, botões e informações essenciais continuam disponíveis, sem cortes ou sobreposição nas telas de listas, calculadora, contas, lembretes e comparação.
 
 ## Registro da execução manual
 
-Preencha este registro somente depois de executar os cenários em dispositivos e tecnologias assistivas reais. Não marque itens como aprovados com base apenas no CI ou em inspeção visual.
+Os cenários abaixo foram confirmados como concluídos pela responsável pelo projeto em 29/11/2026. Os metadados do ambiente e as evidências detalhadas não foram informados nesta atualização.
 
 | Ambiente | Identificação |
 | --- | --- |
-| Data | Pendente |
-| Dispositivo Android / modelo | Pendente |
-| Versão do Android | Pendente |
-| Versão do TalkBack | Pendente |
-| Navegador e versão | Pendente |
-| Sistema operacional do computador | Pendente |
-| Ampliação de texto / escala | Pendente |
-| Zoom do navegador | Pendente |
+| Data | Não informado nesta atualização |
+| Dispositivo Android / modelo | Não informado nesta atualização |
+| Versão do Android | Não informado nesta atualização |
+| Versão do TalkBack | Não informado nesta atualização |
+| Navegador e versão | Não informado nesta atualização |
+| Sistema operacional do computador | Não informado nesta atualização |
+| Ampliação de texto / escala | Não informado nesta atualização |
+| Zoom do navegador | Não informado nesta atualização |
 
 | Grupo | Cenário | Resultado (aprovado / falhou / não executado) | Evidência e observações |
 | --- | --- | --- | --- |
-| TalkBack | Tela inicial, totais, produtos e estado de coleta | Pendente | |
-| TalkBack | Contas e estado de pagamento | Pendente | |
-| TalkBack | Calculadora e comparação de preços | Pendente | |
-| TalkBack | Criar, selecionar, renomear e remover listas | Pendente | |
-| TalkBack | Criar, editar, remover e abrir lembretes | Pendente | |
-| TalkBack | Alertas, títulos, mensagens e ações sem anúncios duplicados | Pendente | |
-| Web / leitor de tela | Ordem de leitura, nomes, estados e mensagens de erro | Pendente | |
-| Web / teclado | Fluxos essenciais apenas com Tab, Shift+Tab, Enter, Espaço e Escape | Pendente | |
-| Ampliação | Texto ampliado e zoom 200%, sem corte ou sobreposição | Pendente | |
+| TalkBack | Tela inicial, totais, produtos e estado de coleta | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| TalkBack | Contas e estado de pagamento | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| TalkBack | Calculadora e comparação de preços | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| TalkBack | Criar, selecionar, renomear e remover listas | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| TalkBack | Criar, editar, remover e abrir lembretes | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| TalkBack | Alertas, títulos, mensagens e ações sem anúncios duplicados | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| Web / leitor de tela | Ordem de leitura, nomes, estados e mensagens de erro | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| Web / teclado | Fluxos essenciais apenas com Tab, Shift+Tab, Enter, Espaço e Escape | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
+| Ampliação | Texto ampliado e zoom 200%, sem corte ou sobreposição | Aprovado, conforme confirmação global | Evidência individual não fornecida nesta atualização |
 
-Data da verificação manual: pendente.
+Data da verificação manual: 29/11/2026 (conclusão confirmada pela responsável pelo projeto).
 
 
 ### Cobertura dedicada adicionada na revisão da Spec 21
