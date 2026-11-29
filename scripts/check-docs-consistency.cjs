@@ -55,6 +55,7 @@ function validateMiniSpecs(index) {
   const statuses = ['planned', 'active', 'done']
   const indexed = new Map()
   const numbers = new Map()
+  const discovered = []
 
   for (const status of statuses) {
     const directory = path.join(root, 'docs', 'specs', status)
@@ -76,9 +77,7 @@ function validateMiniSpecs(index) {
         numbers.set(number, relative)
       }
 
-      if (!indexed.has(relative)) {
-        errors.push('docs/specs/README.md: mini-spec não listada no índice: "' + relative + '". Adicione um link na seção de status correspondente.')
-      }
+      discovered.push(relative)
 
       const document = read('docs/specs/' + status + '/' + filename)
       const declaredStatus = (document.match(/^Status:\s*(.+)$/im) || [])[1]?.trim().toLowerCase() || ''
@@ -105,6 +104,12 @@ function validateMiniSpecs(index) {
     const absolute = path.join(root, 'docs', 'specs', match[1], match[2])
     if (!fs.existsSync(absolute)) {
       errors.push('docs/specs/README.md: referência para mini-spec inexistente: "' + relative + '". Remova o link ou restaure o arquivo.')
+    }
+  }
+
+  for (const relative of discovered) {
+    if (!indexed.has(relative)) {
+      errors.push('docs/specs/README.md: mini-spec não listada no índice: "' + relative + '". Adicione um link na seção de status correspondente.')
     }
   }
 }
