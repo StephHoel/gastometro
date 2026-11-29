@@ -5,7 +5,7 @@
 > **Versão do App:** 1.13.0
 > **Data:** 2026-11-29
 > **Cobertura de Testes:** consulte os relatórios gerados por `npm run test:coverage` e `npm run test:coverage:csv`; percentuais não são mantidos manualmente neste guia.
-> **Última validação de código e testes (commit `1f5d909`):** TypeScript aprovado; 439 testes em 65 suítes; 91,12% statements, 85,13% branches, 89,53% funções e 92,69% linhas. Expo Doctor aprovado.
+> **Última execução CI de referência (workflow `46021328819`, commit `b122f3c43c3326921d6bc4b800cced26435b843e`, 2026-11-27):** TypeScript aprovado; 456 testes em 65 suítes; 91,81% statements, 86,00% branches, 90,00% funções e 93,38% linhas; Expo Doctor aprovado. O build Android foi cancelado durante `assembleRelease`, sem confirmação de artefato concluído. Estes dados são históricos e não substituem a execução atual do CI.
 
 Este spec orienta futuras interações com ferramentas de IA como Codex, GitHub Copilot, ChatGPT ou agentes similares. Use-o como fonte primária antes de propor código, refatorações, testes, automações ou mudanças de produto.
 
@@ -72,7 +72,7 @@ Antes de implementar uma nova funcionalidade, consulte o índice e a mini-spec c
 Use esta seção como verdade atual do repositório.
 
 - Node 24 conforme `.nvmrc` (npm 11).
-- Expo SDK 58 (`expo ~58.0.25`).
+- Expo SDK 58 (`expo ~58.1.0`).
 - React Native `0.88.1`.
 - React `19.3.0`.
 - TypeScript `~6.0.3` com `strict: true`.
