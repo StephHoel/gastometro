@@ -67,7 +67,6 @@ function fixture() {
     '- [Terceira](./planned/03-terceira.md)',
   ].join('\n'))
   write('docs/specs/done/01-primeira.md', 'Status: implementado\n')
-  write('docs/specs/active/02-segunda.md', 'Status: ativa\n')
   write('docs/specs/planned/03-terceira.md', 'Status: planejado\n')
   return root
 }
