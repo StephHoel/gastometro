@@ -9,8 +9,9 @@ describe('Acessibilidade da calculadora', () => {
     const screen = await render(<Calculator />)
     expect(screen.getByLabelText('Preço da embalagem').props.accessibilityHint).toBe('Informe o preço total da embalagem')
     expect(screen.getByLabelText('Quantidade de unidades').props.accessibilityHint).toBe('Informe quantas unidades há na embalagem')
-    expect(screen.getByRole('button', { name: 'Limpar campos da calculadora' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Calcular preço por unidade' })).toBeTruthy()
+    expect(screen.getByLabelText('Quantidade de unidades').props.accessibilityHint).toBe('Informe quantas unidades há na embalagem')
+    expect(screen.getByRole('button', { name: 'Limpar campos da calculadora' }).props.accessibilityHint).toBe('Apaga os valores informados e o resultado atual')
+    expect(screen.getByRole('button', { name: 'Calcular preço por unidade' }).props.accessibilityHint).toBe('Divide o preço informado pela quantidade')
   })
 
   it('anuncia o resultado e permite limpar os valores', async () => {

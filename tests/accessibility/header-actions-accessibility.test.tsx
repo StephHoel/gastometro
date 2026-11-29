@@ -22,11 +22,13 @@ describe('Acessibilidade das ações do cabeçalho', () => {
     const screen = await render(<HeaderActions routeName="index" activeListId="list-a11y" />)
     const backup = screen.getByRole('button', { name: 'Abrir backup e restauração' })
     const reminders = screen.getByRole('button', { name: 'Abrir lembretes da lista ativa' })
+    const clear = screen.getByRole('button', { name: 'Limpar itens da lista ativa' })
     const share = screen.getByRole('button', { name: 'Compartilhar lista atual' })
 
     expect(backup.props.accessibilityRole).toBe('button')
     expect(reminders.props.accessibilityRole).toBe('button')
     expect(share.props.accessibilityRole).toBe('button')
+    expect(clear.props.accessibilityRole).toBe('button')
 
     await fireEvent.press(backup)
     expect(mockPush).toHaveBeenCalledWith('/backup')
@@ -34,6 +36,7 @@ describe('Acessibilidade das ações do cabeçalho', () => {
     expect(mockPush).toHaveBeenCalledWith('/reminders/list-a11y')
     await fireEvent.press(share)
     expect(mockShare).toHaveBeenCalled()
+    expect(clear).toBeTruthy()
   })
 
   it('identifica os atalhos para cadastrar lugar e item na comparação', async () => {

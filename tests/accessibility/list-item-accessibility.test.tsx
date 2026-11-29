@@ -24,6 +24,8 @@ describe('Acessibilidade do item da lista', () => {
     const checkbox = screen.getByRole('checkbox', { name: 'Marcar Arroz como coletado' })
     expect(checkbox.props.accessibilityState).toEqual({ checked: false })
     expect(checkbox.props.accessibilityHint).toBe('Alterna o estado de coleta deste produto')
+    expect(screen.getByRole('button', { name: 'Editar Arroz' }).props.accessibilityHint).toBe('Abre o formulário de edição do produto')
+    expect(screen.getByRole('button', { name: 'Remover Arroz' }).props.accessibilityHint).toBe('Remove este produto da lista')
 
     await fireEvent.press(checkbox)
     expect(screen.getByRole('checkbox', { name: 'Desmarcar Arroz como coletado' }).props.accessibilityState).toEqual({ checked: true })
