@@ -675,7 +675,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     // Isso também evita um clique durante a desmontagem visual do Modal no React Native Web.
     await page.keyboard.press("Enter")
     await dialog.waitFor({ state: "visible" })
-    const confirmRemoveButton = page.getByRole("button", { name: "Remover lista" })
+    const confirmRemoveButton = dialog.getByRole("button", { name: "Remover", exact: true })
     const confirmRemoveButtonHandle = await confirmRemoveButton.elementHandle()
     await page.waitForFunction(
       (element: Element) => element === document.activeElement,
@@ -783,10 +783,12 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await collected.waitFor()
     assert.equal(await collected.getAttribute("aria-checked"), "true")
 
-    const edit = page.getByRole("button", { name: "Editar Arroz teclado" })
+    const edit = page.getByRole("button", { name: "Editar Arroz Teclado", exact: true })
     await edit.focus()
     await page.keyboard.press("Enter")
-    await page.getByLabel("Item", { exact: true }).fill("Arroz integral teclado")
+    const editItemInput = page.getByRole("textbox", { name: "Item", exact: true }).first()
+    assert.equal(await editItemInput.inputValue(), "Arroz Teclado")
+    await editItemInput.fill("Arroz integral teclado")
     const save = page.getByRole("button", { name: "Salvar alterações do produto Arroz teclado" })
     await save.focus()
     await page.keyboard.press("Enter")
@@ -800,6 +802,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     const confirm = dialog.getByRole("button", { name: "Remover", exact: true })
     await confirm.focus()
     await page.keyboard.press("Enter")
+    await dialog.waitFor({ state: "detached" })
     await page.getByRole("checkbox", { name: "Marcar Arroz integral teclado como coletado" }).waitFor({ state: "detached" })
     await auditWebAccessibility(page)
   })

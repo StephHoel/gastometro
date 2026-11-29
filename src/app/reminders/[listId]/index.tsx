@@ -3,7 +3,7 @@ import type { CustomAlertRef } from '@/interfaces/CustomAlertRef'
 import { useInitAlert } from '@/hooks/useInitAlert'
 import { useRouter } from 'expo-router'
 import React, { useMemo, useRef } from 'react'
-import { FlatList, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { useCartStore } from '@/stores/CartStore'
 import { useReminderStore } from '@/stores/ReminderStore'
 import { REMINDERS } from '@/constants/text/reminders'
@@ -39,7 +39,7 @@ export default function ListReminders() {
             accessibilityLabel="Voltar para as listas"
             onPress={() => router.push(ROUTES.List.Index)}
           >
-            <TextWhite className="text-black">{REMINDERS.back_to_lists}</TextWhite>
+            <Text className="text-black">{REMINDERS.back_to_lists}</Text>
           </TouchableOpacity>
         </View>
       )}

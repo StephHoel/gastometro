@@ -64,10 +64,14 @@ describe('Acessibilidade de alertas e diálogos', () => {
     })
 
     const confirmButton = screen.getByRole('button', { name: 'Remover' })
+    expect(confirmButton.props.focusable).toBe(true)
+    const dialog = screen.getByTestId('custom-alert-content')
     const enterPreventDefault = jest.fn()
     const enterStopPropagation = jest.fn()
 
-    await act(() => confirmButton.props.onKeyDown({
+    // No React Native Web, os eventos de teclado dos controles propagam até
+    // o contêiner do diálogo. O teste exercita o mesmo ponto de entrada usado no navegador.
+    await act(() => dialog.props.onKeyDownCapture({
       nativeEvent: { key: 'Enter' },
       preventDefault: enterPreventDefault,
       stopPropagation: enterStopPropagation,
@@ -87,10 +91,12 @@ describe('Acessibilidade de alertas e diálogos', () => {
     })
 
     const spaceButton = screen.getByRole('button', { name: 'Remover' })
+    expect(spaceButton.props.focusable).toBe(true)
+    const spaceDialog = screen.getByTestId('custom-alert-content')
     const spacePreventDefault = jest.fn()
     const spaceStopPropagation = jest.fn()
 
-    await act(() => spaceButton.props.onKeyUp({
+    await act(() => spaceDialog.props.onKeyUpCapture({
       nativeEvent: { key: ' ' },
       preventDefault: spacePreventDefault,
       stopPropagation: spaceStopPropagation,
@@ -172,9 +178,15 @@ describe('Acessibilidade de alertas e diálogos', () => {
 
     const dialog = screen.getByTestId('custom-alert-content')
     const preventDefault = jest.fn()
+    const stopPropagation = jest.fn()
 
-    await act(() => dialog.props.onKeyDown({ nativeEvent: { key: 'Escape' }, preventDefault }))
+    await act(() => dialog.props.onKeyDownCapture({
+      nativeEvent: { key: 'Escape' },
+      preventDefault,
+      stopPropagation,
+    }))
     expect(preventDefault).toHaveBeenCalledTimes(1)
+    expect(stopPropagation).toHaveBeenCalledTimes(1)
     expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 

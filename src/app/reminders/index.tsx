@@ -66,6 +66,7 @@ export default function ReminderCenter() {
               accessibilityRole="button"
               accessibilityLabel={`Filtrar lembretes: ${REMINDERS.filter_label[candidate]}`}
               accessibilityState={{ selected }}
+              activeOpacity={1}
               onPress={() => setFilter(candidate)}
             >
               <Text className={selected ? 'text-black text-xs' : 'text-white text-xs'}>
@@ -101,7 +102,7 @@ export default function ReminderCenter() {
                   accessibilityLabel={`Abrir lista ${listName} para o lembrete ${item.title}`}
                   onPress={() => router.push(ROUTES.Reminder.Id(item.listId))}
                 >
-                  <TextWhite className="text-black text-xs">{REMINDERS.open_list_button}</TextWhite>
+                  <Text className="text-black text-xs">{REMINDERS.open_list_button}</Text>
                 </TouchableOpacity>
               </Row>
             </View>

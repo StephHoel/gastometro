@@ -2,7 +2,7 @@ import { alert } from "@/constants/alert"
 import { INPUTS } from '@/constants/text/inputs'
 import type { ButtonProps } from "@/interfaces/ButtonProps"
 import type { CustomAlertRef } from "@/interfaces/CustomAlertRef"
-import React, { ForwardedRef, useImperativeHandle, useRef, useState } from "react"
+import React, { ForwardedRef, useEffect, useImperativeHandle, useRef, useState } from "react"
 import { AccessibilityInfo, findNodeHandle, Modal, Platform, Pressable, Text, TouchableOpacity, useWindowDimensions, View } from "react-native"
 import type { ShowAlertProps } from "@/interfaces/ShowAlertProps"
 import { WhatsappIcon } from './Icons'
@@ -21,9 +21,68 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
   const actionRefs = useRef<Array<{ focus?: () => void } | null>>([])
   const focusedActionIndex = useRef(0)
   const returnFocusRef = useRef<HTMLElement | null>(null)
+  const keyboardListenersRef = useRef<{
+    keydown: (event: KeyboardEvent) => void
+    keyup: (event: KeyboardEvent) => void
+  } | null>(null)
+
+  function closeDialogFromKeyboard(event: { preventDefault?: () => void; stopPropagation?: () => void }) {
+    event.preventDefault?.()
+    event.stopPropagation?.()
+    internalHideAlert()
+  }
+
+  function activateAction(button: ButtonProps | undefined, event: { preventDefault?: () => void; stopPropagation?: () => void }) {
+    if (!button) return
+
+    event.preventDefault?.()
+    event.stopPropagation?.()
+    button.action()
+    internalHideAlert()
+  }
+
+  function removeKeyboardListeners() {
+    if (typeof document === 'undefined' || !keyboardListenersRef.current) return
+    document.removeEventListener('keydown', keyboardListenersRef.current.keydown, true)
+    document.removeEventListener('keyup', keyboardListenersRef.current.keyup, true)
+    keyboardListenersRef.current = null
+  }
+
+  function bindKeyboardListeners() {
+    if (typeof document === 'undefined') return
+    removeKeyboardListeners()
+
+    const isEventInsideDialog = (event: KeyboardEvent) => {
+      const dialogElement = document.querySelector('[data-testid="custom-alert-content"]')
+      return dialogElement !== null && dialogElement.contains(event.target as Node)
+    }
+
+    const keydown = (event: KeyboardEvent) => {
+      // Escape é global enquanto o modal estiver aberto, pois o foco pode
+      // permanecer temporariamente fora do portal durante a abertura.
+      if (event.key === 'Escape') {
+        closeDialogFromKeyboard(event)
+        return
+      }
+      if (event.key === 'Enter' && isEventInsideDialog(event)) {
+        activateFocusedAction(event)
+      }
+    }
+
+    const keyup = (event: KeyboardEvent) => {
+      if (event.key === ' ' && isEventInsideDialog(event)) {
+        activateFocusedAction(event)
+      }
+    }
+
+    keyboardListenersRef.current = { keydown, keyup }
+    document.addEventListener('keydown', keydown, true)
+    document.addEventListener('keyup', keyup, true)
+  }
 
   function focusDialog() {
     if (Platform.OS === 'web') {
+      bindKeyboardListeners()
       const firstAction = actionRefs.current.find(action => action !== null)
       focusedActionIndex.current = 0
       if (firstAction?.focus) firstAction.focus()
@@ -34,15 +93,8 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     const node = findNodeHandle(titleRef.current)
     if (node != null) AccessibilityInfo.setAccessibilityFocus(node)
   }
-
   function activateFocusedAction(event: { preventDefault?: () => void; stopPropagation?: () => void }) {
-    const button = buttons[focusedActionIndex.current]
-    if (!button) return
-
-    event.preventDefault?.()
-    event.stopPropagation?.()
-    button.action()
-    internalHideAlert()
+    activateAction(buttons[focusedActionIndex.current], event)
   }
 
   function handleDialogKeyDown(event: { nativeEvent?: { key?: string; shiftKey?: boolean }; preventDefault?: () => void; stopPropagation?: () => void }) {
@@ -52,14 +104,7 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
       return
     }
 
-    if (Platform.OS !== 'web') return
-
-    if (event.nativeEvent?.key === 'Enter') {
-      activateFocusedAction(event)
-      return
-    }
-
-    if (event.nativeEvent?.key !== 'Tab') return
+    if (Platform.OS !== 'web' || event.nativeEvent?.key !== 'Tab') return
 
     const actions = actionRefs.current.filter((action): action is { focus?: () => void } => action !== null)
     if (actions.length === 0) return
@@ -73,8 +118,18 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     }
   }
 
-  function handleDialogKeyUp(event: { nativeEvent?: { key?: string }; preventDefault?: () => void; stopPropagation?: () => void }) {
-    if (Platform.OS === 'web' && event.nativeEvent?.key === ' ') {
+  function handleDialogKeyDownCapture(event: { nativeEvent?: { key?: string }; preventDefault?: () => void; stopPropagation?: () => void }) {
+    if (event.nativeEvent?.key === 'Escape') {
+      closeDialogFromKeyboard(event)
+      return
+    }
+    if (event.nativeEvent?.key === 'Enter') {
+      activateFocusedAction(event)
+    }
+  }
+
+  function handleDialogKeyUpCapture(event: { nativeEvent?: { key?: string }; preventDefault?: () => void; stopPropagation?: () => void }) {
+    if (event.nativeEvent?.key === ' ') {
       activateFocusedAction(event)
     }
   }
@@ -82,6 +137,7 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
   const alertWidth = width >= 1024 ? "50%" : "75%"
 
   function internalHideAlert() {
+    removeKeyboardListeners()
     setIsVisible(false)
     if (Platform.OS === 'web' && returnFocusRef.current) {
       const returnTarget = returnFocusRef.current
@@ -95,6 +151,8 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     }
     setOnClose(undefined)
   }
+
+  useEffect(() => () => removeKeyboardListeners(), [])
 
   useImperativeHandle(ref, () => ({
     showAlert({ title, message, buttons = [], onClose }: ShowAlertProps) {
@@ -143,7 +201,8 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
           onAccessibilityEscape={internalHideAlert}
           {...({
             onKeyDown: handleDialogKeyDown,
-            onKeyUp: handleDialogKeyUp,
+            onKeyDownCapture: handleDialogKeyDownCapture,
+            onKeyUpCapture: handleDialogKeyUpCapture,
             tabIndex: -1,
             testID: 'custom-alert-content',
           } as any)}
