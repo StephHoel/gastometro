@@ -49,6 +49,59 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(cancelButton).toBeTruthy()
   })
 
+
+  it('ativa a confirmação por Enter e Espaço e fecha o diálogo', async () => {
+    const alertRef = createRef<CustomAlertRef>()
+    const confirm = jest.fn()
+    const screen = await render(<CustomAlert ref={alertRef} />)
+
+    await act(() => {
+      alertRef.current?.showAlert({
+        title: 'Remover lista',
+        message: 'Deseja remover Compras?',
+        buttons: [{ text: 'Remover', action: confirm }],
+      })
+    })
+
+    const confirmButton = screen.getByRole('button', { name: 'Remover' })
+    const enterPreventDefault = jest.fn()
+    const enterStopPropagation = jest.fn()
+
+    await act(() => confirmButton.props.onKeyDown({
+      nativeEvent: { key: 'Enter' },
+      preventDefault: enterPreventDefault,
+      stopPropagation: enterStopPropagation,
+    }))
+
+    expect(enterPreventDefault).toHaveBeenCalledTimes(1)
+    expect(enterStopPropagation).toHaveBeenCalledTimes(1)
+    expect(confirm).toHaveBeenCalledTimes(1)
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+
+    await act(() => {
+      alertRef.current?.showAlert({
+        title: 'Remover lista',
+        message: 'Deseja remover Compras?',
+        buttons: [{ text: 'Remover', action: confirm }],
+      })
+    })
+
+    const spaceButton = screen.getByRole('button', { name: 'Remover' })
+    const spacePreventDefault = jest.fn()
+    const spaceStopPropagation = jest.fn()
+
+    await act(() => spaceButton.props.onKeyUp({
+      nativeEvent: { key: ' ' },
+      preventDefault: spacePreventDefault,
+      stopPropagation: spaceStopPropagation,
+    }))
+
+    expect(spacePreventDefault).toHaveBeenCalledTimes(1)
+    expect(spaceStopPropagation).toHaveBeenCalledTimes(1)
+    expect(confirm).toHaveBeenCalledTimes(2)
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+  })
+
   it('fecha o diálogo pelo controle de cancelamento sem executar a confirmação', async () => {
     const alertRef = createRef<CustomAlertRef>()
     const confirm = jest.fn()

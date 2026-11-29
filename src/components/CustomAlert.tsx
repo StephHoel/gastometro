@@ -35,24 +35,47 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     if (node != null) AccessibilityInfo.setAccessibilityFocus(node)
   }
 
-  function handleDialogKeyDown(event: { nativeEvent?: { key?: string; shiftKey?: boolean }; preventDefault?: () => void }) {
+  function activateFocusedAction(event: { preventDefault?: () => void; stopPropagation?: () => void }) {
+    const button = buttons[focusedActionIndex.current]
+    if (!button) return
+
+    event.preventDefault?.()
+    event.stopPropagation?.()
+    button.action()
+    internalHideAlert()
+  }
+
+  function handleDialogKeyDown(event: { nativeEvent?: { key?: string; shiftKey?: boolean }; preventDefault?: () => void; stopPropagation?: () => void }) {
     if (event.nativeEvent?.key === 'Escape') {
       event.preventDefault?.()
       internalHideAlert()
       return
     }
 
-    if (Platform.OS !== 'web' || event.nativeEvent?.key !== 'Tab') return
+    if (Platform.OS !== 'web') return
+
+    if (event.nativeEvent?.key === 'Enter') {
+      activateFocusedAction(event)
+      return
+    }
+
+    if (event.nativeEvent?.key !== 'Tab') return
 
     const actions = actionRefs.current.filter((action): action is { focus?: () => void } => action !== null)
     if (actions.length === 0) return
 
-    if (event.nativeEvent?.key === 'Tab' && event.nativeEvent?.shiftKey && focusedActionIndex.current === 0) {
+    if (event.nativeEvent?.shiftKey && focusedActionIndex.current === 0) {
       event.preventDefault?.()
       actions[actions.length - 1].focus?.()
     } else if (!event.nativeEvent?.shiftKey && focusedActionIndex.current === actions.length - 1) {
       event.preventDefault?.()
       actions[0].focus?.()
+    }
+  }
+
+  function handleDialogKeyUp(event: { nativeEvent?: { key?: string }; preventDefault?: () => void; stopPropagation?: () => void }) {
+    if (Platform.OS === 'web' && event.nativeEvent?.key === ' ') {
+      activateFocusedAction(event)
     }
   }
 
@@ -120,6 +143,7 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
           onAccessibilityEscape={internalHideAlert}
           {...({
             onKeyDown: handleDialogKeyDown,
+            onKeyUp: handleDialogKeyUp,
             tabIndex: -1,
             testID: 'custom-alert-content',
           } as any)}
@@ -141,6 +165,7 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
                 style={{ backgroundColor: button.text === INPUTS.buttons.cancel ? "#dc2626" : "#94a3b8" }}
                 accessibilityRole="button"
                 accessibilityLabel={button.text}
+                focusable
                 className={`min-h-11 p-2 mb-2 rounded items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-300 
                   ${button.text === INPUTS.buttons.cancel
                     ? "bg-red-600"

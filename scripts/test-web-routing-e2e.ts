@@ -676,12 +676,18 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.keyboard.press("Enter")
     await dialog.waitFor({ state: "visible" })
     const confirmRemoveButton = page.getByRole("button", { name: "Remover lista" })
+    const confirmRemoveButtonHandle = await confirmRemoveButton.elementHandle()
     await page.waitForFunction(
       (element: Element) => element === document.activeElement,
-      await confirmRemoveButton.elementHandle(),
+      confirmRemoveButtonHandle,
       { timeout: 5000 },
     )
+    assert.ok(
+      await confirmRemoveButton.evaluate((element: HTMLElement) => element.tabIndex >= 0),
+      "A ação de confirmação deve ser focalizável pelo teclado",
+    )
     await page.keyboard.press("Enter")
+    await dialog.waitFor({ state: "detached" })
     await page.getByRole("button", { name: "Remover lista Lista teclado renomeada" }).waitFor({ state: "detached" })
     await auditWebAccessibility(page)
   })
