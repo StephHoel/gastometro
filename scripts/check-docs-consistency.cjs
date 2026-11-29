@@ -85,7 +85,7 @@ function validateMiniSpecs(index) {
         ? /^planejad[oa]/.test(declaredStatus)
         : status === 'active'
           ? /^ativ[oa]/.test(declaredStatus)
-          : /^(?:implementad[oa]|conclu[ií]d[oa])(?:\\b|[\\s(]|$)/.test(declaredStatus)
+          : /^(?:implementad[oa]|conclu[ií]d[oa])(?:\b|[\s(]|$)/.test(declaredStatus)
 
       if (!valid) {
         const expected = status === 'planned' ? 'planejado' : status === 'active' ? 'ativa' : 'implementado ou concluída'
