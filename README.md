@@ -2,7 +2,6 @@
 
 [![Release](https://img.shields.io/badge/Release-v1.13.0-blue)](docs/CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/active/05-testes-automatizados.md)
-[![Coverage](https://img.shields.io/badge/Coverage-93.38%25-brightgreen)](docs/coverages/)
 
 Aplicativo mobile para organizar listas de compras de supermercado de forma simples, offline e com foco em uso rápido durante a compra.
 
@@ -37,7 +36,7 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 
 ## Stack
 
-- Expo SDK 58 (`expo ~58.0.25`).
+- Expo SDK 58 (`expo ~58.1.0`).
 - React Native 0.88.1.
 - React 19.3.0.
 - TypeScript ~6.0.3 com modo estrito.
@@ -128,7 +127,6 @@ npm run check:ts
 npm run check:biome
 npm run check:docs
 npm run check:expo
-npm run check:docs
 npm run check:a11y:contrast
 npm run deps:audit
 ```
@@ -253,6 +251,7 @@ Mitigações já aplicadas no código:
 Este repositório segue um fluxo spec-driven para orientar mudanças humanas e assistidas por IA.
 
 - [`docs/SPEC.md`](docs/SPEC.md) é a referência principal de produto, arquitetura, UX, validações e processo.
+- [`docs/STACK_MAINTENANCE.md`](docs/STACK_MAINTENANCE.md) define as fontes de verdade e o processo de atualização da stack.
 - [`docs/specs/`](docs/specs/README.md) contém mini-specs organizadas por status em `planned/`, `active/` e `done/`.
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md) registra o histórico das versões.
 - [`docs/WEB_DEPLOY.md`](docs/WEB_DEPLOY.md) detalha build/deploy da versão web no GitHub Pages.
