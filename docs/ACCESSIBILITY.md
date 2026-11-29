@@ -27,7 +27,7 @@ A auditoria web com axe-core está integrada à suíte Playwright:
 npm run test:e2e:web
 ```
 
-A auditoria executa as regras WCAG 2.0 e 2.1 dos níveis A e AA na tela inicial, calculadora, listas, contas, central de lembretes e comparação de preços. Um cenário adicional abre o formulário de contas, apresenta o alerta de validação, abre o diálogo de remoção de lista e executa axe-core tanto com os diálogos abertos quanto após o fechamento. Os cenários E2E verificam sequência de foco, retorno com Shift+Tab, foco visível, alvos de ícone/checkbox de pelo menos 44 × 44 px, disponibilidade dos controles com zoom de 200% e ausência de corte horizontal dos controles interativos após a rolagem. Também percorrem a confirmação de remoção por teclado, verificam contenção do foco com Tab/Shift+Tab e retorno ao acionador, criam/selecionam/renomeiam/removem listas por teclado, criam/editam contas e alternam o pagamento com Espaço, além de ordenar a comparação com Espaço/Enter. O fechamento de diálogos também é exercitado com Escape na web. O contêiner externo do `Modal` declara o papel `dialog`, o nome acessível contextual e `aria-modal="true"`. O conteúdo interno não repete o papel de diálogo, evitando dois diálogos aninhados na árvore de acessibilidade. O teste unitário verifica as propriedades do `Modal` e o E2E confirma que a página expõe exatamente um diálogo nomeado. A auditoria axe-core também é repetida após a seleção de cada filtro de lembretes, cobrindo os estados ativos, desativados e vencidos.
+A auditoria executa as regras WCAG 2.0 e 2.1 dos níveis A e AA na tela inicial, calculadora, listas, contas, central de lembretes e comparação de preços. Um cenário adicional abre o formulário de contas, apresenta o alerta de validação, abre o diálogo de remoção de lista e executa axe-core tanto com os diálogos abertos quanto após o fechamento. Os cenários E2E verificam sequência de foco, retorno com Shift+Tab, foco visível, alvos de ícone/checkbox de pelo menos 44 × 44 px, disponibilidade dos controles com zoom de 200% e ausência de corte horizontal dos controles interativos após a rolagem. Também percorrem a confirmação de remoção por teclado, verificam contenção do foco com Tab/Shift+Tab e retorno ao acionador, criam/selecionam/renomeiam/removem listas por teclado, criam/editam contas e alternam o pagamento com Espaço, além de ordenar a comparação com Espaço/Enter. O fechamento de diálogos também é exercitado com Escape na web. No React Native Web, o próprio `Modal` gera o contêiner externo com papel `dialog`, nome acessível contextual e estado modal. O `View` interno mantém o nome de acessibilidade e o isolamento de conteúdo para plataformas nativas, mas não declara um segundo `role="dialog"` nem repete `aria-modal`/`aria-label`. O teste unitário verifica que o conteúdo interno não cria semântica duplicada, e o E2E inspeciona o DOM real e exige exatamente um diálogo nomeado. A auditoria axe-core também é repetida após a seleção de cada filtro de lembretes, cobrindo os estados ativos, desativados e vencidos.
 
 A auditoria automatizada é complementar: não comprova sozinha a experiência real com leitor de tela e pode não detectar problemas de ordem de leitura, clareza contextual ou anúncios excessivos.
 
@@ -74,6 +74,33 @@ A conclusão da mini-spec depende da execução e do registro desta validação.
 
 - [ ] Testar ampliação de texto do sistema/navegador e zoom do navegador em 200%.
 - [ ] Confirmar que campos, rótulos, botões e informações essenciais continuam disponíveis, sem cortes ou sobreposição nas telas de listas, calculadora, contas, lembretes e comparação.
+
+## Registro da execução manual
+
+Preencha este registro somente depois de executar os cenários em dispositivos e tecnologias assistivas reais. Não marque itens como aprovados com base apenas no CI ou em inspeção visual.
+
+| Ambiente | Identificação |
+| --- | --- |
+| Data | Pendente |
+| Dispositivo Android / modelo | Pendente |
+| Versão do Android | Pendente |
+| Versão do TalkBack | Pendente |
+| Navegador e versão | Pendente |
+| Sistema operacional do computador | Pendente |
+| Ampliação de texto / escala | Pendente |
+| Zoom do navegador | Pendente |
+
+| Grupo | Cenário | Resultado (aprovado / falhou / não executado) | Evidência e observações |
+| --- | --- | --- | --- |
+| TalkBack | Tela inicial, totais, produtos e estado de coleta | Pendente | |
+| TalkBack | Contas e estado de pagamento | Pendente | |
+| TalkBack | Calculadora e comparação de preços | Pendente | |
+| TalkBack | Criar, selecionar, renomear e remover listas | Pendente | |
+| TalkBack | Criar, editar, remover e abrir lembretes | Pendente | |
+| TalkBack | Alertas, títulos, mensagens e ações sem anúncios duplicados | Pendente | |
+| Web / leitor de tela | Ordem de leitura, nomes, estados e mensagens de erro | Pendente | |
+| Web / teclado | Fluxos essenciais apenas com Tab, Shift+Tab, Enter, Espaço e Escape | Pendente | |
+| Ampliação | Texto ampliado e zoom 200%, sem corte ou sobreposição | Pendente | |
 
 Data da verificação manual: pendente.
 
