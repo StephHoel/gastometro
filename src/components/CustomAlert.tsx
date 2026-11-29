@@ -21,10 +21,6 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
   const actionRefs = useRef<Array<{ focus?: () => void } | null>>([])
   const focusedActionIndex = useRef(0)
   const returnFocusRef = useRef<HTMLElement | null>(null)
-  const keyboardListenersRef = useRef<{
-    keydown: (event: KeyboardEvent) => void
-    keyup: (event: KeyboardEvent) => void
-  } | null>(null)
 
   function closeDialogFromKeyboard(event: { preventDefault?: () => void; stopPropagation?: () => void }) {
     event.preventDefault?.()
@@ -41,48 +37,8 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     internalHideAlert()
   }
 
-  function removeKeyboardListeners() {
-    if (typeof document === 'undefined' || !keyboardListenersRef.current) return
-    document.removeEventListener('keydown', keyboardListenersRef.current.keydown, true)
-    document.removeEventListener('keyup', keyboardListenersRef.current.keyup, true)
-    keyboardListenersRef.current = null
-  }
-
-  function bindKeyboardListeners() {
-    if (typeof document === 'undefined') return
-    removeKeyboardListeners()
-
-    const isEventInsideDialog = (event: KeyboardEvent) => {
-      const dialogElement = document.querySelector('[data-testid="custom-alert-content"]')
-      return dialogElement !== null && dialogElement.contains(event.target as Node)
-    }
-
-    const keydown = (event: KeyboardEvent) => {
-      // Escape é global enquanto o modal estiver aberto, pois o foco pode
-      // permanecer temporariamente fora do portal durante a abertura.
-      if (event.key === 'Escape') {
-        closeDialogFromKeyboard(event)
-        return
-      }
-      if (event.key === 'Enter' && isEventInsideDialog(event)) {
-        activateFocusedAction(event)
-      }
-    }
-
-    const keyup = (event: KeyboardEvent) => {
-      if (event.key === ' ' && isEventInsideDialog(event)) {
-        activateFocusedAction(event)
-      }
-    }
-
-    keyboardListenersRef.current = { keydown, keyup }
-    document.addEventListener('keydown', keydown, true)
-    document.addEventListener('keyup', keyup, true)
-  }
-
   function focusDialog() {
     if (Platform.OS === 'web') {
-      bindKeyboardListeners()
       const firstAction = actionRefs.current.find(action => action !== null)
       focusedActionIndex.current = 0
       if (firstAction?.focus) firstAction.focus()
@@ -137,7 +93,6 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
   const alertWidth = width >= 1024 ? "50%" : "75%"
 
   function internalHideAlert() {
-    removeKeyboardListeners()
     setIsVisible(false)
     if (Platform.OS === 'web' && returnFocusRef.current) {
       const returnTarget = returnFocusRef.current
@@ -152,7 +107,42 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
     setOnClose(undefined)
   }
 
-  useEffect(() => () => removeKeyboardListeners(), [])
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !isVisible || typeof document === 'undefined') return
+
+    const isEventInsideDialog = (event: KeyboardEvent) => {
+      const dialogElement = document.querySelector('[data-testid="custom-alert-content"]')
+      return dialogElement !== null && dialogElement.contains(event.target as Node)
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Escape é global enquanto o modal estiver aberto, pois o foco pode
+      // permanecer temporariamente fora do portal durante a abertura.
+      if (event.key === 'Escape') {
+        closeDialogFromKeyboard(event)
+        return
+      }
+      if (event.key === 'Enter' && isEventInsideDialog(event)) {
+        activateFocusedAction(event)
+      }
+    }
+
+    const handleKeyUp = (event: KeyboardEvent) => {
+      if (event.key === ' ' && isEventInsideDialog(event)) {
+        activateFocusedAction(event)
+      }
+    }
+
+    // A captura no document ocorre antes dos handlers internos do TouchableOpacity,
+    // que podem interromper a propagação normal dos eventos de teclado.
+    document.addEventListener('keydown', handleKeyDown, true)
+    document.addEventListener('keyup', handleKeyUp, true)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown, true)
+      document.removeEventListener('keyup', handleKeyUp, true)
+    }
+  }, [isVisible, buttons])
 
   useImperativeHandle(ref, () => ({
     showAlert({ title, message, buttons = [], onClose }: ShowAlertProps) {
