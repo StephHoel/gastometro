@@ -1,6 +1,5 @@
 import React from 'react'
 import { fireEvent, render } from '@testing-library/react-native'
-import { Text } from 'react-native'
 
 import { CustomButton } from '@/components/Button'
 import { Delete } from '@/components/TouchableIcons'
@@ -63,6 +62,6 @@ describe('Auditoria de acessibilidade dos fluxos críticos', () => {
     await fireEvent.changeText(price, '12,00')
     await fireEvent.changeText(quantity, '3')
     await fireEvent.press(getByRole('button', { name: 'Calcular preço por unidade' }))
-    expect(getByText(/Preço por Unidade:\\s*R\\$\\s*4,00/).props.accessibilityLiveRegion).toBe('polite')
+    expect(getByText(/Preço por Unidade:\s*R\$\s*4,00/).props.accessibilityLiveRegion).toBe('polite')
   })
 })
