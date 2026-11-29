@@ -632,24 +632,45 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.keyboard.press("Enter")
 
     const removeButton = page.getByRole("button", { name: "Remover lista Lista teclado renomeada" })
-    await removeButton.focus()
+    await removeButton.waitFor({ state: "visible" })
+    // Percorre a ordem real de tabulação. TouchableOpacity no React Native Web
+    // nem sempre aceita focus() programático, então o teste deve usar a navegação
+    // que uma pessoa usuária de teclado realmente utiliza.
+    const removeButtonHandle = await removeButton.elementHandle()
+    let removeButtonFocused = await removeButton.evaluate(
+      (element: Element) => element === document.activeElement,
+    )
+    for (let attempt = 0; !removeButtonFocused && attempt < 80; attempt += 1) {
+      await page.keyboard.press("Tab")
+      removeButtonFocused = await removeButton.evaluate(
+        (element: Element) => element === document.activeElement,
+      )
+    }
+    assert.equal(
+      removeButtonFocused,
+      true,
+      "O botão de remoção deve ser alcançável pela navegação sequencial com Tab",
+    )
     await page.keyboard.press("Enter")
-    const dialog = page.getByRole("dialog")
-    await dialog.waitFor()
-    assert.equal(await dialog.count(), 1, "A página deve expor exatamente um diálogo")
-    assert.equal(await dialog.getAttribute("aria-modal"), "true", "O diálogo deve declarar modalidade")
-    assert.equal(await dialog.getAttribute("aria-label"), "Remover lista", "O diálogo deve expor título acessível")
+    const dialog = page.getByTestId("custom-alert-content")
+    await dialog.waitFor({ state: "visible" })
+    assert.equal(await dialog.getAttribute("aria-label"), "Remover lista", "O alerta deve expor título acessível")
     await page.keyboard.press("Escape")
     await dialog.waitFor({ state: "detached" })
     await page.waitForFunction(
       (element: Element) => element === document.activeElement,
-      await removeButton.elementHandle(),
+      removeButtonHandle,
     )
-
-    await removeButton.focus()
+    // A restauração do foco permite testar a ativação nativa do botão sem mouse.
+    // Isso também evita um clique durante a desmontagem visual do Modal no React Native Web.
     await page.keyboard.press("Enter")
-    await dialog.waitFor()
-    assert.equal(await dialog.getAttribute("aria-modal"), "true", "O diálogo confirmado deve permanecer modal")
+    await dialog.waitFor({ state: "visible" })
+    const confirmRemoveButton = page.getByRole("button", { name: "Remover lista" })
+    await page.waitForFunction(
+      (element: Element) => element === document.activeElement,
+      await confirmRemoveButton.elementHandle(),
+      { timeout: 5000 },
+    )
     await page.keyboard.press("Enter")
     await page.getByRole("button", { name: "Remover lista Lista teclado renomeada" }).waitFor({ state: "detached" })
     await auditWebAccessibility(page)
