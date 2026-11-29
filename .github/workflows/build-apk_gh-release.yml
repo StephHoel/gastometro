@@ -109,6 +109,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test documentation consistency validator
+        run: npm run test:docs
+
       - name: Check documentation consistency
         run: npm run check:docs
 
