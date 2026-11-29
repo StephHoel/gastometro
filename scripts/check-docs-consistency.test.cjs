@@ -150,7 +150,7 @@ test('rejeita badge estático de cobertura', () => {
 test('detecta mini-spec existente que não foi listada no índice', () => {
   withFixture((root) => {
     const index = path.join(root, 'docs/specs/README.md')
-    fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('- [Segunda](./active/02-segunda.md)\n', ''))
+    fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('- [Segunda](./active/05-testes-automatizados.md)\n', ''))
     const result = run(root)
     assert.equal(result.status, 1)
     assert.match(result.stderr, /mini-spec não listada no índice/)
