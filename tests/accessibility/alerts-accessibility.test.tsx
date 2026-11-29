@@ -19,12 +19,12 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(screen.getByText('Remover conta').props.accessibilityRole).toBe('header')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityRole).toBe('alert')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityLiveRegion).toBe('assertive')
-    const dialog = screen.getByTestId('custom-alert-dialog')
+    const dialog = screen.getByTestId('custom-alert-content')
     expect(dialog.props.accessibilityLabel).toBe('Remover conta')
-    expect(dialog.props.role).toBe('dialog')
-    expect(dialog.props['aria-modal']).toBe('true')
-    expect(dialog.props['aria-label']).toBe('Remover conta')
-    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+    expect(dialog.props.accessibilityViewIsModal).toBe(true)
+    expect(dialog.props.role).toBeUndefined()
+    expect(dialog.props['aria-modal']).toBeUndefined()
+    expect(dialog.props['aria-label']).toBeUndefined()
   })
 
   it('oferece ações com nomes claros e executa confirmação uma única vez', async () => {
@@ -67,7 +67,7 @@ describe('Acessibilidade de alertas e diálogos', () => {
     await fireEvent.press(cancel)
 
     expect(confirm).not.toHaveBeenCalled()
-    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 
   it('não adiciona uma ação de cancelamento redundante ao alerta informativo', async () => {
@@ -97,12 +97,12 @@ describe('Acessibilidade de alertas e diálogos', () => {
       })
     })
 
-    const dialog = screen.getByTestId('custom-alert-dialog')
+    const dialog = screen.getByTestId('custom-alert-content')
     expect(dialog.props.accessibilityViewIsModal).toBe(true)
     expect(dialog.props.onAccessibilityEscape).toEqual(expect.any(Function))
 
     await act(() => dialog.props.onAccessibilityEscape())
-    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 
   it('fecha o diálogo pela tecla Escape na web', async () => {
@@ -117,12 +117,12 @@ describe('Acessibilidade de alertas e diálogos', () => {
       })
     })
 
-    const dialog = screen.getByTestId('custom-alert-dialog')
+    const dialog = screen.getByTestId('custom-alert-content')
     const preventDefault = jest.fn()
 
     await act(() => dialog.props.onKeyDown({ nativeEvent: { key: 'Escape' }, preventDefault }))
     expect(preventDefault).toHaveBeenCalledTimes(1)
-    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 
 })

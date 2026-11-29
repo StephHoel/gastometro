@@ -119,12 +119,9 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
           accessibilityLabel={title}
           onAccessibilityEscape={internalHideAlert}
           {...({
-            role: 'dialog',
-            'aria-modal': 'true',
-            'aria-label': title,
             onKeyDown: handleDialogKeyDown,
             tabIndex: -1,
-            testID: 'custom-alert-dialog',
+            testID: 'custom-alert-content',
           } as any)}
           className="p-5 bg-slate-700 rounded-lg items-center"
           style={{ width: alertWidth }}
