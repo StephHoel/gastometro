@@ -30,4 +30,14 @@ describe('Acessibilidade da central de lembretes', () => {
     expect(screen.getByRole('button', { name: `Filtrar lembretes: ${REMINDERS.filter_label.enabled}` }).props.accessibilityState).toEqual({ selected: true })
     expect(screen.getByRole('button', { name: 'Abrir lista Compras para o lembrete Comprar café' })).toBeTruthy()
   })
+  it('anuncia o estado vazio após filtrar e mantém a região viva', async () => {
+    mockReminderStore = createReminderStoreMock([
+      makeReminder({ id: 'reminder-disabled-a11y', title: 'Comprar leite', listId: 'list-a11y', enabled: false, datetimeISO: '2099-01-01T10:00:00.000Z' }),
+    ])
+    const screen = await render(<ReminderCenter />)
+    await fireEvent.press(screen.getByRole('button', { name: `Filtrar lembretes: ${REMINDERS.filter_label.enabled}` }))
+
+    const empty = screen.getByText(REMINDERS.center_empty)
+    expect(empty.props.accessibilityLiveRegion).toBe('polite')
+  })
 })

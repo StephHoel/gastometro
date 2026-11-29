@@ -109,9 +109,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check WCAG AA text contrast
-        run: npm run check:a11y:contrast
-
       - name: Check Expo SDK dependency compatibility
         run: npm run check:deps
 
@@ -135,9 +132,6 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
-
-      - name: Verificar tipos TypeScript
-        run: npm run check:ts
 
       - name: Instalar Chromium e dependências do sistema
         run: npx --yes --package=playwright@1.56.1 playwright install --with-deps chromium

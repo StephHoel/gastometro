@@ -1,6 +1,5 @@
 import React, { createRef } from 'react'
 import { act, fireEvent, render } from '@testing-library/react-native'
-import { Modal } from 'react-native'
 import { CustomAlert } from '@/components/CustomAlert'
 import type { CustomAlertRef } from '@/interfaces/CustomAlertRef'
 
@@ -20,7 +19,7 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(screen.getByText('Remover conta').props.accessibilityRole).toBe('header')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityRole).toBe('alert')
     expect(screen.getByText('Deseja remover Internet?').props.accessibilityLiveRegion).toBe('assertive')
-    expect(screen.UNSAFE_getByType(Modal).props.accessibilityViewIsModal).toBe(true)
+    expect(screen.getByTestId('custom-alert-dialog').props.role).toBe('dialog')
   })
 
   it('oferece ações com nomes claros e executa confirmação uma única vez', async () => {
@@ -43,6 +42,27 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(confirm).toHaveBeenCalledTimes(1)
     expect(screen.queryByText('Deseja excluir a lista Compras?')).toBeNull()
     expect(cancelButton).toBeTruthy()
+  })
+
+  it('fecha o diálogo pelo controle de cancelamento sem executar a confirmação', async () => {
+    const alertRef = createRef<CustomAlertRef>()
+    const confirm = jest.fn()
+    const screen = await render(<CustomAlert ref={alertRef} />)
+
+    await act(() => {
+      alertRef.current?.showAlert({
+        title: 'Remover lista',
+        message: 'Deseja remover a lista Compras?',
+        buttons: [{ text: 'Remover', action: confirm }],
+      })
+    })
+
+    const cancel = screen.getByRole('button', { name: 'Cancelar' })
+    expect(cancel.props.accessibilityRole).toBe('button')
+    await fireEvent.press(cancel)
+
+    expect(confirm).not.toHaveBeenCalled()
+    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
   })
 
   it('não adiciona uma ação de cancelamento redundante ao alerta informativo', async () => {

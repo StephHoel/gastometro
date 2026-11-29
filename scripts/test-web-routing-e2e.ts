@@ -380,6 +380,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
       await page.goto(BASE_URL + route.path, { waitUntil: "networkidle" })
       await page.evaluate(() => { document.documentElement.style.zoom = "200%" })
       await page.locator(route.selector).first().waitFor()
+      await page.waitForFunction(() => document.title.trim().length > 0, undefined, { timeout: 10000 })
       await auditWebAccessibility(page)
       await page.keyboard.press("Tab")
 
@@ -389,6 +390,35 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
         label: document.activeElement?.getAttribute("aria-label"),
       }))
       assert.notEqual(focusState.tagName, "BODY", "A navegação por teclado deve alcançar um controle em " + route.path)
+
+      const firstFocusIdentity = await page.evaluate(() => {
+        const element = document.activeElement
+        if (!element) return null
+        return {
+          tagName: element.tagName,
+          id: element.id,
+          role: element.getAttribute("role"),
+          label: element.getAttribute("aria-label"),
+          name: element.getAttribute("name"),
+        }
+      })
+      await page.keyboard.press("Tab")
+      const nextFocus = await page.evaluate(() => document.activeElement?.tagName)
+      assert.notEqual(nextFocus, "BODY", "Tab deve avançar para outro controle em " + route.path)
+      await page.keyboard.press("Shift+Tab")
+      const returnedFocusIdentity = await page.evaluate(() => {
+        const element = document.activeElement
+        if (!element) return null
+        return {
+          tagName: element.tagName,
+          id: element.id,
+          role: element.getAttribute("role"),
+          label: element.getAttribute("aria-label"),
+          name: element.getAttribute("name"),
+        }
+      })
+      assert.deepEqual(returnedFocusIdentity, firstFocusIdentity,
+        "Shift+Tab deve retornar ao controle anterior em " + route.path)
 
       const controls = page.locator('button, input, textarea, select, [role="button"], [role="checkbox"]')
       const count = await controls.count()
@@ -411,6 +441,15 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
         }
         await control.scrollIntoViewIfNeeded()
         assert.equal(await control.isVisible(), true, "Controle deve permanecer acessível após rolagem em " + route.path)
+
+        const visibleBounds = await control.boundingBox()
+        const viewport = page.viewportSize()
+        assert.ok(
+          visibleBounds && viewport &&
+          visibleBounds.x >= -1 &&
+          visibleBounds.x + visibleBounds.width <= viewport.width + 1,
+          "Controle não pode ficar cortado horizontalmente com zoom de 200% em " + route.path,
+        )
       }
     }
   })
@@ -423,6 +462,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
 
     await page.getByRole("button", { name: "Adicionar conta" }).click()
     await page.getByText("Conta inválida", { exact: true }).waitFor()
+    await page.waitForTimeout(600)
     await auditWebAccessibility(page)
     await page.getByRole("button", { name: "OK" }).click()
 
@@ -438,6 +478,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await removeButton.click()
     await page.getByText("Remover lista", { exact: true }).last().waitFor()
     await page.getByText(/Deseja remover a lista "Lista reserva"\?/).waitFor()
+    await page.waitForTimeout(600)
     await auditWebAccessibility(page)
 
     await page.getByRole("button", { name: "Cancelar" }).click()

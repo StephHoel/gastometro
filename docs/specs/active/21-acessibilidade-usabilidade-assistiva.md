@@ -82,29 +82,34 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - Controles navegáveis por teclado exibem indicador de foco com contorno lime.
 - Mensagens de validação e alertas usam regiões vivas; diálogos declaram contexto modal e botões identificáveis.
 - A ampliação de texto permanece habilitada pelo comportamento padrão do React Native, sem limitar o fator de escala.
-- A verificação de contraste usa a fórmula de luminância relativa da WCAG e pode ser executada por npm run check:a11y:contrast; o workflow Expo Doctor executa essa verificação em pull requests.
+- A verificação de contraste usa a fórmula de luminância relativa da WCAG e pode ser executada por npm run check:a11y:contrast; o job dedicado Validar Acessibilidade executa essa verificação em pull requests.
 - Nenhuma preferência de acessibilidade é persistida pelo app.
-- A suíte dedicada tests/accessibility/ valida nomes, papéis, dicas, estados e anúncios em componentes reutilizáveis, itens de lista, calculadora, contas, central de lembretes e comparação de preços, separadamente dos testes unitários funcionais.
+- A suíte dedicada tests/accessibility/ valida nomes, papéis, dicas, estados e comportamento assistivo em componentes reutilizáveis, itens de lista, calculadora, contas, central de lembretes, lembretes individuais, formulários, alertas e comparação de preços, separadamente dos testes unitários funcionais.
+- Os testes dedicados verificam interações, incluindo alternância de pagamento, criação/seleção/renomeação/remoção confirmada de listas, ordenação de comparação, filtros vazios anunciados por região viva, ações de teclado em campos, bloqueio de botões desabilitados e cancelamento de diálogos.
+- A suíte E2E web verifica avanço de foco com Tab e retorno com Shift+Tab nas telas principais, limites horizontais dos controles interativos após rolagem com zoom de 200%, dimensões mínimas de alvos, foco visível e axe-core.
+- O inventário de contraste cobre explicitamente combinações de texto, filtros, ações, ícones, estados selecionados e foco; o contorno de foco web e o filtro selecionado usam lime-300 para manter contraste mínimo de 3:1 sobre fundos escuros. O inventário não representa inspeção automática de todos os estilos em runtime.
 - A suíte E2E web usa axe-core para auditar critérios WCAG 2.0/2.1 A e AA nas telas principais, além de cobrir navegação por teclado, foco e ampliação de 200%.
 - A verificação manual com TalkBack e leitor de tela permanece obrigatória e pendente até execução documentada em dispositivos e tecnologias assistivas reais.
 
 ## Matriz de rastreabilidade da cobertura assistiva
 
-A tabela diferencia os testes dedicados de acessibilidade dos testes funcionais comuns. Os caminhos listados correspondem aos arquivos presentes na suíte dedicada; itens identificados como pendentes serão adicionados nas próximas etapas desta implementação.
+A tabela diferencia os testes dedicados de acessibilidade dos testes funcionais comuns. Os caminhos listados correspondem aos arquivos presentes na suíte dedicada.
 
 | Fluxo/tela | Testes específicos de acessibilidade | Auditoria web axe-core | Teclado/zoom | Validação manual |
 |---|---|---|---|---|
 | Tela inicial e lista ativa | `critical-flows-accessibility.test.tsx` | Rota inicial e telas principais | Fluxos E2E web | TalkBack e leitor de tela |
-| Gerenciamento de listas | A criar: `lists-accessibility.test.tsx` | Rota de listas | Fluxos E2E web | TalkBack e teclado |
+| Gerenciamento de listas | `lists-accessibility.test.tsx` | Rota de listas | Fluxos E2E web | TalkBack e teclado |
 | Calculadora | `critical-flows-accessibility.test.tsx` | Rota da calculadora | Fluxos E2E web | TalkBack e teclado |
 | Contas | `bills-accessibility.test.tsx` | Rota de contas | Fluxos E2E web | TalkBack e teclado |
 | Central de lembretes | `reminders-accessibility.test.tsx` | Rota de lembretes | Fluxos E2E web | TalkBack e teclado |
 | Itens de lembrete | `reminder-items-accessibility.test.tsx` | Fluxos de lembretes | Fluxos E2E web | TalkBack e teclado |
-| Formulários | A criar: `forms-accessibility.test.tsx` | Formulários abertos, etapa E2E | Fluxos E2E web | TalkBack e teclado |
+| Formulários | `forms-accessibility.test.tsx` | Formulários e estados de validação abertos | Fluxos E2E web | TalkBack e teclado |
 | Comparação de preços | `price-comparison-accessibility.test.tsx` | Rota de comparação | Fluxos E2E web | TalkBack e teclado |
-| Alertas e diálogos | A criar: `alerts-accessibility.test.tsx` | Diálogos abertos, etapa E2E | Foco e retorno, etapa E2E | TalkBack e leitor de tela |
+| Alertas e diálogos | `alerts-accessibility.test.tsx` | Diálogos abertos | Foco inicial, contenção de Tab/Shift+Tab e retorno ao acionador | TalkBack e leitor de tela |
 | Componentes reutilizáveis | `critical-flows-accessibility.test.tsx` | Em cada tela consumidora | Em cada tela consumidora | TalkBack e leitor de tela |
+| Confirmação de remoção e botões desabilitados | `lists-accessibility.test.tsx`, `critical-flows-accessibility.test.tsx` | Fluxos com diálogos abertos | Fluxos E2E web | TalkBack e teclado |
+| Validação dos formulários de produto | `forms-accessibility.test.tsx` e testes de fluxo de formulário | Formulário com erro visível e anunciado | Fluxos E2E web | TalkBack e teclado |
 
-A cobertura unitária específica deve verificar nome, papel, dica, estado e comportamento assistivo aplicável. A mera renderização do componente não caracteriza cobertura de acessibilidade.
+A cobertura unitária específica deve verificar nome, papel, dica, estado e comportamento assistivo aplicável. A mera renderização do componente não caracteriza cobertura de acessibilidade. Para controles interativos, a suíte deve disparar a interação pelo elemento acessível e verificar callback, mudança de estado e resultado observável. Para diálogos, deve usar o componente real, e não executar callbacks internos diretamente.
 
 A auditoria automatizada não substitui a validação manual. Os itens manuais permanecem pendentes até que a execução seja registrada em `docs/ACCESSIBILITY.md` com dispositivo, sistema operacional, versão do TalkBack/leitor de tela, navegador e data.

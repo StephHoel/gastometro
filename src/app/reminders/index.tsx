@@ -5,7 +5,7 @@ import { TextWhite } from '@/components/TextWhite'
 import { ReminderService } from '@/services/ReminderService'
 import { useRouter } from 'expo-router'
 import React, { useMemo, useState } from 'react'
-import { FlatList, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { useCartStore } from '@/stores/CartStore'
 import { useReminderStore } from '@/stores/ReminderStore'
 import { toDisplayDate } from '@/utils/functions/DateFunctions'
@@ -62,21 +62,23 @@ export default function ReminderCenter() {
           return (
             <TouchableOpacity
               key={candidate}
-              className={`min-h-11 rounded px-3 py-2 ${selected ? 'bg-lime-400' : 'bg-slate-600'} focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400`}
+              className={`min-h-11 rounded px-3 py-2 ${selected ? 'bg-lime-300' : 'bg-slate-600'} focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400`}
               accessibilityRole="button"
               accessibilityLabel={`Filtrar lembretes: ${REMINDERS.filter_label[candidate]}`}
               accessibilityState={{ selected }}
               onPress={() => setFilter(candidate)}
             >
-              <TextWhite className={selected ? 'text-black text-xs' : 'text-white text-xs'}>
+              <Text className={selected ? 'text-black text-xs' : 'text-white text-xs'}>
                 {REMINDERS.filter_label[candidate]}
-              </TextWhite>
+              </Text>
             </TouchableOpacity>
           )
         })}
       </Row>
 
       <FlatList
+        accessibilityLabel="Lista de lembretes"
+        focusable
         data={filteredReminders}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}

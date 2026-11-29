@@ -17,12 +17,19 @@ Implementação da mini-spec 21: acessibilidade e usabilidade assistiva.
 ### Qualidade e documentação
 
 - Adicionado comando `npm run check:a11y:contrast` e execução da verificação WCAG AA no workflow de pull requests.
-- Adicionada suíte unitária dedicada de acessibilidade para botões, campos, alertas, itens de lista, formulários de lembretes, contas, comparação de preços e calculadora, separada dos testes funcionais comuns.
+- Adicionada suíte unitária dedicada de acessibilidade para botões, campos, formulários genéricos, gerenciamento de listas, alertas e diálogos, itens de lista, formulários de lembretes, contas, comparação de preços e calculadora, separada dos testes funcionais comuns.
 - Ampliada a auditoria axe-core para as telas de contas e lembretes, além das telas iniciais, listas, calculadora e comparação de preços.
 - Adicionadas verificações E2E de retorno de foco com Shift+Tab e dimensões mínimas de alvos de ícone/checkbox.
-- Ampliada a suíte E2E web para verificar sequência de foco por teclado, indicador visual de foco e disponibilidade dos controles com ampliação de 200%.
+- Ampliada a suíte E2E web para verificar sequência de foco por teclado, indicador visual de foco, disponibilidade dos controles com ampliação de 200% e auditoria axe-core com formulários e diálogos abertos.
 - Adicionado job independente de acessibilidade no GitHub Actions, com execução de `npm run test:a11y` e `npm run check:a11y:contrast`, como dependência obrigatória do build.
+- Ampliados os testes dedicados de acessibilidade para interações de contas, listas, lembretes, comparação, campos de formulário e cancelamento de diálogos, mantendo-os separados dos testes funcionais comuns.
+- Ampliada a matriz de contraste com estados de filtros, ações, ícones, seleção e foco. O CI identificou razão de 2,96:1 para lime-400 sobre slate-600; o contorno de foco web e o filtro selecionado foram ajustados para lime-300, superando o mínimo de 3:1. A validação permanece limitada às combinações explicitamente cadastradas.
+- O E2E de ampliação de 200% agora verifica se os controles interativos permanecem dentro dos limites horizontais da viewport após a rolagem.
+- Centralizada a verificação de contraste no job dedicado de acessibilidade do GitHub Actions, evitando execução duplicada no job Expo Doctor. O build continua dependendo das validações funcionais, assistivas, E2E e Expo.
 - Documentado o roteiro de validação manual com TalkBack, teclado, leitor de tela e ampliação. A execução manual permanece pendente; a mini-spec não deve ser marcada como concluída até o registro dessa validação.
+- Ampliados os testes específicos de acessibilidade para executar e confirmar a remoção de listas, validar a inércia de botões desabilitados e alternar a ordenação da cesta completa.
+- Ampliado o E2E das telas principais para validar o ciclo de foco com Tab e Shift+Tab, incluindo retorno ao controle anterior.
+- Atualizada a documentação para refletir a execução da verificação de contraste no job dedicado de acessibilidade e a separação entre testes funcionais e assistivos.
 
 ## 1.11.0 - 2026-11-27
 

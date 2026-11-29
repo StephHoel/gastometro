@@ -149,6 +149,8 @@ export default function Lists() {
       )}
 
       <FlatList
+        accessibilityLabel="Listas de compras"
+        focusable
         data={cartStore.lists}
         keyExtractor={(item) => item.id}
         className="mt-4"
@@ -177,7 +179,7 @@ export default function Lists() {
                     accessibilityRole="button"
                     accessibilityLabel={`Selecionar lista ${item.name}`}
                     accessibilityState={{ selected: isActive }}
-                    className="flex-1 min-h-11 justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
+                    className="flex-1 min-h-11 justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <TextWhite className="text-base font-semibold">
                       {item.name}
@@ -248,6 +250,7 @@ export default function Lists() {
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel={`Remover lista ${item.name}`}
+                        accessibilityHint="Abre a confirmação para remover esta lista"
                         className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                       >
                         <TrashIcon size={SIZE.iconActions} />

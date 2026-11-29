@@ -41,7 +41,7 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 ### Ativas/Em andamento
 
 - [Suíte de testes automatizados](./active/05-testes-automatizados.md)
-- [Acessibilidade e usabilidade assistiva](./active/21-acessibilidade-e-usabilidade-assistiva.md)
+- [Acessibilidade e usabilidade assistiva](./active/21-acessibilidade-usabilidade-assistiva.md)
 
 ### Planejadas (ordem de prioridade)
 

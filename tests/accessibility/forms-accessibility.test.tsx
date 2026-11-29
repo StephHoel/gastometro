@@ -1,8 +1,15 @@
 import React from 'react'
+import { Text } from 'react-native'
+import { waitFor } from '@testing-library/react-native'
+import { Form } from '@/components/Form'
+import { useCartStore } from '@/stores/CartStore'
+import { useRouter } from 'expo-router'
 import { fireEvent, render } from '@testing-library/react-native'
 import { useForm } from 'react-hook-form'
 import { CustomInput } from '@/components/CustomInput'
 import { NameField } from '@/enums/NameField'
+
+const mockSubmit = jest.fn()
 
 interface FormValues {
   title: string
@@ -24,7 +31,7 @@ function AccessibleForm() {
         accessibilityLabel="Nome da conta"
         accessibilityHint="Informe um nome que identifique a conta"
         returnKeyType="next"
-        onSubmit={jest.fn()}
+        onSubmit={mockSubmit}
       />
       <CustomInput
         control={control}
@@ -42,6 +49,7 @@ function AccessibleForm() {
 }
 
 describe('Acessibilidade dos formulários', () => {
+  beforeEach(() => mockSubmit.mockClear())
   it('expõe nomes e instruções contextuais em todos os campos', async () => {
     const screen = await render(<AccessibleForm />)
 
@@ -51,6 +59,8 @@ describe('Acessibilidade dos formulários', () => {
     expect(screen.getByLabelText('Valor da conta').props.accessibilityHint).toBe(
       'Informe o valor total da conta',
     )
+    expect(screen.getByLabelText('Nome da conta').props.importantForAccessibility).toBe('yes')
+    expect(screen.getByLabelText('Valor da conta').props.importantForAccessibility).toBe('yes')
   })
 
   it('mantém os campos identificáveis durante a edição dos valores', async () => {
@@ -63,6 +73,15 @@ describe('Acessibilidade dos formulários', () => {
 
     expect(screen.getByLabelText('Nome da conta').props.value).toBe('Internet')
     expect(screen.getByLabelText('Valor da conta').props.value).toBe('89.90')
+  })
+
+  it('encaminha a ação de teclado do campo para o formulário', async () => {
+    const screen = await render(<AccessibleForm />)
+    const title = screen.getByLabelText('Nome da conta')
+
+    fireEvent(title, 'submitEditing')
+
+    expect(mockSubmit).toHaveBeenCalledTimes(1)
   })
 
   it('usa rótulo acessível padrão quando o formulário não fornece contexto específico', async () => {
@@ -84,5 +103,82 @@ describe('Acessibilidade dos formulários', () => {
     expect(screen.getByLabelText(String(NameField.Title)).props.accessibilityHint).toBe(
       'Título do lembrete',
     )
+  })
+})
+
+
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: jest.fn() }),
+}))
+
+describe('Acessibilidade da validação real do formulário de produtos', () => {
+  beforeEach(() => {
+    useCartStore.setState({
+      lists: [{
+        id: 'a11y-list',
+        name: 'Compras',
+        products: [{ id: 'existing-product', item: 'Arroz', quantity: '1', price: '10', collected: false }],
+      }],
+      activeListId: 'a11y-list',
+      products: [{ id: 'existing-product', item: 'Arroz', quantity: '1', price: '10', collected: false }],
+    })
+  })
+
+  async function renderProductForm() {
+    return render(
+      <Form buttonTitle="Adicionar produto">
+        <Text>+</Text>
+      </Form>,
+    )
+  }
+
+  it('anuncia campos obrigatórios inválidos e permite recuperar após corrigir o nome', async () => {
+    const screen = await renderProductForm()
+    const item = screen.getByLabelText('Item')
+
+    expect(item.props.accessibilityHint).toBe('Item')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    const error = await screen.findByRole('alert')
+    expect(error.props.accessibilityLiveRegion).toBe('assertive')
+    expect(error.props.children).toBeTruthy()
+    expect(useCartStore.getState().products).toHaveLength(1)
+
+    await fireEvent.press(screen.getByRole('button', { name: 'OK' }))
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Feijão')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '2')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '8,90')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    await waitFor(() => {
+      expect(useCartStore.getState().products).toHaveLength(2)
+      expect(useCartStore.getState().products.some(product => product.item === 'Feijão')).toBe(true)
+    })
+  })
+
+  it('anuncia valor negativo e não persiste o produto inválido', async () => {
+    const screen = await renderProductForm()
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Café')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '-1')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '12')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    const error = await screen.findByRole('alert')
+    expect(error.props.accessibilityLiveRegion).toBe('assertive')
+    expect(useCartStore.getState().products).toHaveLength(1)
+    expect(useCartStore.getState().products.some(product => product.item === 'Café')).toBe(false)
+  })
+
+  it('anuncia duplicidade e preserva a lista sem duplicar o produto', async () => {
+    const screen = await renderProductForm()
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Arroz')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '3')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '11')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    const error = await screen.findByRole('alert')
+    expect(error.props.accessibilityLiveRegion).toBe('assertive')
+    expect(useCartStore.getState().products).toHaveLength(1)
+    expect(useCartStore.getState().products[0].item).toBe('Arroz')
   })
 })
