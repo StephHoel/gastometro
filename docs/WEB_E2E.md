@@ -43,7 +43,7 @@ O comando:
 - A auditoria axe-core executa WCAG 2.0/2.1 A e AA na tela inicial, calculadora, listas, contas, central de lembretes e comparação de preços; também verifica formulários e diálogos de validação/remoção enquanto estão abertos.
 - Nas telas de listas, contas, lembretes e comparação, a navegação E2E verifica foco por teclado, avanço com Tab e retorno com Shift+Tab ao controle anterior, dimensões visíveis dos controles, alvos de ícone/checkbox com pelo menos 44 × 44 px e ausência de corte horizontal dos controles interativos após a rolagem em zoom de 200%.
 - Um cenário dedicado abre o formulário de contas, aciona e audita o alerta de validação, cria listas, abre o diálogo de remoção e audita o conteúdo modal e a tela após o fechamento.
-- O gerenciamento de listas é percorrido por teclado: criação, seleção, renomeação, cancelamento da remoção por Escape, retorno do foco ao acionador e confirmação da remoção por Enter. O `Modal` externo é o único elemento com papel semântico `dialog`, expõe nome acessível e `aria-modal="true"`, e o E2E falha se houver mais de um diálogo na árvore de acessibilidade.
+- O gerenciamento de listas é percorrido por teclado: criação, seleção, renomeação, cancelamento da remoção por Escape, retorno do foco ao acionador e confirmação da remoção por Enter. O `View` interno do `Modal` é o único elemento com papel semântico `dialog`, expõe nome acessível e `aria-modal="true"` diretamente no DOM, e o E2E falha se houver mais de um diálogo na árvore de acessibilidade.
 - A auditoria axe-core também é executada após cada filtro da central de lembretes, verificando os estados ativos, desativados e vencidos.
 - O fluxo de contas cria e edita uma conta por teclado e alterna seu estado de pagamento com Espaço. O cenário específico de pagamento também verifica a alternância nos dois sentidos.
 - Uma rota inexistente recebe a resposta 404 do servidor estático, executa o redirecionamento de `404.html`, restaura o caminho original e exibe a tela própria `Página não encontrada`.
@@ -54,7 +54,7 @@ O cenário funcional grava dados sintéticos apenas no contexto de navegador iso
 
 ## Integração contínua
 
-O workflow `Build APK and Release to GitHub`, no job `Roteamento web SPA`, executa a suíte em pull requests e em atualizações da `main`. Ele instala Node.js 24, dependências do projeto, verifica os tipos TypeScript e instala o Chromium. O job `Build and Release` declara dependência explícita de `Roteamento web SPA`, portanto o build Android não começa se o E2E falhar. Essa sequência foi confirmada no workflow 46021328819: o build Android iniciou somente após as três execuções E2E concluírem com sucesso. Quando há falha, publica os screenshots e traces disponíveis como artefatos da execução.
+O workflow `Build APK and Release to GitHub` executa as validações em pull requests e em atualizações da `main`. O job `Validar Codigo e Testes` verifica os tipos TypeScript e executa os testes funcionais com cobertura; `Validar Acessibilidade` executa `npm run test:a11y` e `npm run check:a11y:contrast`; `Validar Expo Doctor` verifica compatibilidade e integridade do projeto; e `Roteamento web SPA` instala o Chromium e executa a suíte Playwright. O job `Build and Release` depende explicitamente de todos esses jobs, além da verificação de versão, portanto o build Android não começa se qualquer validação obrigatória falhar. Quando o E2E falha, screenshots e traces disponíveis são publicados como artefatos da execução.
 
 ## Diagnóstico
 
