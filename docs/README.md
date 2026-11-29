@@ -7,6 +7,7 @@ Esta pasta concentra a documentação principal do projeto.
 ### Documentação Principal
 
 - [**SPEC.md**](./SPEC.md) — Guia oficial para tomada de decisão de produto, arquitetura, design e processo. Leitura obrigatória antes de propor mudanças.
+- [**STACK_MAINTENANCE.md**](./STACK_MAINTENANCE.md) — Fontes de verdade e procedimento para atualizar Expo, React Native, React, Node/npm e versão do aplicativo.
 - [**CHANGELOG.md**](./CHANGELOG.md) — Histórico de versões com descrição de funcionalidades, correções, impactos e compatibilidade.
 - [**WEB_DEPLOY.md**](./WEB_DEPLOY.md) — Instruções de build, deploy e troubleshooting para a versão web estática (GitHub Pages).
 - [**WEB_E2E.md**](./WEB_E2E.md) — Preparação e execução dos testes E2E web, incluindo comparação de preços e backup/restauração com dados representativos.
@@ -60,16 +61,16 @@ Observação:
 - O fluxo não-interativo aceita `npm run new-version -- <tipo|versão> "<texto do changelog>" [n|no|no-commit]`, com `1` (patch), `2` (minor), `3` (major) ou uma versão exata `X.Y.Z`, como `2.1.0`. A opção `4` abre o prompt de versão manual.
 - Quando usado `n`, `no` ou `no-commit`, o script atualiza versão/changelog sem commit e sem push.
 
-## Status Atual
+## Última execução CI de referência
 
-| Métrica                      | Valor                          |
-| ---------------------------- | ------------------------------ |
-| **Versão**                   | 1.11.0                         |
-| **Data**                     | 2026-11-27                     |
-| **Testes**                   | 456 passando (65 suítes)       |
-| **Cobertura de linhas**       | 93,38%                         |
-| **Branches**                 | 86,00%                         |
-| **Statements**               | 91,81%                         |
-| **Funções**                  | 90,00%                         |
+A execução automatizada de referência é o workflow `46021328819`, no commit `b122f3c43c3326921d6bc4b800cced26435b843e` (27/11/2026), com o projeto na versão `1.13.0`. Os números abaixo descrevem exclusivamente aquela execução histórica, não uma garantia do estado atual da branch.
 
-A execução automatizada registrada é o workflow `46021328819`, no commit `b122f3c43c3326921d6bc4b800cced26435b843e` (27/11/2026). TypeScript, 456 testes em 65 suítes, Expo Doctor, CodeQL, verificação de versionamento e as três execuções do E2E Web foram aprovados. O E2E inclui dados nas seis coleções, valida os campos restaurados e confirma que a mesclagem repetida não duplica registros. O build Android Release iniciou após o E2E aprovado, mas o job foi cancelado durante `assembleRelease`; não houve confirmação de APK concluído nessa execução. A validação manual Android/Web da Spec 20 foi concluída e a mini-spec foi movida para `done/`. Consulte `coverages/README.md` para o histórico de cobertura e `specs/README.md` para o status das mini-specs.
+| Métrica | Resultado da execução |
+| --- | ---: |
+| Testes | 456 passando (65 suítes) |
+| Cobertura de linhas | 93,38% |
+| Cobertura de branches | 86,00% |
+| Cobertura de statements | 91,81% |
+| Cobertura de funções | 90,00% |
+
+TypeScript, Expo Doctor, CodeQL, verificação de versionamento e as três execuções do E2E Web foram aprovados. O build Android Release iniciou após o E2E aprovado, mas foi cancelado durante `assembleRelease`; essa execução não confirmou a geração do APK. A validação manual Android/Web da Spec 20 foi concluída. Para resultados recentes, consulte a execução do CI e os relatórios versionados em `coverages/`.
