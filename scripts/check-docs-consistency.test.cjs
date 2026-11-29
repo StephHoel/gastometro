@@ -167,6 +167,14 @@ test('detecta referência do índice para arquivo inexistente', () => {
   })
 })
 
+test('aceita status concluído e status implementada com complemento', () => {
+  withFixture((root) => {
+    fs.writeFileSync(path.join(root, 'docs/specs/done/01-primeira.md'), 'Status: concluído\n')
+    const result = run(root)
+    assert.equal(result.status, 0, result.stderr)
+  })
+})
+
 test('detecta status incompatível com a pasta da mini-spec', () => {
   withFixture((root) => {
     fs.writeFileSync(path.join(root, 'docs/specs/done/01-primeira.md'), 'Status: ativa\n')
