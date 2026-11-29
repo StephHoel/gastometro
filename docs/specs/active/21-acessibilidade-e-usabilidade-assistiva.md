@@ -30,6 +30,8 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 
 - Home/lista de compras e itens da lista.
 - Gerenciamento de múltiplas listas.
+- Contas a pagar.
+- Comparação de preços entre lugares e itens.
 - Calculadora.
 - Formulários de criação e edição de produtos.
 - Central de lembretes e telas de lembretes por lista.
@@ -71,6 +73,7 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 ## Decisões de implementação
 
 - Os componentes reutilizáveis de texto, botões e botões de ícone expõem papéis, rótulos, dicas e estados de acessibilidade.
+- Campos de formulário usam rótulos em português, com possibilidade de contextualização quando o nome genérico do campo for insuficiente.
 - A calculadora identifica as ações de limpar e calcular e anuncia o resultado atualizado por região viva.
 - Ações icon-only informam o contexto do item ou da lista; checkboxes anunciam o nome do produto e seu estado de coleta.
 - Os alvos de toque principais usam dimensão mínima de 44 × 44 pontos; botões textuais usam altura mínima de 48 pontos.
@@ -79,4 +82,4 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - A ampliação de texto permanece habilitada pelo comportamento padrão do React Native, sem limitar o fator de escala.
 - A verificação de contraste usa a fórmula de luminância relativa da WCAG e pode ser executada por `npm run check:a11y:contrast`; o workflow Expo Doctor executa essa verificação em pull requests.
 - Nenhuma preferência de acessibilidade é persistida pelo app.
-- A verificação manual com TalkBack e leitor de tela/navegação por teclado em navegador permanece pendente e deve ser concluída durante a validação do PR.
+- A suíte E2E web cobre navegação por teclado, foco visível e ampliação de 200%; a validação manual com TalkBack e leitor de tela permanece pendente e deve ser concluída durante a validação do PR.
