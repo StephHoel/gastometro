@@ -175,7 +175,7 @@ export default function PriceComparison() {
                 className="min-h-11 justify-center px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                 onPress={() => setBasketSortBy((current) => current === "price" ? "name" : "price")}
               >
-                <Text className="text-sm text-lime-400">Ordenar por {basketSortBy === "price" ? "nome" : "menor total"}</Text>
+                <Text className="text-sm text-white">Ordenar por {basketSortBy === "price" ? "nome" : "menor total"}</Text>
               </TouchableOpacity>
             </Row>
 

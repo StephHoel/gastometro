@@ -95,7 +95,8 @@ describe('Acessibilidade do gerenciamento de listas', () => {
     expect(remove.props.accessibilityHint).toBe('Abre a confirmação para remover esta lista')
     await fireEvent.press(remove)
 
-    expect(screen.getByTestId('custom-alert-dialog').props.role).toBe('dialog')
+    expect(screen.getByTestId('custom-alert-content').props.accessibilityViewIsModal).toBe(true)
+    expect(screen.getByTestId('custom-alert-content').props.accessibilityLabel).toBe(LISTS.confirm_remove_title)
     expect(screen.getByText(LISTS.confirm_remove_title)).toBeTruthy()
     expect(screen.getByText(LISTS.confirm_remove_message('Farmácia'))).toBeTruthy()
     expect(screen.getByRole('button', { name: LISTS.confirm_remove_button })).toBeTruthy()
@@ -108,7 +109,7 @@ describe('Acessibilidade do gerenciamento de listas', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Cancelar' }))
 
     expect(useCartStore.getState().lists.some((list) => list.id === 'list-other')).toBe(true)
-    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
   })
 
   it('remove a lista somente após ativar a confirmação acessível real', async () => {

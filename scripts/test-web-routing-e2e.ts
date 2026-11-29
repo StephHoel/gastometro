@@ -576,7 +576,27 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
   })
 
   await run("gerencia listas por teclado com criação, seleção, renomeação e remoção", async page => {
-    await page.goto(BASE_URL + "/lists", { waitUntil: "networkidle" })
+    await page.addInitScript(() => {
+      const initialList = {
+        id: "list-inicial-e2e",
+        name: "Lista inicial E2E",
+        products: [],
+      }
+      window.localStorage.setItem("gastometro", JSON.stringify({
+        state: {
+          lists: [initialList],
+          activeListId: initialList.id,
+          products: [],
+        },
+        version: 3,
+      }))
+    })
+    // Inicia pela raiz e navega para Listas pela interface para criar uma entrada
+    // real no histórico SPA antes de selecionar uma lista.
+    await page.goto(BASE_URL + "/", { waitUntil: "networkidle" })
+    await page.getByText("Listas", { exact: true }).last().click()
+    await page.waitForURL("**/gastometro/lists")
+    await page.getByRole("button", { name: "Selecionar lista Lista inicial E2E" }).waitFor()
 
     const nameInput = page.getByLabel("Nome da nova lista")
     await nameInput.fill("Lista teclado")
@@ -590,8 +610,13 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.keyboard.press("Enter")
     await page.waitForURL("**/gastometro/")
 
-    await page.goto(BASE_URL + "/lists", { waitUntil: "networkidle" })
+    // Retorna pela navegação da aplicação para preservar a store hidratada em memória.
+    // O histórico do navegador é coberto pelo cenário dedicado de navegação SPA.
+    await page.getByText("Listas", { exact: true }).last().click()
+    await page.waitForURL("**/gastometro/lists")
+
     const renameButton = page.getByRole("button", { name: "Renomear lista Lista teclado" })
+    await renameButton.waitFor({ state: "visible" })
     await renameButton.focus()
     await page.keyboard.press("Enter")
 
