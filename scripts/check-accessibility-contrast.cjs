@@ -88,6 +88,11 @@ const checks = [
   { category: 'Componente gráfico e foco', label: 'Ícone de ação em filtro escuro', foreground: palette.white, background: palette.slate600, minimum: 3 },
   { category: 'Componente gráfico e foco', label: 'Indicador de foco em filtro escuro', foreground: palette.focus, background: palette.slate600, minimum: 3 },
   { category: 'Componente gráfico e foco', label: 'Indicador de foco em cartão intermediário', foreground: palette.focus, background: palette.slate700, minimum: 3 },
+  { category: 'Componente gráfico e foco', label: 'Indicador de foco nos botões do diálogo', foreground: palette.focus, background: palette.slate700, minimum: 3 },
+  { category: 'Componente gráfico e foco', label: 'Indicador de foco no botão de cancelamento do diálogo', foreground: palette.focus, background: palette.red600, minimum: 3 },
+  { category: 'Componente gráfico e foco', label: 'Ícone desabilitado em cartão escuro', foreground: palette.slate400, background: palette.slate700, minimum: 3 },
+  { category: 'Componente gráfico e foco', label: 'Ícone de erro em fundo de diálogo', foreground: palette.red400, background: palette.slate700, minimum: 3 },
+  { category: 'Texto normal', label: 'Mensagem de erro em fundo de diálogo', foreground: palette.white, background: palette.slate700, minimum: 4.5 },
   { category: 'Texto normal', label: 'Texto de filtro selecionado lime-300', foreground: palette.black, background: palette.focus, minimum: 4.5 },
   { category: 'Texto normal', label: 'Texto de ação principal em botão lime-400', foreground: palette.black, background: palette.active, minimum: 4.5 },
 ]

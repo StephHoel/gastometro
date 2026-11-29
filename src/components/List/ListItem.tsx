@@ -1,7 +1,7 @@
 import { ListItemProps } from '@/interfaces/ListItemProps'
 import { FormatTextLine } from '@/utils/functions/StringFunctions'
 import React from 'react'
-import { View, TouchableOpacity, Text } from 'react-native'
+import { Platform, View, TouchableOpacity, Text } from 'react-native'
 import { Divider } from '@/components/Divider'
 import { CheckboxIcon } from '@/components/Icons'
 import { TextWhite } from '@/components/TextWhite'
@@ -9,6 +9,14 @@ import { Delete } from '@/components/TouchableIcons'
 import { SIZE } from '@/constants/size'
 
 export function ListItem({ product, index, totalCount, onDelete, onToggle, onEdit }: ListItemProps) {
+  function handleToggleKeyDown(event: { nativeEvent?: { key?: string }; key?: string; preventDefault?: () => void }) {
+    const key = event.nativeEvent?.key ?? event.key
+    if (key === ' ' || key === 'Spacebar') {
+      event.preventDefault?.()
+      onToggle()
+    }
+  }
+
   return (
     <View className="px-4">
       <View className="flex-row gap-2 items-center">
@@ -21,6 +29,7 @@ export function ListItem({ product, index, totalCount, onDelete, onToggle, onEdi
           accessibilityLabel={product.collected ? `Desmarcar ${product.item} como coletado` : `Marcar ${product.item} como coletado`}
           accessibilityHint="Alterna o estado de coleta deste produto"
           accessibilityState={{ checked: product.collected }}
+          {...(Platform.OS === 'web' ? { onKeyDown: handleToggleKeyDown } as any : {})}
         >
           <CheckboxIcon checked={product.collected} />
         </TouchableOpacity>

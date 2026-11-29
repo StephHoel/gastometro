@@ -1,23 +1,29 @@
 import React from 'react'
-import { fireEvent, render } from '@testing-library/react-native'
+import { fireEvent, render, waitFor } from '@testing-library/react-native'
+import { LISTS } from '@/constants/text/lists'
 import Lists from '@/app/(tabs)/lists'
 import { useCartStore } from '@/stores/CartStore'
 
-const mockShowAlert = jest.fn()
 const mockPush = jest.fn()
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
+  useFocusEffect: jest.fn(),
 }))
 
-jest.mock('@/hooks/useInitAlert', () => ({
-  useInitAlert: (ref: { current: unknown }) => {
-    ref.current = { showAlert: mockShowAlert, hideAlert: jest.fn() }
-  },
-}))
+
 
 jest.mock('@/components/Page', () => ({
-  Page: ({ children }: { children: React.ReactNode }) => children,
+  Page: ({ children, alertRef }: { children: React.ReactNode; alertRef: React.RefObject<import('@/interfaces/CustomAlertRef').CustomAlertRef | null> }) => {
+    const ReactModule = require('react')
+    const { CustomAlert: AlertComponent } = require('@/components/CustomAlert')
+    return ReactModule.createElement(
+      ReactModule.Fragment,
+      null,
+      ReactModule.createElement(AlertComponent, { ref: alertRef }),
+      children,
+    )
+  },
 }))
 
 jest.mock('@/stores/ReminderStore', () => ({
@@ -82,32 +88,37 @@ describe('Acessibilidade do gerenciamento de listas', () => {
     expect(screen.getByLabelText('Nome da nova lista').props.value).toBe('')
   })
 
-  it('identifica a ação de remoção e apresenta confirmação contextual', async () => {
+  it('apresenta a confirmação de remoção no diálogo real e com contexto', async () => {
     const screen = await render(<Lists />)
     const remove = screen.getByRole('button', { name: 'Remover lista Farmácia' })
 
     expect(remove.props.accessibilityHint).toBe('Abre a confirmação para remover esta lista')
     await fireEvent.press(remove)
 
-    expect(mockShowAlert).toHaveBeenCalledWith(expect.objectContaining({
-      title: 'Remover lista',
-      message: expect.stringContaining('Farmácia'),
-    }))
-    expect(mockShowAlert.mock.calls[0][0].buttons[0].text).toBeTruthy()
+    expect(screen.getByTestId('custom-alert-dialog').props.role).toBe('dialog')
+    expect(screen.getByText(LISTS.confirm_remove_title)).toBeTruthy()
+    expect(screen.getByText(LISTS.confirm_remove_message('Farmácia'))).toBeTruthy()
+    expect(screen.getByRole('button', { name: LISTS.confirm_remove_button })).toBeTruthy()
+    expect(useCartStore.getState().lists.some((list) => list.id === 'list-other')).toBe(true)
   })
 
-  it('conclui a remoção somente após a confirmação acessível', async () => {
+  it('cancela a remoção pelo diálogo real sem alterar a lista', async () => {
     const screen = await render(<Lists />)
     await fireEvent.press(screen.getByRole('button', { name: 'Remover lista Farmácia' }))
+    await fireEvent.press(screen.getByRole('button', { name: 'Cancelar' }))
 
-    const confirmation = mockShowAlert.mock.calls[0][0]
-    expect(confirmation.title).toBe('Remover lista')
-    expect(confirmation.message).toContain('Farmácia')
-    expect(confirmation.buttons[0].text).toBeTruthy()
+    expect(useCartStore.getState().lists.some((list) => list.id === 'list-other')).toBe(true)
+    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+  })
 
-    await confirmation.buttons[0].action()
+  it('remove a lista somente após ativar a confirmação acessível real', async () => {
+    const screen = await render(<Lists />)
+    await fireEvent.press(screen.getByRole('button', { name: 'Remover lista Farmácia' }))
+    await fireEvent.press(screen.getByRole('button', { name: LISTS.confirm_remove_button }))
 
-    expect(useCartStore.getState().lists.some((list) => list.id === 'list-other')).toBe(false)
+    await waitFor(() => {
+      expect(useCartStore.getState().lists.some((list) => list.id === 'list-other')).toBe(false)
+    })
     expect(useCartStore.getState().activeListId).toBe('list-active')
   })
 

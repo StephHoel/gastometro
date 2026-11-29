@@ -32,14 +32,15 @@ export const AlertService = {
     })
   },
 
-  ok(title: string, message: string) {
+  ok(title: string, message: string, onClose?: () => void) {
     alertRef?.showAlert({
       title,
       message,
       buttons: [{
         text: alert.share.buttons.ok,
         action: () => { },
-      }]
+      }],
+      onClose,
     })
   },
 

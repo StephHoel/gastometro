@@ -28,6 +28,11 @@ Implementação da mini-spec 21: acessibilidade e usabilidade assistiva.
 - Centralizada a verificação de contraste no job dedicado de acessibilidade do GitHub Actions, evitando execução duplicada no job Expo Doctor. O build continua dependendo das validações funcionais, assistivas, E2E e Expo.
 - Documentado o roteiro de validação manual com TalkBack, teclado, leitor de tela e ampliação. A execução manual permanece pendente; a mini-spec não deve ser marcada como concluída até o registro dessa validação.
 - Ampliados os testes específicos de acessibilidade para executar e confirmar a remoção de listas, validar a inércia de botões desabilitados e alternar a ordenação da cesta completa.
+- O checkbox de coleta passou a ser testado por interação real, verificando alternância bidirecional e estado anunciado, sem depender de atualização artificial por `rerender`.
+- A suíte de formulários agora exercita o componente real de produto e verifica anúncios assertivos para campos obrigatórios, valores negativos e duplicidade, ausência de persistência inválida e recuperação após correção.
+- A remoção de listas passou a ser validada com o componente real de diálogo, cobrindo confirmação e cancelamento sem executar callbacks internos diretamente.
+- Diálogos passaram a mover o foco para a primeira ação, conter Tab/Shift+Tab na web, restaurar o foco ao acionador após fechar, isolar a árvore assistiva e responder ao gesto de escape assistivo em plataformas nativas.
+- Os cenários E2E passaram a ativar ações de confirmação, pagamento e ordenação por teclado, incluindo retorno ao acionador e auditoria axe-core com diálogo aberto.
 - Ampliado o E2E das telas principais para validar o ciclo de foco com Tab e Shift+Tab, incluindo retorno ao controle anterior.
 - Atualizada a documentação para refletir a execução da verificação de contraste no job dedicado de acessibilidade e a separação entre testes funcionais e assistivos.
 

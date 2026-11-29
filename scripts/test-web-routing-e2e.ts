@@ -455,6 +455,55 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
   })
 
 
+  await run("contas permitem alternar pagamento com teclado", async page => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("gastometro-bills", JSON.stringify({
+        state: { bills: [{ id: "a11y-bill", title: "Internet teclado", amount: "99.90", paid: false }] },
+        version: 1,
+      }))
+    })
+    await page.goto(BASE_URL + "/bills", { waitUntil: "networkidle" })
+    const pending = page.getByRole("checkbox", { name: "Marcar conta Internet teclado como paga" })
+    await pending.focus()
+    await page.keyboard.press("Space")
+    const paid = page.getByRole("checkbox", { name: "Marcar conta Internet teclado como pendente" })
+    await paid.waitFor()
+    await paid.focus()
+    await page.keyboard.press("Space")
+    await page.getByRole("checkbox", { name: "Marcar conta Internet teclado como paga" }).waitFor()
+    await auditWebAccessibility(page)
+  })
+
+  await run("ordenação da comparação pode ser alternada por teclado", async page => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("gastometro-price-comparisons", JSON.stringify({
+        state: {
+          places: [{ id: "a11y-market", name: "Mercado teclado" }],
+          entries: [{
+            id: "a11y-entry",
+            itemName: "Arroz teclado",
+            quantityReference: "1 kg",
+            pricesByPlace: [{ placeId: "a11y-market", price: "10.00" }],
+            createdAt: "2026-11-27T10:00:00.000Z",
+            updatedAt: "2026-11-27T10:00:00.000Z",
+          }],
+        },
+        version: 1,
+      }))
+    })
+    await page.goto(BASE_URL + "/price-comparison", { waitUntil: "networkidle" })
+    const itemSort = page.getByRole("button", { name: "Ordenar itens por nome" })
+    await itemSort.focus()
+    await page.keyboard.press("Space")
+    await page.getByRole("button", { name: "Ordenar itens por menor preço" }).waitFor()
+
+    const basketSort = page.getByRole("button", { name: "Ordenar cesta por nome" })
+    await basketSort.focus()
+    await page.keyboard.press("Enter")
+    await page.getByRole("button", { name: "Ordenar cesta por menor total" }).waitFor()
+    await auditWebAccessibility(page)
+  })
+
   await run("audita formulários e diálogos abertos com axe-core", async page => {
     await page.goto(BASE_URL + "/bills", { waitUntil: "networkidle" })
     await page.getByLabel("Nome da conta").waitFor()
@@ -481,8 +530,121 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.waitForTimeout(600)
     await auditWebAccessibility(page)
 
-    await page.getByRole("button", { name: "Cancelar" }).click()
+    const dialog = page.getByRole("dialog")
+    await dialog.waitFor()
+    const dialogButtons = dialog.getByRole("button")
+    assert.equal(await dialogButtons.count(), 2, "O diálogo de remoção deve expor confirmação e cancelamento")
+    const confirmAction = dialogButtons.nth(0)
+    const cancelAction = dialogButtons.nth(1)
+    await page.waitForFunction(
+      (element: Element) => element === document.activeElement,
+      await confirmAction.elementHandle(),
+      { timeout: 5000 },
+    )
+
+    await page.keyboard.press("Tab")
+    assert.equal(
+      await cancelAction.evaluate((element: Element) => element === document.activeElement),
+      true,
+      "Tab deve avançar para cancelar dentro do diálogo",
+    )
+    await page.keyboard.press("Tab")
+    assert.equal(
+      await confirmAction.evaluate((element: Element) => element === document.activeElement),
+      true,
+      "Tab no último botão deve retornar ao primeiro sem escapar do diálogo",
+    )
+    await page.keyboard.press("Shift+Tab")
+    assert.equal(
+      await cancelAction.evaluate((element: Element) => element === document.activeElement),
+      true,
+      "Shift+Tab no primeiro botão deve retornar ao último",
+    )
+
+    await page.keyboard.press("Enter")
     await page.getByText(/Deseja remover a lista "Lista reserva"\?/).waitFor({ state: "detached" })
+    await page.waitForFunction(
+      (element: Element) => element === document.activeElement,
+      await removeButton.elementHandle(),
+      { timeout: 5000 },
+    )
+    await auditWebAccessibility(page)
+  })
+
+  await run("gerencia listas por teclado com criação, seleção, renomeação e remoção", async page => {
+    await page.goto(BASE_URL + "/lists", { waitUntil: "networkidle" })
+
+    const nameInput = page.getByLabel("Nome da nova lista")
+    await nameInput.fill("Lista teclado")
+    const createButton = page.getByRole("button", { name: "Criar lista" })
+    await createButton.focus()
+    await page.keyboard.press("Enter")
+
+    const selectButton = page.getByRole("button", { name: "Selecionar lista Lista teclado" })
+    await selectButton.waitFor()
+    await selectButton.focus()
+    await page.keyboard.press("Enter")
+    await page.waitForURL("**/gastometro/")
+
+    await page.goto(BASE_URL + "/lists", { waitUntil: "networkidle" })
+    const renameButton = page.getByRole("button", { name: "Renomear lista Lista teclado" })
+    await renameButton.focus()
+    await page.keyboard.press("Enter")
+
+    const editName = page.getByLabel("Nome da lista Lista teclado")
+    await editName.fill("Lista teclado renomeada")
+    const saveName = page.getByRole("button", { name: "Salvar nome da lista Lista teclado" })
+    await saveName.focus()
+    await page.keyboard.press("Enter")
+    await page.getByRole("button", { name: "Selecionar lista Lista teclado renomeada" }).waitFor()
+
+    const renamedSelect = page.getByRole("button", { name: "Selecionar lista Lista teclado renomeada" })
+    await renamedSelect.focus()
+    await page.keyboard.press("Enter")
+
+    const removeButton = page.getByRole("button", { name: "Remover lista Lista teclado renomeada" })
+    await removeButton.focus()
+    await page.keyboard.press("Enter")
+    const dialog = page.getByRole("dialog")
+    await dialog.waitFor()
+    await page.keyboard.press("Escape")
+    await dialog.waitFor({ state: "detached" })
+    await page.waitForFunction(
+      (element: Element) => element === document.activeElement,
+      await removeButton.elementHandle(),
+    )
+
+    await removeButton.focus()
+    await page.keyboard.press("Enter")
+    await dialog.waitFor()
+    await page.keyboard.press("Enter")
+    await page.getByRole("button", { name: "Remover lista Lista teclado renomeada" }).waitFor({ state: "detached" })
+    await auditWebAccessibility(page)
+  })
+
+  await run("cria, edita e alterna pagamento de contas sem mouse", async page => {
+    await page.goto(BASE_URL + "/bills", { waitUntil: "networkidle" })
+    await page.getByLabel("Nome da conta").fill("Internet teclado fluxo")
+    await page.getByLabel("Valor da conta").fill("89,90")
+    const addButton = page.getByRole("button", { name: "Adicionar conta" })
+    await addButton.focus()
+    await page.keyboard.press("Enter")
+
+    const editButton = page.getByRole("button", { name: "Editar conta Internet teclado fluxo" })
+    await editButton.waitFor()
+    await editButton.focus()
+    await page.keyboard.press("Enter")
+    await page.getByLabel("Nome da conta").fill("Internet renomeada")
+    await page.getByLabel("Valor da conta").fill("99,90")
+    const saveButton = page.getByRole("button", { name: "Salvar alterações da conta Internet renomeada" })
+    await saveButton.focus()
+    await page.keyboard.press("Enter")
+
+    const paidCheckbox = page.getByRole("checkbox", { name: "Marcar conta Internet renomeada como paga" })
+    await paidCheckbox.waitFor()
+    await paidCheckbox.focus()
+    await page.keyboard.press("Space")
+    await page.getByRole("checkbox", { name: "Marcar conta Internet renomeada como pendente" }).waitFor()
     await auditWebAccessibility(page)
   })
 

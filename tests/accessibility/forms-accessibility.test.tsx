@@ -3,7 +3,6 @@ import { Text } from 'react-native'
 import { waitFor } from '@testing-library/react-native'
 import { Form } from '@/components/Form'
 import { useCartStore } from '@/stores/CartStore'
-import { useRouter } from 'expo-router'
 import { fireEvent, render } from '@testing-library/react-native'
 import { useForm } from 'react-hook-form'
 import { CustomInput } from '@/components/CustomInput'
@@ -109,6 +108,7 @@ describe('Acessibilidade dos formulários', () => {
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: jest.fn() }),
+  useFocusEffect: jest.fn(),
 }))
 
 describe('Acessibilidade da validação real do formulário de produtos', () => {
@@ -167,6 +167,8 @@ describe('Acessibilidade da validação real do formulário de produtos', () => 
     expect(error.props.accessibilityLiveRegion).toBe('assertive')
     expect(useCartStore.getState().products).toHaveLength(1)
     expect(useCartStore.getState().products.some(product => product.item === 'Café')).toBe(false)
+    await fireEvent.press(screen.getByRole('button', { name: 'OK' }))
+    expect(screen.getByLabelText('Quantidade')).toBeTruthy()
   })
 
   it('anuncia duplicidade e preserva a lista sem duplicar o produto', async () => {

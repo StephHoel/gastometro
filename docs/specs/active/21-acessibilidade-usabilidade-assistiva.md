@@ -86,7 +86,7 @@ Estabelecer uma experiência consistente e verificável para leitores de tela e 
 - Nenhuma preferência de acessibilidade é persistida pelo app.
 - A suíte dedicada tests/accessibility/ valida nomes, papéis, dicas, estados e comportamento assistivo em componentes reutilizáveis, itens de lista, calculadora, contas, central de lembretes, lembretes individuais, formulários, alertas e comparação de preços, separadamente dos testes unitários funcionais.
 - Os testes dedicados verificam interações, incluindo alternância de pagamento, criação/seleção/renomeação/remoção confirmada de listas, ordenação de comparação, filtros vazios anunciados por região viva, ações de teclado em campos, bloqueio de botões desabilitados e cancelamento de diálogos.
-- A suíte E2E web verifica avanço de foco com Tab e retorno com Shift+Tab nas telas principais, limites horizontais dos controles interativos após rolagem com zoom de 200%, dimensões mínimas de alvos, foco visível e axe-core.
+- A suíte E2E web verifica avanço de foco com Tab e retorno com Shift+Tab nas telas principais, limites horizontais dos controles interativos após rolagem com zoom de 200%, dimensões mínimas de alvos, foco visível e axe-core. Nos diálogos, valida foco inicial, contenção bidirecional de Tab/Shift+Tab, ativação de cancelamento pelo teclado e retorno ao acionador. Também verifica alternância de pagamento e ordenação por teclado.
 - O inventário de contraste cobre explicitamente combinações de texto, filtros, ações, ícones, estados selecionados e foco; o contorno de foco web e o filtro selecionado usam lime-300 para manter contraste mínimo de 3:1 sobre fundos escuros. O inventário não representa inspeção automática de todos os estilos em runtime.
 - A suíte E2E web usa axe-core para auditar critérios WCAG 2.0/2.1 A e AA nas telas principais, além de cobrir navegação por teclado, foco e ampliação de 200%.
 - A verificação manual com TalkBack e leitor de tela permanece obrigatória e pendente até execução documentada em dispositivos e tecnologias assistivas reais.
@@ -107,6 +107,9 @@ A tabela diferencia os testes dedicados de acessibilidade dos testes funcionais 
 | Comparação de preços | `price-comparison-accessibility.test.tsx` | Rota de comparação | Fluxos E2E web | TalkBack e teclado |
 | Alertas e diálogos | `alerts-accessibility.test.tsx` | Diálogos abertos | Foco inicial, contenção de Tab/Shift+Tab e retorno ao acionador | TalkBack e leitor de tela |
 | Componentes reutilizáveis | `critical-flows-accessibility.test.tsx` | Em cada tela consumidora | Em cada tela consumidora | TalkBack e leitor de tela |
+| Calculadora: campos, ações e anúncio do resultado | `calculator-accessibility.test.tsx`, `critical-flows-accessibility.test.tsx` | Rota da calculadora | Fluxo de cálculo, limpeza, foco e zoom | TalkBack e teclado |
+| Ações do cabeçalho: backup, lembretes, comparação e retorno | `header-actions-accessibility.test.tsx` | Telas que exibem o cabeçalho | Ativação por teclado nos fluxos E2E correspondentes | TalkBack e teclado |
+| Item da lista: coleta, edição e remoção | `list-item-accessibility.test.tsx`, `critical-flows-accessibility.test.tsx` | Tela inicial e lista ativa | Alternância por teclado e foco visível | TalkBack e teclado |
 | Confirmação de remoção e botões desabilitados | `lists-accessibility.test.tsx`, `critical-flows-accessibility.test.tsx` | Fluxos com diálogos abertos | Fluxos E2E web | TalkBack e teclado |
 | Validação dos formulários de produto | `forms-accessibility.test.tsx` e testes de fluxo de formulário | Formulário com erro visível e anunciado | Fluxos E2E web | TalkBack e teclado |
 

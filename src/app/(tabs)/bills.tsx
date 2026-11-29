@@ -13,7 +13,7 @@ import { formatBillAmount, isBillOverdue, validateBill } from '@/services/BillSe
 import { useBillStore } from '@/stores/BillStore'
 import { ParseToFloat, SetCurrency } from '@/utils/functions/MathFunctions'
 import React, { useRef, useState } from 'react'
-import { ScrollView, TextInput, TouchableOpacity, View } from 'react-native'
+import { Platform, ScrollView, TextInput, TouchableOpacity, View } from 'react-native'
 import { useInitAlert } from '@/hooks/useInitAlert'
 
 export default function Bills() {
@@ -69,6 +69,15 @@ export default function Bills() {
     setTitle(bill.title)
     setAmount(bill.amount.replace('.', ','))
     setDueDate(bill.dueDate ?? '')
+  }
+
+  function handlePaymentKeyDown(event: { nativeEvent?: { key?: string; code?: string }; key?: string; code?: string; preventDefault?: () => void }, bill: BillProps) {
+    const key = event.nativeEvent?.key ?? event.key
+    const code = event.nativeEvent?.code ?? event.code
+    if (key === ' ' || key === 'Space' || key === 'Spacebar' || code === 'Space') {
+      event.preventDefault?.()
+      setPaid(bill.id, !bill.paid)
+    }
   }
 
   function confirmRemove(bill: BillProps) {
@@ -234,6 +243,7 @@ export default function Bills() {
                       accessibilityLabel={bill.paid ? `Marcar conta ${bill.title} como pendente` : `Marcar conta ${bill.title} como paga`}
                       accessibilityHint="Alterna o status de pagamento desta conta"
                       accessibilityState={{ checked: bill.paid }}
+                      {...(Platform.OS === 'web' ? { onKeyDown: (event: any) => handlePaymentKeyDown(event, bill) } as any : {})}
                       className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                     >
                       <CheckboxIcon checked={bill.paid} size={SIZE.iconActions} />

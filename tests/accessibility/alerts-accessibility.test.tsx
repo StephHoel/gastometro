@@ -80,4 +80,41 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(screen.getByRole('button', { name: 'OK' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Cancelar' })).toBeNull()
   })
+  it('isola o conteúdo do diálogo e permite fechá-lo pelo escape assistivo', async () => {
+    const alertRef = createRef<CustomAlertRef>()
+    const screen = await render(<CustomAlert ref={alertRef} />)
+
+    await act(() => {
+      alertRef.current?.showAlert({
+        title: 'Confirmação',
+        message: 'Deseja continuar?',
+        buttons: [{ text: 'Continuar', action: jest.fn() }],
+      })
+    })
+
+    const dialog = screen.getByTestId('custom-alert-content')
+    expect(dialog.props.accessibilityViewIsModal).toBe(true)
+    expect(dialog.props.onAccessibilityEscape).toEqual(expect.any(Function))
+
+    await act(() => dialog.props.onAccessibilityEscape())
+    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+  })
+
+  it('fecha o diálogo pela tecla Escape na web', async () => {
+    const alertRef = createRef<CustomAlertRef>()
+    const screen = await render(<CustomAlert ref={alertRef} />)
+
+    await act(() => {
+      alertRef.current?.showAlert({
+        title: 'Confirmação',
+        message: 'Deseja continuar?',
+        buttons: [{ text: 'Continuar', action: jest.fn() }],
+      })
+    })
+
+    const dialog = screen.getByTestId('custom-alert-content')
+    await act(() => dialog.props.onKeyDown({ nativeEvent: { key: 'Escape' }, preventDefault: jest.fn() }))
+    expect(screen.queryByTestId('custom-alert-dialog')).toBeNull()
+  })
+
 })
