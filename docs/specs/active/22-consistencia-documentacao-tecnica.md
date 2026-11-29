@@ -101,28 +101,28 @@ A revisão da branch `feat/22-consistencia-documentacao-tecnica` identificou ent
 
 ### Pendências identificadas na revisão
 
-- [ ] **Corrigir a versão exata do Expo na documentação.** O `package.json` declara `expo ~58.1.0`, mas o README informa `expo ~58.0.25`. O validador verifica apenas o major (`Expo SDK 58`) e, por isso, não detecta essa divergência.
-- [ ] **Remover o badge estático de cobertura do README.** O badge ainda exibe `93.38%`, embora a própria mini-spec determine que percentuais voláteis não sejam mantidos manualmente. Manter o link para os relatórios versionados, sem publicar um percentual fixo.
-- [ ] **Sincronizar `docs/README.md`.** O status atual ainda informa versão `1.11.0`, enquanto a branch já está em `1.13.0`. Revisar também a seção de métricas: os números devem estar associados à execução identificada e à data correspondente, sem serem apresentados como estado atual sem comprovação.
-- [ ] **Revisar o cabeçalho de `docs/SPEC.md`.** A última validação citada registra 439 testes no commit `1f5d909`, enquanto há registro posterior de 456 testes no workflow `46021328819`, de 27/11/2026. Atualizar a referência para a execução comprovada mais recente ou identificá-la explicitamente como histórica, sem misturar resultados de execuções diferentes.
-- [ ] **Completar a validação da stack no script.** Comparar a versão exata/range declarado do Expo no README e no guia principal com `package.json`; validar também a versão de npm documentada contra `package.json > engines`. Não inferir versões exatas apenas pelo major do SDK.
-- [ ] **Ampliar a validação do índice de mini-specs.** Além das contagens, verificar se cada arquivo numerado nas pastas `planned/`, `active/` e `done/` está listado no índice, se não há referências para arquivos inexistentes e se o status declarado no documento corresponde à pasta. Detectar números duplicados entre pastas.
-- [ ] **Revisar os comandos documentados no README.** Remover a duplicação de `npm run check:docs` e conferir se todos os comandos listados existem em `package.json`.
-- [ ] **Documentar o procedimento de manutenção da stack.** Explicar, em documentação de desenvolvimento, quais arquivos devem ser atualizados ao alterar Expo, React Native, React, Node/npm e versão do app, e quais verificações devem ser executadas antes de abrir o PR.
-- [ ] **Validar o comportamento do verificador.** Cobrir cenários válidos e inválidos: documentação sincronizada, versão divergente, dependência divergente, badge volátil, contagem incorreta, arquivo de mini-spec não indexado, link quebrado e status incompatível. A saída de erro deve apontar arquivo, campo e correção esperada.
-- [ ] **Comprovar a execução no CI.** Confirmar que o job `expo-doctor` executa `npm run check:docs` em pull requests e que o job de build depende desse job. Corrigir a descrição da PR para apontar o workflow real (`.github/workflows/build-apk_gh-release.yml`), não um arquivo `expo-doctor.yml` inexistente.
-- [ ] **Alinhar o changelog ao estado real.** A entrada `1.13.0` não deve declarar a Spec 22 concluída enquanto houver pendências desta lista. Registrar a entrega como parcial/em andamento até a validação final; consolidar a conclusão somente quando todos os critérios forem atendidos.
+- [x] **Corrigir a versão exata do Expo na documentação.** O `package.json` declara `expo ~58.1.0`, mas o README informa `expo ~58.0.25`. O validador verifica apenas o major (`Expo SDK 58`) e, por isso, não detecta essa divergência.
+- [x] **Remover o badge estático de cobertura do README.** O badge ainda exibe `93.38%`, embora a própria mini-spec determine que percentuais voláteis não sejam mantidos manualmente. Manter o link para os relatórios versionados, sem publicar um percentual fixo.
+- [x] **Sincronizar `docs/README.md`.** O status atual ainda informa versão `1.11.0`, enquanto a branch já está em `1.13.0`. Revisar também a seção de métricas: os números devem estar associados à execução identificada e à data correspondente, sem serem apresentados como estado atual sem comprovação.
+- [x] **Revisar o cabeçalho de `docs/SPEC.md`.** A última validação citada registra 439 testes no commit `1f5d909`, enquanto há registro posterior de 456 testes no workflow `46021328819`, de 27/11/2026. Atualizar a referência para a execução comprovada mais recente ou identificá-la explicitamente como histórica, sem misturar resultados de execuções diferentes.
+- [x] **Completar a validação da stack no script.** Comparar a versão exata/range declarado do Expo no README e no guia principal com `package.json`; validar também a versão de npm documentada contra `package.json > engines`. Não inferir versões exatas apenas pelo major do SDK.
+- [x] **Ampliar a validação do índice de mini-specs.** Além das contagens, verificar se cada arquivo numerado nas pastas `planned/`, `active/` e `done/` está listado no índice, se não há referências para arquivos inexistentes e se o status declarado no documento corresponde à pasta. Detectar números duplicados entre pastas.
+- [x] **Revisar os comandos documentados no README.** Remover a duplicação de `npm run check:docs` e conferir se todos os comandos listados existem em `package.json`.
+- [x] **Documentar o procedimento de manutenção da stack.** Explicar, em documentação de desenvolvimento, quais arquivos devem ser atualizados ao alterar Expo, React Native, React, Node/npm e versão do app, e quais verificações devem ser executadas antes de abrir o PR.
+- [x] **Adicionar testes automatizados do verificador.** Cobrir cenários válidos e inválidos: documentação sincronizada, versão divergente, dependência divergente, badge volátil, contagem incorreta, arquivo de mini-spec não indexado, link quebrado e status incompatível. A saída de erro deve apontar arquivo, campo e correção esperada.
+- [ ] **Comprovar a execução no CI.** O workflow foi atualizado para executar `npm run test:docs` e `npm run check:docs` no job `expo-doctor`, e o job `build` depende dele. A aprovação efetiva depende da execução desta PR. Confirmar que o job `expo-doctor` executa `npm run check:docs` em pull requests e que o job de build depende desse job. Corrigir a descrição da PR para apontar o workflow real (`.github/workflows/build-apk_gh-release.yml`), não um arquivo `expo-doctor.yml` inexistente.
+- [x] **Alinhar o changelog ao estado real.** A entrada `1.13.0` não deve declarar a Spec 22 concluída enquanto houver pendências desta lista. Registrar a entrega como parcial/em andamento até a validação final; consolidar a conclusão somente quando todos os critérios forem atendidos.
 
 ### Plano de implementação restante
 
 Executar na seguinte ordem, mantendo as alterações rastreáveis:
 
-1. **Higienização documental:** corrigir Expo exato no README, remover badge de cobertura, atualizar `docs/README.md`, revisar o registro de validação em `docs/SPEC.md` e eliminar o comando duplicado.
-2. **Fortalecimento do verificador:** implementar as comparações exatas da stack e a auditoria de integridade do índice de mini-specs, com mensagens de erro acionáveis.
-3. **Testes do verificador:** criar testes automatizados isolados para cenários positivos e negativos, sem depender de rede ou de serviços externos. Os testes devem usar fixtures temporárias e não modificar os documentos reais do repositório.
-4. **Documentação do processo:** registrar o fluxo de atualização da stack e a relação entre fontes de verdade, documentos derivados e verificações obrigatórias.
-5. **Integração contínua:** manter `check:docs` no job `expo-doctor`, confirmar a dependência do job de build e validar o resultado no workflow da PR.
-6. **Fechamento documental:** revisar README, `docs/SPEC.md`, `docs/README.md`, índice de mini-specs e changelog; atualizar o status desta mini-spec somente após todas as verificações e a validação manual.
+1. **Higienização documental:** concluída. Expo exato, badge de cobertura, referência histórica, índice da documentação e comandos do README foram corrigidos.
+2. **Fortalecimento do verificador:** concluído. O script compara ranges exatos de dependências, Node/npm, versão do app, lockfile, comandos, links internos e integridade das mini-specs.
+3. **Testes do verificador:** implementados em `scripts/check-docs-consistency.test.cjs`, com fixtures temporárias e cenários positivos/negativos; a execução local/CI ainda precisa ser confirmada.
+4. **Documentação do processo:** concluída em `docs/STACK_MAINTENANCE.md`.
+5. **Integração contínua:** configuração concluída no workflow existente. Falta comprovar a aprovação do job na execução desta PR.
+6. **Fechamento documental:** documentos revisados. Manter esta mini-spec ativa até a execução CI aprovada e validação final.
 
 ### Critério de conclusão revisado
 
