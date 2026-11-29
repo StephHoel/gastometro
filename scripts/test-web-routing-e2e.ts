@@ -599,14 +599,32 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await page.getByRole("button", { name: "Selecionar lista Lista inicial E2E" }).waitFor()
 
     const nameInput = page.getByLabel("Nome da nova lista")
-    await nameInput.fill("Lista teclado")
     const createButton = page.getByRole("button", { name: "Criar lista" })
-    await createButton.focus()
+
+    // O teste parte de um campo nativo e percorre a ordem real de tabulação.
+    // Não usa focus() em TouchableOpacity: no React Native Web, esse método
+    // pode não refletir a navegação sequencial que o usuário utiliza.
+    const tabToControl = async (target: any, startFrom: any, description: string) => {
+      await startFrom.focus()
+      let focused = await target.evaluate(
+        (element: Element) => element === document.activeElement,
+      )
+      for (let attempt = 0; !focused && attempt < 30; attempt += 1) {
+        await page.keyboard.press("Tab")
+        focused = await target.evaluate(
+          (element: Element) => element === document.activeElement,
+        )
+      }
+      assert.equal(focused, true, description)
+    }
+
+    await nameInput.fill("Lista teclado")
+    await tabToControl(createButton, nameInput, "Criar lista deve ser alcançável por Tab")
     await page.keyboard.press("Enter")
 
     const selectButton = page.getByRole("button", { name: "Selecionar lista Lista teclado" })
     await selectButton.waitFor()
-    await selectButton.focus()
+    await tabToControl(selectButton, nameInput, "Selecionar lista deve ser alcançável por Tab")
     await page.keyboard.press("Enter")
     await page.waitForURL("**/gastometro/")
 
@@ -617,40 +635,32 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
 
     const renameButton = page.getByRole("button", { name: "Renomear lista Lista teclado" })
     await renameButton.waitFor({ state: "visible" })
-    await renameButton.focus()
+    await tabToControl(renameButton, nameInput, "Renomear lista deve ser alcançável por Tab")
     await page.keyboard.press("Enter")
 
     const editName = page.getByRole("textbox", { name: "Nome da lista Lista teclado" })
     await editName.fill("Lista teclado renomeada")
     const saveName = page.getByRole("button", { name: "Salvar nome da lista Lista teclado" })
-    await saveName.focus()
+    await tabToControl(saveName, editName, "Salvar nome deve ser alcançável por Tab")
     await page.keyboard.press("Enter")
-    await page.getByRole("button", { name: "Selecionar lista Lista teclado renomeada" }).waitFor()
 
     const renamedSelect = page.getByRole("button", { name: "Selecionar lista Lista teclado renomeada" })
-    await renamedSelect.focus()
+    await renamedSelect.waitFor()
+    await tabToControl(renamedSelect, nameInput, "Lista renomeada deve ser alcançável por Tab")
     await page.keyboard.press("Enter")
+    await page.waitForURL("**/gastometro/")
+
+    await page.getByText("Listas", { exact: true }).last().click()
+    await page.waitForURL("**/gastometro/lists")
 
     const removeButton = page.getByRole("button", { name: "Remover lista Lista teclado renomeada" })
     await removeButton.waitFor({ state: "visible" })
-    // Percorre a ordem real de tabulação. TouchableOpacity no React Native Web
-    // nem sempre aceita focus() programático, então o teste deve usar a navegação
-    // que uma pessoa usuária de teclado realmente utiliza.
-    const removeButtonHandle = await removeButton.elementHandle()
-    let removeButtonFocused = await removeButton.evaluate(
-      (element: Element) => element === document.activeElement,
-    )
-    for (let attempt = 0; !removeButtonFocused && attempt < 80; attempt += 1) {
-      await page.keyboard.press("Tab")
-      removeButtonFocused = await removeButton.evaluate(
-        (element: Element) => element === document.activeElement,
-      )
-    }
-    assert.equal(
-      removeButtonFocused,
-      true,
+    await tabToControl(
+      removeButton,
+      nameInput,
       "O botão de remoção deve ser alcançável pela navegação sequencial com Tab",
     )
+    const removeButtonHandle = await removeButton.elementHandle()
     await page.keyboard.press("Enter")
     const dialog = page.getByTestId("custom-alert-content")
     await dialog.waitFor({ state: "visible" })

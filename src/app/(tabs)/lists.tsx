@@ -136,6 +136,7 @@ export default function Lists() {
           activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Criar lista"
+          focusable
           onPress={handleCreateList}
         >
           <AddIcon size={SIZE.iconButton} color={COLORS.black} />
@@ -178,6 +179,7 @@ export default function Lists() {
                     onPress={() => handleSelectList(item.id)}
                     accessibilityRole="button"
                     accessibilityLabel={`Selecionar lista ${item.name}`}
+          focusable
                     accessibilityState={{ selected: isActive }}
                     className="flex-1 min-h-11 justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                   >
@@ -205,6 +207,7 @@ export default function Lists() {
                         activeOpacity={0.7}
                         accessibilityRole="button"
                         accessibilityLabel={`Salvar nome da lista ${item.name}`}
+          focusable
                       >
                         <Text className="text-black font-bold text-xs">
                           {LISTS.rename_save}
@@ -216,6 +219,7 @@ export default function Lists() {
                         activeOpacity={0.7}
                         accessibilityRole="button"
                         accessibilityLabel={`Cancelar edição da lista ${item.name}`}
+          focusable
                       >
                         <Text className="text-white text-xs">
                           {LISTS.rename_cancel}
@@ -230,6 +234,7 @@ export default function Lists() {
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel={`Abrir lembretes da lista ${item.name}`}
+          focusable
                         className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                       >
                         <NotificationIcon size={SIZE.iconActions} />
@@ -240,6 +245,7 @@ export default function Lists() {
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel={`Renomear lista ${item.name}`}
+          focusable
                         className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                       >
                         <EditIcon size={SIZE.iconActions} />
@@ -250,6 +256,7 @@ export default function Lists() {
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel={`Remover lista ${item.name}`}
+          focusable
                         accessibilityHint="Abre a confirmação para remover esta lista"
                         className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
                       >
