@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.13.0 - 2026-11-29
+
+Trabalho de consistência e validação da documentação técnica iniciado pela mini-spec 22. A implementação permanece em andamento nesta PR até a aprovação dos critérios de aceite.
+
+### Documentação e fontes de verdade
+
+- README e guia principal alinhados à versão declarada do Expo SDK 58, React Native 0.88.1, React 19.3.0 e Node 24.
+- Removidos badges estáticos de quantidade de testes e percentual de cobertura.
+- Atualizada a referência de execução CI em `docs/SPEC.md` e identificados os resultados como históricos em `docs/README.md`.
+- Adicionado o guia `docs/STACK_MAINTENANCE.md`, com fontes de verdade e procedimento de atualização.
+- Índice de mini-specs mantido como referência de status, com validação de links, numeração e pasta correspondente.
+
+### Automação
+
+- `npm run check:docs` valida versões, stack, badges, comandos documentados, links internos e integridade do índice de mini-specs.
+- `npm run test:docs` cobre cenários válidos e inválidos do verificador com fixtures temporárias.
+- O workflow `.github/workflows/build-apk_gh-release.yml` executa os testes e a verificação documental no job `expo-doctor`, do qual o job de build depende.
+- A Spec 22 não é declarada concluída neste changelog enquanto a validação final da PR não for aprovada.
+
 ## 1.12.0 - 2026-11-27
 
 Implementação da mini-spec 21: acessibilidade e usabilidade assistiva.

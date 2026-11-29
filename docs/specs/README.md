@@ -42,8 +42,8 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 ### Ativas/Em andamento
 
 - [Suíte de testes automatizados](./active/05-testes-automatizados.md)
+- [Consistência e validação da documentação técnica](./active/22-consistencia-documentacao-tecnica.md)
 
-### Planejadas (ordem de prioridade)
+### Planejadas
 
-1. [Consistência e validação da documentação técnica](./planned/22-consistencia-documentacao-tecnica.md)
-2. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)
+1. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)
