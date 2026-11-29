@@ -92,7 +92,7 @@ describe('Acessibilidade de alertas e diálogos', () => {
       })
     })
 
-    const dialog = screen.getByTestId('custom-alert-content')
+    const dialog = screen.getByTestId('custom-alert-dialog')
     expect(dialog.props.accessibilityViewIsModal).toBe(true)
     expect(dialog.props.onAccessibilityEscape).toEqual(expect.any(Function))
 

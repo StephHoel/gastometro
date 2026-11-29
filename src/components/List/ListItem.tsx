@@ -9,12 +9,46 @@ import { Delete } from '@/components/TouchableIcons'
 import { SIZE } from '@/constants/size'
 
 export function ListItem({ product, index, totalCount, onDelete, onToggle, onEdit }: ListItemProps) {
-  function handleToggleKeyDown(event: { nativeEvent?: { key?: string }; key?: string; preventDefault?: () => void }) {
-    const key = event.nativeEvent?.key ?? event.key
-    if (key === ' ' || key === 'Spacebar') {
-      event.preventDefault?.()
-      onToggle()
+  function renderCollectControl() {
+    const accessibilityLabel = product.collected
+      ? `Desmarcar ${product.item} como coletado`
+      : `Marcar ${product.item} como coletado`
+
+    if (Platform.OS === 'web') {
+      return React.createElement('button', {
+        type: 'button',
+        role: 'checkbox',
+        'aria-label': accessibilityLabel,
+        'aria-checked': product.collected,
+        'aria-description': 'Alterna o estado de coleta deste produto',
+        onClick: onToggle,
+        className: 'min-w-11 min-h-11 flex-row items-center justify-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400',
+        style: {
+          minWidth: 44,
+          minHeight: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 0,
+          border: 0,
+          background: 'transparent',
+          cursor: 'pointer',
+        },
+      }, <CheckboxIcon checked={product.collected} />)
     }
+
+    return (
+      <TouchableOpacity
+        onPress={onToggle}
+        className="min-w-11 min-h-11 flex-row items-center justify-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
+        accessibilityRole="checkbox"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityHint="Alterna o estado de coleta deste produto"
+        accessibilityState={{ checked: product.collected }}
+      >
+        <CheckboxIcon checked={product.collected} />
+      </TouchableOpacity>
+    )
   }
 
   return (
@@ -22,17 +56,7 @@ export function ListItem({ product, index, totalCount, onDelete, onToggle, onEdi
       <View className="flex-row gap-2 items-center">
         <Delete action={onDelete} size={SIZE.iconActions} accessibilityLabel={`Remover ${product.item}`} accessibilityHint="Remove este produto da lista" />
 
-        <TouchableOpacity
-          onPress={onToggle}
-          className="min-w-11 min-h-11 flex-row items-center justify-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
-          accessibilityRole="checkbox"
-          accessibilityLabel={product.collected ? `Desmarcar ${product.item} como coletado` : `Marcar ${product.item} como coletado`}
-          accessibilityHint="Alterna o estado de coleta deste produto"
-          accessibilityState={{ checked: product.collected }}
-          {...(Platform.OS === 'web' ? { onKeyDown: handleToggleKeyDown } as any : {})}
-        >
-          <CheckboxIcon checked={product.collected} />
-        </TouchableOpacity>
+        {renderCollectControl()}
 
         <TouchableOpacity onPress={onEdit} className="flex-1 min-h-11 justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400" accessibilityRole="button" accessibilityLabel={`Editar ${product.item}`} accessibilityHint="Abre o formulário de edição do produto">
           {product.collected ? (

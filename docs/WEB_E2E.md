@@ -43,6 +43,8 @@ O comando:
 - A auditoria axe-core executa WCAG 2.0/2.1 A e AA na tela inicial, calculadora, listas, contas, central de lembretes e comparação de preços; também verifica formulários e diálogos de validação/remoção enquanto estão abertos.
 - Nas telas de listas, contas, lembretes e comparação, a navegação E2E verifica foco por teclado, avanço com Tab e retorno com Shift+Tab ao controle anterior, dimensões visíveis dos controles, alvos de ícone/checkbox com pelo menos 44 × 44 px e ausência de corte horizontal dos controles interativos após a rolagem em zoom de 200%.
 - Um cenário dedicado abre o formulário de contas, aciona e audita o alerta de validação, cria listas, abre o diálogo de remoção e audita o conteúdo modal e a tela após o fechamento.
+- O gerenciamento de listas é percorrido por teclado: criação, seleção, renomeação, cancelamento da remoção por Escape, retorno do foco ao acionador e confirmação da remoção por Enter.
+- O fluxo de contas cria e edita uma conta por teclado e alterna seu estado de pagamento com Espaço. O cenário específico de pagamento também verifica a alternância nos dois sentidos.
 - Uma rota inexistente recebe a resposta 404 do servidor estático, executa o redirecionamento de `404.html`, restaura o caminho original e exibe a tela própria `Página não encontrada`.
 - O fluxo de comparação cadastra quatro lugares e um item com preços empatados, confere os destaques de menor e maior oferta e a diferença percentual, verifica a chave `gastometro-price-comparisons` no armazenamento local e recarrega a página para confirmar a persistência.\n- O fluxo de backup prepara dados sintéticos não vazios nas seis coleções (listas, produtos, lembretes, contas, locais e comparações), incluindo referências entre lembrete/lista/produto e preço/local. Exporta o JSON v2 e verifica IDs, valores e referências no conteúdo do arquivo.
 - O mesmo fluxo importa o arquivo e confere os valores exatos das seis contagens, cancela a confirmação de substituição e verifica que a prévia continua disponível. Em seguida limpa as quatro chaves persistidas, recarrega a aplicação para simular uma instalação limpa, importa novamente e confirma a substituição. Por fim, lê as quatro chaves persistidas e verifica quantidades, campos, estado de coleta/pagamento, valores monetários, metadados e referências. Uma nova importação do mesmo arquivo valida a mesclagem idempotente: os registros idênticos permanecem únicos e inalterados.
@@ -68,3 +70,11 @@ Se o navegador ainda não estiver instalado, repita a preparação do Chromium. 
 - A resolução individual dos seis tipos de conflito e as falhas de persistência/rollback são cobertas pela suíte de testes de interação e serviços, não por este cenário E2E.
 - A suíte não substitui testes E2E Android/iOS, leitor de tela ou validação manual com TalkBack, nem valida todas as operações de edição e remoção.
 - O escopo não inclui carga ou desempenho.
+
+
+### Fluxos assistivos adicionais
+
+- Gerenciamento de listas por teclado: criação, seleção, renomeação, cancelamento com Escape, retorno do foco ao acionador e confirmação com Enter.
+- Produtos por teclado: criação, coleta/descoleta com Espaço, edição e remoção com confirmação pelo teclado.
+- Contas por teclado: criação, edição e alternância do pagamento com Espaço.
+- Os cenários verificam os nomes acessíveis e o estado resultante, não apenas a possibilidade de focar os controles.

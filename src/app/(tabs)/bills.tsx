@@ -71,13 +71,46 @@ export default function Bills() {
     setDueDate(bill.dueDate ?? '')
   }
 
-  function handlePaymentKeyDown(event: { nativeEvent?: { key?: string; code?: string }; key?: string; code?: string; preventDefault?: () => void }, bill: BillProps) {
-    const key = event.nativeEvent?.key ?? event.key
-    const code = event.nativeEvent?.code ?? event.code
-    if (key === ' ' || key === 'Space' || key === 'Spacebar' || code === 'Space') {
-      event.preventDefault?.()
-      setPaid(bill.id, !bill.paid)
+  function renderPaymentControl(bill: BillProps) {
+    const accessibilityLabel = bill.paid
+      ? `Marcar conta ${bill.title} como pendente`
+      : `Marcar conta ${bill.title} como paga`
+
+    if (Platform.OS === 'web') {
+      return React.createElement('button', {
+        type: 'button',
+        role: 'checkbox',
+        'aria-label': accessibilityLabel,
+        'aria-checked': bill.paid,
+        'aria-description': 'Alterna o status de pagamento desta conta',
+        onClick: () => setPaid(bill.id, !bill.paid),
+        className: 'min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400',
+        style: {
+          minWidth: 44,
+          minHeight: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 0,
+          border: 0,
+          background: 'transparent',
+          cursor: 'pointer',
+        },
+      }, <CheckboxIcon checked={bill.paid} size={SIZE.iconActions} />)
     }
+
+    return (
+      <TouchableOpacity
+        onPress={() => setPaid(bill.id, !bill.paid)}
+        accessibilityRole="checkbox"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityHint="Alterna o status de pagamento desta conta"
+        accessibilityState={{ checked: bill.paid }}
+        className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
+      >
+        <CheckboxIcon checked={bill.paid} size={SIZE.iconActions} />
+      </TouchableOpacity>
+    )
   }
 
   function confirmRemove(bill: BillProps) {
@@ -237,17 +270,7 @@ export default function Bills() {
                       <TrashIcon size={SIZE.iconActions} />
                     </TouchableOpacity>
 
-                    <TouchableOpacity
-                      onPress={() => setPaid(bill.id, !bill.paid)}
-                      accessibilityRole="checkbox"
-                      accessibilityLabel={bill.paid ? `Marcar conta ${bill.title} como pendente` : `Marcar conta ${bill.title} como paga`}
-                      accessibilityHint="Alterna o status de pagamento desta conta"
-                      accessibilityState={{ checked: bill.paid }}
-                      {...(Platform.OS === 'web' ? { onKeyDown: (event: any) => handlePaymentKeyDown(event, bill) } as any : {})}
-                      className="min-w-11 min-h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
-                    >
-                      <CheckboxIcon checked={bill.paid} size={SIZE.iconActions} />
-                    </TouchableOpacity>
+                    {renderPaymentControl(bill)}
 
                     <TouchableOpacity
                       onPress={() => editBill(bill)}

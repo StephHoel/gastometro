@@ -591,7 +591,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await renameButton.focus()
     await page.keyboard.press("Enter")
 
-    const editName = page.getByLabel("Nome da lista Lista teclado")
+    const editName = page.getByRole("textbox", { name: "Nome da lista Lista teclado" })
     await editName.fill("Lista teclado renomeada")
     const saveName = page.getByRole("button", { name: "Salvar nome da lista Lista teclado" })
     await saveName.focus()
@@ -645,6 +645,90 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
     await paidCheckbox.focus()
     await page.keyboard.press("Space")
     await page.getByRole("checkbox", { name: "Marcar conta Internet renomeada como pendente" }).waitFor()
+    await auditWebAccessibility(page)
+  })
+
+  await run("filtra lembretes por teclado e anuncia resultados vazios", async page => {
+    const timestamp = "2026-11-28T10:00:00.000Z"
+    await page.addInitScript((createdAt: string) => {
+      window.localStorage.setItem("gastometro-reminders", JSON.stringify({
+        state: {
+          reminders: [
+            { id: "reminder-active", title: "Lembrete ativo E2E", datetimeISO: "2026-12-10T10:00:00.000Z", enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-disabled", title: "Lembrete desativado E2E", datetimeISO: "2026-12-11T10:00:00.000Z", enabled: false, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-overdue", title: "Lembrete vencido E2E", datetimeISO: "2026-11-01T10:00:00.000Z", enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+          ],
+        },
+        version: 3,
+      }))
+    }, timestamp)
+
+    await page.goto(BASE_URL + "/reminders", { waitUntil: "networkidle" })
+    await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()
+
+    const activateFilter = async (label: string) => {
+      const filter = page.getByRole("button", { name: "Filtrar lembretes: " + label })
+      await filter.focus()
+      await page.keyboard.press("Enter")
+    }
+
+    await activateFilter("Ativos")
+    await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor({ state: "detached" })
+
+    await activateFilter("Desativados")
+    await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor({ state: "detached" })
+
+    await activateFilter("Vencidos")
+    await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor({ state: "detached" })
+
+    await auditWebAccessibility(page)
+  })
+
+  await run("cria, coleta, edita e remove produtos por teclado", async page => {
+    await page.goto(BASE_URL + "/", { waitUntil: "networkidle" })
+    const addItem = page.getByRole("button", { name: "Adicionar item à lista" })
+    await addItem.focus()
+    await page.keyboard.press("Enter")
+
+    await page.getByLabel("Item", { exact: true }).fill("Arroz teclado")
+    await page.getByLabel("Quantidade", { exact: true }).fill("2")
+    await page.getByLabel("Preço", { exact: true }).fill("12,50")
+    const create = page.getByRole("button", { name: "Adicionar produto à lista" })
+    await create.focus()
+    await page.keyboard.press("Enter")
+
+    const collect = page.getByRole("checkbox", { name: "Marcar Arroz teclado como coletado" })
+    await collect.waitFor()
+    await collect.focus()
+    await page.keyboard.press("Space")
+    const collected = page.getByRole("checkbox", { name: "Desmarcar Arroz teclado como coletado" })
+    await collected.waitFor()
+    assert.equal(await collected.getAttribute("aria-checked"), "true")
+
+    const edit = page.getByRole("button", { name: "Editar Arroz teclado" })
+    await edit.focus()
+    await page.keyboard.press("Enter")
+    await page.getByLabel("Item", { exact: true }).fill("Arroz integral teclado")
+    const save = page.getByRole("button", { name: "Salvar alterações do produto Arroz teclado" })
+    await save.focus()
+    await page.keyboard.press("Enter")
+
+    const remove = page.getByRole("button", { name: "Remover Arroz integral teclado" })
+    await remove.waitFor()
+    await remove.focus()
+    await page.keyboard.press("Enter")
+    const dialog = page.getByRole("dialog")
+    await dialog.waitFor()
+    const confirm = dialog.getByRole("button", { name: "Remover", exact: true })
+    await confirm.focus()
+    await page.keyboard.press("Enter")
+    await page.getByRole("checkbox", { name: "Marcar Arroz integral teclado como coletado" }).waitFor({ state: "detached" })
     await auditWebAccessibility(page)
   })
 

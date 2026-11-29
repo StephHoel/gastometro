@@ -36,15 +36,13 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
   }
 
   function handleDialogKeyDown(event: { nativeEvent?: { key?: string; shiftKey?: boolean }; preventDefault?: () => void }) {
-    if (Platform.OS !== 'web') return
-
     if (event.nativeEvent?.key === 'Escape') {
       event.preventDefault?.()
       internalHideAlert()
       return
     }
 
-    if (event.nativeEvent?.key !== 'Tab') return
+    if (Platform.OS !== 'web' || event.nativeEvent?.key !== 'Tab') return
 
     const actions = actionRefs.current.filter((action): action is { focus?: () => void } => action !== null)
     if (actions.length === 0) return
@@ -103,9 +101,6 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
 
   return (
     <Modal
-      role="dialog"
-      accessibilityLabel={title}
-      testID="custom-alert-dialog"
       transparent
       animationType="fade"
       visible={isVisible}
@@ -120,9 +115,16 @@ export function CustomAlert({ ref }: { ref: ForwardedRef<CustomAlertRef> }) {
         <View
           ref={dialogRef}
           accessibilityViewIsModal
+          accessibilityLabel={title}
           onAccessibilityEscape={internalHideAlert}
-          {...({ onKeyDown: handleDialogKeyDown, tabIndex: -1 } as any)}
-          testID="custom-alert-content"
+          {...({
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': title,
+            onKeyDown: handleDialogKeyDown,
+            tabIndex: -1,
+          } as any)}
+          testID="custom-alert-dialog"
           className="p-5 bg-slate-700 rounded-lg items-center"
           style={{ width: alertWidth }}
         >
