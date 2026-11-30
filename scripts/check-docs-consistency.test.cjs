@@ -400,3 +400,23 @@ test('detecta documentação desatualizada sobre os ecossistemas do Dependabot',
     assert.match(result.stderr, /ecossistemas do Dependabot desatualizados/)
   })
 })
+
+
+test('atualiza cobertura de linhas sem exigir badge estático no README', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gastometro-coverage-docs-'))
+  try {
+    const coverageReadme = path.join(root, 'docs', 'coverages', 'README.md')
+    fs.mkdirSync(path.dirname(coverageReadme), { recursive: true })
+    fs.writeFileSync(coverageReadme, '# Cobertura\\n\\nCobertura de linhas na última execução: 91.00%.\\n')
+
+    const updateScript = path.join(__dirname, 'update-coverage-docs.js')
+    const result = spawnSync(process.execPath, [updateScript, root, '94.34'], {
+      encoding: 'utf8',
+    })
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(fs.readFileSync(coverageReadme, 'utf8'), /Cobertura de linhas na última execução: 94\.34%/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
