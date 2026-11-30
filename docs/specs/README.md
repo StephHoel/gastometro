@@ -43,7 +43,7 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 
 ### Ativas/Em andamento
 
-
+Nenhuma mini-spec ativa no momento.
 ### Planejadas
 
 1. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)
