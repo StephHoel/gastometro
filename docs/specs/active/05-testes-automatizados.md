@@ -17,6 +17,20 @@ O objetivo desta implementação é auditar a proteção existente, preencher la
 
 Manter uma suíte automatizada confiável, determinística e executável localmente sem emulador, capaz de detectar regressões nas regras de negócio e nos principais fluxos de usuário do Gastômetro.
 
+## Auditoria inicial da implementação (2026-11-30)
+
+Inventário realizado sobre a árvore de `main` usada como base desta PR:
+
+- 140 arquivos TypeScript/TSX em `src/`.
+- 76 arquivos de teste distribuídos entre acessibilidade (11), app (2), componentes (21), constantes (1), enums (1), hooks (2), serviços (21), stores (8) e utils (9).
+- Configuração Jest já possui `jest-expo`, setup global, mapeamento de aliases e gate de 80% para statements, branches, functions e lines.
+- O setup limpa chamadas de mocks antes de cada teste e limpa AsyncStorage depois de cada teste.
+- As rotas de criação e edição de produto apareciam em um teste de renderização superficial dentro de `form-calculator-layout.test.tsx`; não havia arquivo de teste dedicado em `tests/app/` para essas rotas.
+- Esta PR acrescenta cenários dedicados para validar título, ícone, parâmetro de rota, recuperação do produto e fallback quando o ID não encontra registro.
+- A pasta de relatórios possui 15 CSVs versionados, sendo o mais recente `2026-06-24_16-33.csv`. A execução CI de 27/11/2026 tem percentuais registrados na documentação, mas não há CSV dessa execução versionado no diretório. A ausência foi explicitada em `docs/coverages/README.md`.
+
+A auditoria de inventário está concluída. A análise detalhada de linhas/branches descobertos depende de uma execução de cobertura nesta branch e permanece pendente; não se deve inferir lacunas de cobertura apenas pela contagem de arquivos.
+
 ## Escopo e plano de implementação
 
 ### 1. Auditoria da suíte
