@@ -16,6 +16,10 @@ function Harness({ refValue }: { refValue: RefObject<CustomAlertRef | null> | nu
 }
 
 describe('useInitAlert', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   const focusEffectMock = useFocusEffect as jest.Mock
   let focusCallback: (() => void) | undefined
 
