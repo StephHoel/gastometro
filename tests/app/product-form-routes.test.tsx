@@ -1,80 +1,46 @@
 import React from 'react'
-import { render } from '@testing-library/react-native'
+import { fireEvent, render, waitFor } from '@testing-library/react-native'
+import { useLocalSearchParams } from 'expo-router'
 import Add from '@/app/list/add'
 import Edit from '@/app/list/edit/[id]'
-import { INPUTS } from '@/constants/text/inputs'
-
-const mockUseLocalSearchParams = jest.fn()
-const mockGetProduct = jest.fn()
-
-jest.mock('expo-router', () => ({
-  useLocalSearchParams: () => mockUseLocalSearchParams(),
-}))
-
-jest.mock('@/stores/CartStore', () => ({
-  useCartStore: () => ({ get: (id: string) => mockGetProduct(id) }),
-}))
-
-jest.mock('@/components/Form', () => {
-  const ReactModule = jest.requireActual('react') as typeof import('react')
-  const { Text, View } = jest.requireActual('react-native') as typeof import('react-native')
-
-  return {
-    Form: ({ data, buttonTitle, children }: { data?: { item: string }; buttonTitle: string; children: React.ReactNode }) =>
-      ReactModule.createElement(
-        View,
-        { testID: 'product-form' },
-        ReactModule.createElement(Text, { testID: 'form-title' }, buttonTitle),
-        ReactModule.createElement(Text, { testID: 'form-product' }, data?.item ?? 'novo produto'),
-        children,
-      ),
-  }
-})
-
-jest.mock('@/components/Header', () => ({
-  Header: () => {
-    const ReactModule = jest.requireActual('react') as typeof import('react')
-    const { Text } = jest.requireActual('react-native') as typeof import('react-native')
-    return ReactModule.createElement(Text, null, 'Cabeçalho')
-  },
-}))
-
-jest.mock('@/components/Icons', () => ({
-  AddIcon: () => {
-    const ReactModule = jest.requireActual('react') as typeof import('react')
-    const { Text } = jest.requireActual('react-native') as typeof import('react-native')
-    return ReactModule.createElement(Text, null, 'Ícone adicionar')
-  },
-  EditIcon: () => {
-    const ReactModule = jest.requireActual('react') as typeof import('react')
-    const { Text } = jest.requireActual('react-native') as typeof import('react-native')
-    return ReactModule.createElement(Text, null, 'Ícone editar')
-  },
-}))
-
-jest.mock('@/components/Screen', () => ({
-  KeyboardScreen: ({ children }: { children: React.ReactNode }) => {
-    const ReactModule = jest.requireActual('react') as typeof import('react')
-    const { View } = jest.requireActual('react-native') as typeof import('react-native')
-    return ReactModule.createElement(View, null, children)
-  },
-}))
+import { ROUTES } from '@/constants/routes'
+import { useCartStore } from '@/stores/CartStore'
+import { mockPush } from '../setup/mocks/expo-router'
 
 describe('rotas de criação e edição de produto', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    ;(useLocalSearchParams as jest.Mock).mockReturnValue({})
+
+    useCartStore.setState({
+      lists: [{ id: 'list-1', name: 'Mercado', products: [] }],
+      activeListId: 'list-1',
+      products: [],
+    })
   })
 
-  it('renderiza o formulário de criação com o título e ícone corretos', async () => {
-    const { getByTestId, getByText } = await render(<Add />)
+  it('cria produto pela rota e persiste os campos informados', async () => {
+    const screen = await render(<Add />)
 
-    expect(getByTestId('form-title').props.children).toBe(INPUTS.buttons.add)
-    expect(getByTestId('form-product').props.children).toBe('novo produto')
-    expect(getByText('Ícone adicionar')).toBeTruthy()
-    expect(getByText('Cabeçalho')).toBeTruthy()
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Arroz')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '2')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '12,50')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    await waitFor(() => {
+      expect(useCartStore.getState().products).toEqual([
+        expect.objectContaining({
+          item: 'Arroz',
+          quantity: '2',
+          price: '12,50',
+          collected: false,
+        }),
+      ])
+      expect(mockPush).toHaveBeenCalledWith(ROUTES.Index)
+    })
   })
 
-  it('carrega o produto identificado pela rota e apresenta o formulário de edição', async () => {
+  it('carrega e atualiza o produto identificado pelo parâmetro da rota', async () => {
     const product = {
       id: 'product-1',
       item: 'Arroz',
@@ -82,24 +48,46 @@ describe('rotas de criação e edição de produto', () => {
       price: '12,50',
       collected: true,
     }
-    mockUseLocalSearchParams.mockReturnValue({ id: 'product-1' })
-    mockGetProduct.mockReturnValue(product)
+    useCartStore.setState({
+      lists: [{ id: 'list-1', name: 'Mercado', products: [product] }],
+      activeListId: 'list-1',
+      products: [product],
+    })
+    ;(useLocalSearchParams as jest.Mock).mockReturnValue({ id: 'product-1' })
 
-    const { getByTestId, getByText } = await render(<Edit />)
+    const screen = await render(<Edit />)
 
-    expect(mockGetProduct).toHaveBeenCalledWith('product-1')
-    expect(getByTestId('form-title').props.children).toBe(INPUTS.buttons.edit)
-    expect(getByTestId('form-product').props.children).toBe('Arroz')
-    expect(getByText('Ícone editar')).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByLabelText('Item').props.value).toBe('Arroz')
+      expect(screen.getByLabelText('Quantidade').props.value).toBe('2')
+      expect(screen.getByLabelText('Preço').props.value).toBe('12,50')
+    })
+
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Arroz integral')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '3')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '15,90')
+    await fireEvent.press(screen.getByRole('button', { name: 'Salvar alterações do produto Arroz' }))
+
+    await waitFor(() => {
+      expect(useCartStore.getState().products).toEqual([
+        expect.objectContaining({
+          id: 'product-1',
+          item: 'Arroz integral',
+          quantity: '3',
+          price: '15,90',
+          collected: true,
+        }),
+      ])
+      expect(mockPush).toHaveBeenCalledWith(ROUTES.Index)
+    })
   })
 
-  it('mantém o formulário de edição renderizável quando o identificador não encontra produto', async () => {
-    mockUseLocalSearchParams.mockReturnValue({ id: 'inexistente' })
-    mockGetProduct.mockReturnValue(undefined)
+  it('mantém a rota de edição renderizável quando o identificador não encontra produto', async () => {
+    ;(useLocalSearchParams as jest.Mock).mockReturnValue({ id: 'inexistente' })
 
-    const { getByTestId } = await render(<Edit />)
+    const screen = await render(<Edit />)
 
-    expect(mockGetProduct).toHaveBeenCalledWith('inexistente')
-    expect(getByTestId('form-product').props.children).toBe('novo produto')
+    expect(screen.getByLabelText('Item').props.value).toBe('')
+    expect(screen.getByRole('button', { name: 'Adicionar produto à lista' })).toBeTruthy()
   })
 })
