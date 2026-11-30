@@ -92,9 +92,36 @@ jobs:
       - name: Verificar contraste WCAG AA
         run: npm run check:a11y:contrast
 
+  docs-validation:
+    name: Validar Documentação
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test Dependabot compatibility decision
+        run: npm run test:dependabot
+
+      - name: Test documentation consistency validator
+        run: npm run test:docs
+
+      - name: Check documentation consistency
+        run: npm run check:docs
+
   expo-doctor:
     name: Validar Expo Doctor
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout code
@@ -149,7 +176,7 @@ jobs:
 
   build:
     name: Build and Release
-    needs: [detect-languages, verify-version-bump, validate, accessibility, expo-doctor, web-routing-e2e]
+    needs: [detect-languages, verify-version-bump, validate, accessibility, docs-validation, expo-doctor, web-routing-e2e]
     runs-on: ubuntu-latest
 
     steps:
