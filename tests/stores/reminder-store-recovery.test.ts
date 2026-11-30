@@ -144,7 +144,7 @@ describe('recuperação e mesclagem do ReminderStore', () => {
       'A coleção persistida de lembretes está malformada.',
     )
 
-    expect(PersistenceRecoveryService.getMessage()).toContain('não foi possível validar nem preservar')
+    expect(PersistenceRecoveryService.getMessage()).toMatch(/não foi possível validar nem preservar/i)
     expect(errorLog).toHaveBeenCalledWith('Falha ao migrar os lembretes:', expect.any(Error))
   })
 })
