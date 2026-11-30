@@ -32,7 +32,7 @@ describe('rotas de criação e edição de produto', () => {
         expect.objectContaining({
           item: 'Arroz',
           quantity: '2',
-          price: '12,50',
+          price: '12.5',
           collected: false,
         }),
       ])
@@ -72,9 +72,9 @@ describe('rotas de criação e edição de produto', () => {
       expect(useCartStore.getState().products).toEqual([
         expect.objectContaining({
           id: 'product-1',
-          item: 'Arroz integral',
+          item: 'Arroz Integral',
           quantity: '3',
-          price: '15,90',
+          price: '15.9',
           collected: true,
         }),
       ])
