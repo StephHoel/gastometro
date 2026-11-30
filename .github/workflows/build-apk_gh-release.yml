@@ -65,6 +65,9 @@ jobs:
       - name: Verificar tipos TypeScript
         run: npm run check:ts
 
+      - name: Verificar qualidade com Biome
+        run: npm run check:biome
+
       - name: Executar testes automatizados com cobertura
         run: npm run test:coverage
 
