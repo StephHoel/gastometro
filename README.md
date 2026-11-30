@@ -1,8 +1,7 @@
 # Gastômetro
 
-[![Release](https://img.shields.io/badge/Release-v1.12.0-blue)](docs/CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Release-v1.13.0-blue)](docs/CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/active/05-testes-automatizados.md)
-[![Coverage](https://img.shields.io/badge/Coverage-93.38%25-brightgreen)](docs/coverages/)
 
 Aplicativo mobile para organizar listas de compras de supermercado de forma simples, offline e com foco em uso rápido durante a compra.
 
@@ -37,15 +36,15 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 
 ## Stack
 
-- Expo 56.
-- React Native 0.85.
-- React 19.
-- TypeScript com modo estrito.
+- Expo SDK 58 (`expo ~58.1.0`).
+- React Native 0.88.1.
+- React 19.3.0.
+- TypeScript ~6.0.3 com modo estrito.
 - Expo Router para rotas.
 - NativeWind/Tailwind para estilos.
 - Zustand para estado global.
 - AsyncStorage para persistência local.
-- Node 24 conforme `.nvmrc`.
+- Node 24 conforme `.nvmrc` e npm 11.
 
 O foco atual da plataforma é Android. A versão web compatível com GitHub Pages já está disponível com limitações documentadas.
 
@@ -55,18 +54,7 @@ Compatibilidade atual de plataforma:
 - Build Android local e preview priorizam arquitetura `arm64-v8a` para reduzir tamanho de artefato.
 - Build de produção Android usa AAB (`app-bundle`) para distribuição mais eficiente.
 
-## Funcionalidades planejadas
-
-As funcionalidades planejadas são documentadas em mini-specs dentro de [`docs/specs/planned/`](docs/specs/planned/):
-
-- [Consistência e validação da documentação técnica](docs/specs/planned/22-consistencia-documentacao-tecnica.md)
-- [Feedback com toast e disparo de lembretes na web](docs/specs/planned/23-feedback-toast-e-lembretes-web.md)
-
-### Comparação de preços
-
-A nova área permite cadastrar mercados, comparar preços por produto e ordenar os resultados por preço ou nome. A visão de cesta completa soma apenas lugares com preço informado para todos os itens; preços ausentes são exibidos como cesta incompleta, nunca como valor zero.
-
-Funcionalidades concluídas recentemente:
+## Funcionalidades concluídas recentemente
 
 - Testes E2E do roteamento web SPA com Playwright, cobrindo rotas profundas, refresh, navegação/histórico e fallback do GitHub Pages (mini-spec 14 em `docs/specs/done/`).
 - Contas a pagar com cadastro, edição, baixa, exclusão, totais e destaque de vencidas (mini-spec 11 em `docs/specs/done/`).
@@ -123,7 +111,9 @@ npm run build:local
 npm run build:local:eas
 npm run check:ts
 npm run check:biome
+npm run check:docs
 npm run check:expo
+npm run check:a11y:contrast
 npm run deps:audit
 ```
 
@@ -247,6 +237,7 @@ Mitigações já aplicadas no código:
 Este repositório segue um fluxo spec-driven para orientar mudanças humanas e assistidas por IA.
 
 - [`docs/SPEC.md`](docs/SPEC.md) é a referência principal de produto, arquitetura, UX, validações e processo.
+- [`docs/STACK_MAINTENANCE.md`](docs/STACK_MAINTENANCE.md) define as fontes de verdade e o processo de atualização da stack.
 - [`docs/specs/`](docs/specs/README.md) contém mini-specs organizadas por status em `planned/`, `active/` e `done/`.
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md) registra o histórico das versões.
 - [`docs/WEB_DEPLOY.md`](docs/WEB_DEPLOY.md) detalha build/deploy da versão web no GitHub Pages.

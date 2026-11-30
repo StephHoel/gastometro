@@ -38,12 +38,12 @@ Todas as mini-specs devem ser escritas em pt-BR, incluindo acentuação e caract
 - [Integridade e migração de dados locais](./done/19-integridade-e-migracao-de-dados-locais.md)
 - [Backup e restauração local](./done/20-backup-e-restauracao-local.md)
 - [Acessibilidade e usabilidade assistiva](./done/21-acessibilidade-usabilidade-assistiva.md)
+- [Consistência e validação da documentação técnica](./done/22-consistencia-documentacao-tecnica.md)
 
 ### Ativas/Em andamento
 
 - [Suíte de testes automatizados](./active/05-testes-automatizados.md)
 
-### Planejadas (ordem de prioridade)
+### Planejadas
 
-1. [Consistência e validação da documentação técnica](./planned/22-consistencia-documentacao-tecnica.md)
-2. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)
+1. [Feedback com toast e disparo de lembretes na web](./planned/23-feedback-toast-e-lembretes-web.md)

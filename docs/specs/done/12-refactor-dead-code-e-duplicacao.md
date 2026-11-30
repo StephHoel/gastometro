@@ -43,7 +43,7 @@ Eliminar os pontos levantados sem alterar comportamento observável do app nem f
 
 ### 4. Remover ou mover `src/utils/products.ts`
 
-- Arquivo: [src/utils/products.ts](../../../src/utils/products.ts)
+- Arquivo: src/utils/products.ts
 - O array `PRODUCTS` não é importado em nenhum arquivo de produção.
 - Está excluído explicitamente do gate de cobertura em `jest.config.js`.
 - Avaliar se é usado como fixture de teste (não encontrado em `tests/**`).
