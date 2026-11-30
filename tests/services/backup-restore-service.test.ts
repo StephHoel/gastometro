@@ -43,6 +43,10 @@ const payload: BackupPayload = {
 }
 
 describe('BackupRestoreService', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   beforeEach(async () => {
     await AsyncStorage.clear()
     useCartStore.setState(originalCart)
