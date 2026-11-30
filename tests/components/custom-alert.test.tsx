@@ -1,5 +1,6 @@
 import React, { createRef } from 'react'
 import { act, fireEvent, render } from '@testing-library/react-native'
+import { Platform } from 'react-native'
 import { CustomAlert } from '@/components/CustomAlert'
 import type { CustomAlertRef } from '@/interfaces/CustomAlertRef'
 
@@ -107,6 +108,85 @@ describe('CustomAlert', () => {
 
     expect(onClose).toHaveBeenCalledTimes(1)
     expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+  })
+
+  it('ativa a ação focada pelos eventos globais de teclado na web e restaura o foco', async () => {
+    const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document')
+    const originalHTMLElement = Object.getOwnPropertyDescriptor(globalThis, 'HTMLElement')
+    const platform = jest.replaceProperty(Platform, 'OS', 'web')
+    class MockHTMLElement {
+      isConnected = true
+      focus = jest.fn()
+    }
+    const activeElement = new MockHTMLElement()
+    const dialogElement = { contains: jest.fn(() => true) }
+    const listeners = new Map<string, (event: KeyboardEvent) => void>()
+    const documentMock = {
+      activeElement,
+      addEventListener: jest.fn((type: string, listener: (event: KeyboardEvent) => void) => {
+        listeners.set(type, listener)
+      }),
+      removeEventListener: jest.fn(),
+      querySelector: jest.fn(() => dialogElement),
+    }
+
+    Object.defineProperty(globalThis, 'HTMLElement', {
+      configurable: true,
+      value: MockHTMLElement,
+    })
+    Object.defineProperty(globalThis, 'document', {
+      configurable: true,
+      value: documentMock,
+    })
+
+    try {
+      const ref = createRef<CustomAlertRef>()
+      const firstAction = jest.fn()
+      const secondAction = jest.fn()
+      const screen = await render(<CustomAlert ref={ref} />)
+
+      await act(() => {
+        ref.current?.showAlert({
+          title: 'Ações',
+          message: 'Escolha uma ação.',
+          buttons: [
+            { text: 'Primeira ação', action: firstAction },
+            { text: 'Segunda ação', action: secondAction },
+          ],
+        })
+      })
+
+      const secondButton = screen.getByRole('button', { name: 'Segunda ação' })
+      await fireEvent(secondButton, 'focus')
+
+      const event = {
+        key: 'Enter',
+        target: {},
+        preventDefault: jest.fn(),
+        stopPropagation: jest.fn(),
+      }
+      await act(() => listeners.get('keydown')?.(event as unknown as KeyboardEvent))
+
+      expect(firstAction).not.toHaveBeenCalled()
+      expect(secondAction).toHaveBeenCalledTimes(1)
+      expect(event.preventDefault).toHaveBeenCalledTimes(1)
+      expect(event.stopPropagation).toHaveBeenCalledTimes(1)
+      expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      })
+
+      expect(activeElement.focus).toHaveBeenCalledTimes(1)
+      expect(documentMock.removeEventListener).toHaveBeenCalledWith('keydown', expect.any(Function), true)
+      expect(documentMock.removeEventListener).toHaveBeenCalledWith('keyup', expect.any(Function), true)
+    } finally {
+      platform.restore()
+      if (originalDocument) Object.defineProperty(globalThis, 'document', originalDocument)
+      else Reflect.deleteProperty(globalThis, 'document')
+      if (originalHTMLElement) Object.defineProperty(globalThis, 'HTMLElement', originalHTMLElement)
+      else Reflect.deleteProperty(globalThis, 'HTMLElement')
+    }
   })
 
 })
