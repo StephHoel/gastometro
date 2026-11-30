@@ -2,8 +2,8 @@
 
 > Status: rascunho vivo. Este arquivo deve ser atualizado sempre que uma decisão de produto, arquitetura, design ou processo mudar.
 >
-> **Versão do App:** 1.13.0
-> **Data:** 2026-11-29
+> **Versão do App:** 1.13.1
+> **Data:** 2026-11-30
 > **Cobertura de Testes:** consulte os relatórios gerados por `npm run test:coverage` e `npm run test:coverage:csv`; percentuais não são mantidos manualmente neste guia.
 > **Última execução CI de referência (workflow `46021328819`, commit `b122f3c43c3326921d6bc4b800cced26435b843e`, 2026-11-27):** TypeScript aprovado; 456 testes em 65 suítes; 91,81% statements, 86,00% branches, 90,00% funções e 93,38% linhas; Expo Doctor aprovado. O build Android foi cancelado durante `assembleRelease`, sem confirmação de artefato concluído. Estes dados são históricos e não substituem a execução atual do CI.
 
