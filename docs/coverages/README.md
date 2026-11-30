@@ -21,7 +21,11 @@ Observação:
 
 ## Última execução automatizada registrada
 
-O workflow `46021328819`, executado em 27/11/2026 no commit `b122f3c43c3326921d6bc4b800cced26435b843e`, aprovou 456 testes em 65 suítes. A cobertura registrada foi de 91,81% em statements, 86,00% em branches, 90,00% em funções e 93,38% em linhas.
+Cobertura de linhas na última execução: 94.34%.
+
+Os CSVs versionados neste diretório chegam até `2026-06-24_16-33.csv`. O workflow de CI agora executa `npm run test:coverage:csv` e publica os relatórios de `docs/coverages/` como artefato `cobertura-jest-<run_id>`, preservando os arquivos históricos versionados.
+
+A execução do job `Validar Codigo e Testes` no workflow `46429224814`, commit `6ac016c0502ba584863a727a781e414328ec30b7`, em 30/11/2026, aprovou 522 testes em 79 suítes. A cobertura foi de 92,50% em statements, 85,94% em branches, 91,38% em funções e 94,34% em linhas. O `ReminderStore.ts` atingiu 98,82% em statements, 87,09% em branches, 100% em funções e 100% em linhas.
 
 Essa medição sucede a execução histórica de 22/11/2026 (workflow `45043861533`, 303 testes em 50 suítes: 96,57% statements, 91,90% branches, 96,21% funções e 97,87% linhas). Os percentuais não devem ser comparados como regressão direta sem considerar a expansão do escopo de testes.
 
