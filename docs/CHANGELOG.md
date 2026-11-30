@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.1 - 2026-11-30
+
+- Amplia a cobertura automatizada das rotas de criação e edição de produtos.
+- Reforça a auditoria e os critérios de aceite da mini-spec 05.
+
 ## 1.13.0 - 2026-11-29
 
 Implementação da mini-spec 22 concluída, com validação integral do CI e revisão manual aprovadas em 2026-11-30.
