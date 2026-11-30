@@ -13,7 +13,7 @@ function main() {
 
   const readmePath = path.join(rootDir, 'docs', 'coverages', 'README.md')
   let content = fs.readFileSync(readmePath, 'utf8')
-  const pattern = /(Cobertura de linhas na última execução:\s*)([0-9]+(?:\\.[0-9]+)?%)/
+  const pattern = /(Cobertura de linhas na última execução:\s*)([0-9]+(?:\.[0-9]+)?%)/
 
   if (!pattern.test(content)) {
     throw new Error('Referência de cobertura de linhas não encontrada em docs/coverages/README.md')
