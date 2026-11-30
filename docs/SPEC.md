@@ -2,9 +2,10 @@
 
 > Status: rascunho vivo. Este arquivo deve ser atualizado sempre que uma decisão de produto, arquitetura, design ou processo mudar.
 >
-> **Versão do App:** 1.12.0
-> **Data:** 2026-11-27
-> **Última validação de código e testes (commit `1f5d909`):** TypeScript aprovado; 439 testes em 65 suítes; 91,12% statements, 85,13% branches, 89,53% funções e 92,69% linhas. Expo Doctor aprovado.
+> **Versão do App:** 1.13.0
+> **Data:** 2026-11-29
+> **Cobertura de Testes:** consulte os relatórios gerados por `npm run test:coverage` e `npm run test:coverage:csv`; percentuais não são mantidos manualmente neste guia.
+> **Última execução CI de referência (workflow `46021328819`, commit `b122f3c43c3326921d6bc4b800cced26435b843e`, 2026-11-27):** TypeScript aprovado; 456 testes em 65 suítes; 91,81% statements, 86,00% branches, 90,00% funções e 93,38% linhas; Expo Doctor aprovado. O build Android foi cancelado durante `assembleRelease`, sem confirmação de artefato concluído. Estes dados são históricos e não substituem a execução atual do CI.
 
 Este spec orienta futuras interações com ferramentas de IA como Codex, GitHub Copilot, ChatGPT ou agentes similares. Use-o como fonte primária antes de propor código, refatorações, testes, automações ou mudanças de produto.
 
@@ -55,36 +56,34 @@ Público esperado:
 - Comparação offline-first de preços entre lugares, por item e por cesta completa, com persistência independente.
 - Sincronização idempotente de lembretes, preservando notificações nativas válidas e ignorando alterações em produtos e nomes de listas.
 - Validação e migração versionada dos stores locais, com preservação de cópia anterior antes de reparos e aviso recuperável para o usuário.
-- Backup e restauração local por JSON versionado (v2), incluindo listas, lembretes, contas e comparação de preços, com migração de backups v1, substituição ou mesclagem explícita, validação prévia e rollback coordenado dos quatro stores.
+- Backup local versionado com exportação JSON, restauração por substituição ou mesclagem e resolução explícita de conflitos.
+- Controles principais com semântica acessível, rótulos contextuais, foco visível na web e verificação automatizada de contraste WCAG AA.
 
-## 3. Funcionalidades Planejadas
+## 3. Roadmap e status das mini-specs
 
-Todas as funcionalidades abaixo devem ser implementadas futuramente, mas ainda precisam de mini-spec antes da execução:
+O arquivo [`docs/specs/README.md`](specs/README.md) é a fonte de verdade para status, contagens e prioridade das mini-specs. Não replique essas listas em outros documentos.
 
-- consistência e validação da documentação técnica;
-- feedback com toast e disparo de lembretes na web.
+Consulte o índice oficial para verificar o status e a prioridade atuais. Uma mini-spec só deve ser considerada concluída após implementação, validação e atualização do status no índice.
 
-As mini-specs ficam em `docs/specs/` e são organizadas por status em `planned/`, `active/` e `done/`. Consulte a mini-spec correspondente antes da implementação.
-
-Antes de implementar qualquer item planejado, a IA deve pedir ou propor uma pequena especificação contendo comportamento esperado, telas afetadas, persistência e critérios de aceite.
+Antes de implementar uma nova funcionalidade, consulte o índice e a mini-spec correspondente. Se não houver especificação, proponha uma pequena especificação contendo comportamento esperado, telas afetadas, persistência e critérios de aceite.
 
 ## 4. Stack Real do Projeto
 
 Use esta seção como verdade atual do repositório.
 
-- Node 24 conforme `.nvmrc`.
-- Expo `~58.1.0`.
+- Node 24 conforme `.nvmrc` (npm 11).
+- Expo SDK 58 (`expo ~58.1.0`).
 - React Native `0.88.1`.
-- React `19`.
-- TypeScript com `strict: true`.
+- React `19.3.0`.
+- TypeScript `~6.0.3` com `strict: true`.
 - React Hook Form para gerenciamento de formulários.
-- Expo Router com rotas em `src/app`.
+- Expo Router `~58.0.31` com rotas em `src/app`.
 - NativeWind/Tailwind para estilos.
 - Zustand para estado global.
 - AsyncStorage para persistência local.
 - Expo/React Native APIs para clipboard, linking, imagens, fontes, splash e UI.
 - Biome configurado parcialmente em `biome.json`.
-- Dependabot semanal para dependências npm.
+- Dependabot semanal para dependências npm e GitHub Actions.
 - Foco de plataforma: Android.
 - Plataforma suportada: Android (principal) e web estática compatível com GitHub Pages.
 - Baseline atual de compatibilidade Android: API 29+ (Android 10).
@@ -316,6 +315,7 @@ npm run test:coverage:csv
 npm run check:ts
 npm run check:biome
 npm run check:expo
+npm run check:docs
 npm run deps:audit
 npm run verify:version-bump
 npm run new-version

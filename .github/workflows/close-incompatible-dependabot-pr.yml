@@ -1,0 +1,90 @@
+name: Encerrar PRs incompatíveis do Dependabot
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-compatibility-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  close-incompatible:
+    name: Avaliar compatibilidade do Dependabot
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: Obter classificador da branch-base confiável
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Aguardar e avaliar somente as verificações de compatibilidade
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "Aguardando as verificações de compatibilidade Expo para o commit $HEAD_SHA."
+
+          for attempt in $(seq 1 40); do
+            run_id=$(gh api "repos/$REPOSITORY/actions/runs?head_sha=$HEAD_SHA&per_page=100" \
+              --jq '[.workflow_runs[] | select(.path == ".github/workflows/build-apk_gh-release.yml" and .event == "pull_request")] | sort_by(.created_at) | last | .id // empty')
+
+            if [[ -n "$run_id" ]]; then
+              jobs=$(gh api "repos/$REPOSITORY/actions/runs/$run_id/jobs?per_page=100")
+              job=$(jq -c '[.jobs[] | select(.name == "Validar Expo Doctor")] | last // empty' <<< "$jobs")
+
+              if [[ "$job" != "null" && -n "$job" ]]; then
+                job_status=$(jq -r '.status // ""' <<< "$job")
+
+                if [[ "$job_status" == "completed" ]]; then
+                  decision=$(node scripts/evaluate-dependabot-compatibility.cjs <<< "$job")
+                  deps_result=$(jq -r '[.steps[] | select(.name == "Check Expo SDK dependency compatibility")] | last | .conclusion // ""' <<< "$job")
+                  doctor_result=$(jq -r '[.steps[] | select(.name == "Check Expo project health")] | last | .conclusion // ""' <<< "$job")
+                  job_url=$(jq -r '.html_url // ""' <<< "$job")
+
+                  echo "Resultado da avaliação de compatibilidade: $decision."
+
+                  if [[ "$decision" == "incompatible" ]]; then
+                    failed_checks=()
+                    [[ "$deps_result" == "failure" ]] && failed_checks+=("npm run check:deps")
+                    [[ "$doctor_result" == "failure" ]] && failed_checks+=("npm run check:expo")
+                    failed_summary=$(IFS=", "; echo "${failed_checks[*]}")
+                    message="PR fechada automaticamente porque a validação de compatibilidade Expo falhou (${failed_summary}) para o commit $HEAD_SHA. Consulte a execução: $job_url. Ajuste as dependências incompatíveis e aguarde uma nova PR do Dependabot."
+                    gh api --method PATCH "repos/$REPOSITORY/pulls/$PR_NUMBER" -f state=closed
+                    gh api --method POST "repos/$REPOSITORY/issues/$PR_NUMBER/comments" -f body="$message"
+                    echo "PR #$PR_NUMBER fechada após falha nas verificações de compatibilidade."
+                    exit 0
+                  fi
+
+                  if [[ "$decision" == "compatible" ]]; then
+                    echo "Compatibilidade Expo aprovada. A PR permanecerá aberta para análise manual."
+                    exit 0
+                  fi
+
+                  echo "::error::A execução terminou sem comprovar incompatibilidade ou compatibilidade. A PR permanecerá aberta para avaliação manual."
+                  exit 1
+                fi
+              fi
+            fi
+
+            echo "Execução/check ainda não concluído (tentativa $attempt/40)."
+            sleep 15
+          done
+
+          echo "::error::As verificações de compatibilidade Expo não concluíram dentro do prazo. A PR permanecerá aberta."
+          exit 1

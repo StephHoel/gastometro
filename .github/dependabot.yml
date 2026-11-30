@@ -17,6 +17,8 @@ updates:
           - "react-dom"
           - "react-native"
           - "@react-*"
+          - "@react-native/*"
+          - "@react-native-async-storage/*"
           - "@expo/*"
       app-libs:
         patterns:
@@ -28,4 +30,15 @@ updates:
           - "react-dom"
           - "react-native"
           - "@react-*"
+          - "@react-native/*"
+          - "@react-native-async-storage/*"
           - "@expo/*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 1
