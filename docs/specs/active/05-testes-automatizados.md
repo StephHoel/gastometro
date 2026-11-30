@@ -26,7 +26,9 @@ Inventário realizado sobre a árvore de `main` usada como base desta PR:
 - Configuração Jest já possui `jest-expo`, setup global, mapeamento de aliases e gate de 80% para statements, branches, functions e lines.
 - O setup limpa chamadas de mocks antes de cada teste e limpa AsyncStorage depois de cada teste.
 - As rotas de criação e edição de produto apareciam em um teste de renderização superficial dentro de `form-calculator-layout.test.tsx`; não havia arquivo de teste dedicado em `tests/app/` para essas rotas.
-- Esta PR acrescenta cenários dedicados para validar título, ícone, parâmetro de rota, recuperação do produto e fallback quando o ID não encontra registro.
+- Esta PR acrescenta testes de integração das rotas com o formulário real, cobrindo criação, normalização, edição por parâmetro e ID inexistente.
+- A primeira execução de cobertura nesta PR identificou o `ReminderStore` abaixo de 80% em statements (72,94%), branches (51,61%) e linhas (71,23%), apesar do gate global aprovado. Foram adicionados cenários para migração, recuperação, mesclagem válida, dados inválidos e falha ao preservar a cópia.
+- A auditoria de isolamento encontrou spies criados em testes de `ShareService`, `useInitAlert` e `BackupRestoreService` sem restauração ao final de cada caso. Foram adicionados hooks locais de `jest.restoreAllMocks()` sem alterar os spies intencionais de longa duração em Clipboard e Service Worker.
 - A pasta de relatórios possui 15 CSVs versionados, sendo o mais recente `2026-06-24_16-33.csv`. A execução CI de 27/11/2026 tem percentuais registrados na documentação, mas não há CSV dessa execução versionado no diretório. A ausência foi explicitada em `docs/coverages/README.md`.
 
 A auditoria de inventário está concluída. A análise detalhada de linhas/branches descobertos depende de uma execução de cobertura nesta branch e permanece pendente; não se deve inferir lacunas de cobertura apenas pela contagem de arquivos.
