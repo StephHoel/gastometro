@@ -45,4 +45,68 @@ describe('CustomAlert', () => {
     expect(action).toHaveBeenCalledTimes(1)
     expect(queryByText('Cancelar')).toBeNull()
   })
+  it('executa a ação confirmada, fecha o diálogo e dispara onClose', async () => {
+    const ref = createRef<CustomAlertRef>()
+    const confirm = jest.fn()
+    const onClose = jest.fn()
+    const screen = await render(<CustomAlert ref={ref} />)
+
+    await act(() => {
+      ref.current?.showAlert({
+        title: 'Remover lista',
+        message: 'Deseja remover Mercado?',
+        buttons: [{ text: 'Remover', action: confirm }],
+        onClose,
+      })
+    })
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Remover' }))
+
+    expect(confirm).toHaveBeenCalledTimes(1)
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+  })
+
+  it('permite cancelar sem executar a ação principal e dispara onClose', async () => {
+    const ref = createRef<CustomAlertRef>()
+    const confirm = jest.fn()
+    const onClose = jest.fn()
+    const screen = await render(<CustomAlert ref={ref} />)
+
+    await act(() => {
+      ref.current?.showAlert({
+        title: 'Excluir conta',
+        message: 'Deseja excluir Internet?',
+        buttons: [{ text: 'Excluir', action: confirm }],
+        onClose,
+      })
+    })
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Cancelar' }))
+
+    expect(confirm).not.toHaveBeenCalled()
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+  })
+
+  it('permite fechar o diálogo pela referência imperativa', async () => {
+    const ref = createRef<CustomAlertRef>()
+    const onClose = jest.fn()
+    const screen = await render(<CustomAlert ref={ref} />)
+
+    await act(() => {
+      ref.current?.showAlert({
+        title: 'Informação',
+        message: 'Operação concluída.',
+        buttons: [{ text: 'OK', action: jest.fn() }],
+        onClose,
+      })
+    })
+
+    await act(() => ref.current?.hideAlert())
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.queryByTestId('custom-alert-content')).toBeNull()
+  })
+
 })
