@@ -2,8 +2,8 @@
 
 ## 1.13.1 - 2026-11-30
 
-- Amplia a cobertura automatizada das rotas de criação e edição de produtos.
-- Reforça a auditoria e os critérios de aceite da mini-spec 05.
+- Amplia a cobertura automatizada de produtos, calculadora, alertas e recuperação de lembretes.
+- Fortalece isolamento de testes e validação de qualidade com Biome, execução isolada e relatórios CSV no CI.
 
 ## 1.13.0 - 2026-11-29
 
