@@ -15,6 +15,10 @@ const validReminder = {
 }
 
 describe('recuperação e mesclagem do ReminderStore', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   beforeEach(async () => {
     jest.clearAllMocks()
     PersistenceRecoveryService.dismiss()
