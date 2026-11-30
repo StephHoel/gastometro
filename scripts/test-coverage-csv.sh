@@ -23,7 +23,12 @@ mkdir -p "$OUTPUT_DIR"
 cd "$ROOT_DIR"
 
 echo "Executando testes com cobertura..."
-npm run test:coverage 2>&1 | tee "$TMP_OUTPUT" || JEST_EXIT_CODE=$?
+if npm run test:coverage > "$TMP_OUTPUT" 2>&1; then
+  :
+else
+  JEST_EXIT_CODE=$?
+fi
+cat "$TMP_OUTPUT"
 
 echo "File;% Stmts;% Branch;% Funcs;% Lines;Uncovered Line #s" > "$OUTPUT_FILE"
 
