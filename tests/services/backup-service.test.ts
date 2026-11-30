@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { BackupService } from '@/services/BackupService'
 import { MAX_BACKUP_SIZE } from '@/constants/backup'
 import { BackupPayload } from '@/interfaces/Backup'
@@ -337,4 +338,34 @@ describe('BackupService', () => {
     expect(() => BackupService.parse(JSON.stringify(raw))).toThrow('conta inválida')
   })
 
+  it('preserva os dados brutos das quatro coleções e trata chaves ausentes', async () => {
+    const values: [string, string][] = [
+      ['gastometro', 'cart-original'],
+      ['gastometro-reminders', 'reminders-original'],
+      ['gastometro-bills', 'bills-original'],
+      ['gastometro-price-comparisons', 'comparisons-original'],
+    ]
+    await AsyncStorage.multiSet(values)
+
+    await BackupService.preserveCurrentData()
+
+    expect(await AsyncStorage.getItem('gastometro-backup-before-restore-cart')).toBe('cart-original')
+    expect(await AsyncStorage.getItem('gastometro-backup-before-restore-reminders')).toBe('reminders-original')
+    expect(await AsyncStorage.getItem('gastometro-backup-before-restore-bills')).toBe('bills-original')
+    expect(await AsyncStorage.getItem('gastometro-backup-before-restore-price-comparisons')).toBe('comparisons-original')
+
+    const multiSetSpy = jest.spyOn(AsyncStorage, 'multiSet')
+    await AsyncStorage.clear()
+    multiSetSpy.mockClear()
+
+    await BackupService.preserveCurrentData()
+
+    expect(multiSetSpy).toHaveBeenCalledWith([
+      ['gastometro-backup-before-restore-cart', ''],
+      ['gastometro-backup-before-restore-reminders', ''],
+      ['gastometro-backup-before-restore-bills', ''],
+      ['gastometro-backup-before-restore-price-comparisons', ''],
+    ])
+    multiSetSpy.mockRestore()
+  })
 })

@@ -43,6 +43,10 @@ const payload: BackupPayload = {
 }
 
 describe('BackupRestoreService', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   beforeEach(async () => {
     await AsyncStorage.clear()
     useCartStore.setState(originalCart)
@@ -194,5 +198,4 @@ describe('BackupRestoreService', () => {
     expect(JSON.parse((await AsyncStorage.getItem('gastometro-bills')) ?? '{}')).toEqual({ state: { bills: fullPayload.bills }, version: 1 })
     expect(JSON.parse((await AsyncStorage.getItem('gastometro-price-comparisons')) ?? '{}')).toEqual({ state: fullPayload.priceComparison, version: 1 })
   })
-
 })
