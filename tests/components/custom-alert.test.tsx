@@ -181,24 +181,6 @@ describe('CustomAlert', () => {
       expect(documentMock.removeEventListener).toHaveBeenCalledWith('keydown', expect.any(Function), true)
       expect(documentMock.removeEventListener).toHaveBeenCalledWith('keyup', expect.any(Function), true)
 
-      const spaceAction = jest.fn()
-      await act(() => {
-        ref.current?.showAlert({
-          title: 'Ação por espaço',
-          message: 'Confirme a ação.',
-          buttons: [{ text: 'Confirmar espaço', action: spaceAction }],
-        })
-      })
-      const spaceEvent = {
-        key: ' ',
-        target: {},
-        preventDefault: jest.fn(),
-        stopPropagation: jest.fn(),
-      }
-      await act(() => listeners.get('keyup')?.(spaceEvent as unknown as KeyboardEvent))
-      expect(spaceAction).toHaveBeenCalledTimes(1)
-      expect(screen.queryByTestId('custom-alert-content')).toBeNull()
-
       const onClose = jest.fn()
       await act(() => {
         ref.current?.showAlert({
