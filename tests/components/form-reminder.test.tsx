@@ -215,4 +215,30 @@ describe('FormReminder', () => {
 
     expect(getByDisplayValue('Lembrete preenchido')).toBeTruthy()
   })
+
+  it('permite avançar pelos campos com o teclado e salvar pelo último campo', async () => {
+    const screen = await render(
+      <FormReminder
+        listId="list-1"
+        textButton="Salvar"
+        iconButton={null}
+      />,
+    )
+
+    await fireEvent(screen.getByLabelText('Título'), 'submitEditing')
+    await fireEvent(screen.getByLabelText('Data'), 'submitEditing')
+    await fireEvent(screen.getByLabelText('Hora'), 'submitEditing')
+
+    await waitFor(() => {
+      expect(saveReminderMock).toHaveBeenCalledTimes(1)
+      expect(saveReminderMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          listId: 'list-1',
+          editingId: null,
+        }),
+      )
+      expect(pushMock).toHaveBeenCalledWith('/reminders/list-1')
+    })
+  })
+
 })

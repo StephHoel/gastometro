@@ -33,6 +33,10 @@ function makeState(): StateProps {
 }
 
 describe('ShareService', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   beforeEach(() => {
     Object.defineProperty(Platform, 'OS', { value: 'ios', configurable: true, writable: true })
     jest.spyOn(Alert, 'alert').mockImplementation(() => undefined)
