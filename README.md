@@ -36,7 +36,7 @@ Aplicativo mobile para organizar listas de compras de supermercado de forma simp
 
 ## Stack
 
-- Expo SDK 58 (`expo ~58.1.0`).
+- Expo SDK 58 (`expo ~58.1.1`).
 - React Native 0.88.1.
 - React 19.3.0.
 - TypeScript ~6.0.3 com modo estrito.
