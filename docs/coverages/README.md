@@ -21,8 +21,17 @@ Observação:
 
 ## Última execução automatizada registrada
 
-O workflow `46021328819`, executado em 27/11/2026 no commit `b122f3c43c3326921d6bc4b800cced26435b843e`, aprovou 456 testes em 65 suítes. A cobertura registrada foi de 91,81% em statements, 86,00% em branches, 90,00% em funções e 93,38% em linhas.
+Cobertura de linhas na última execução: 96,48%.
+
+Os CSVs versionados neste diretório chegam até `2026-06-24_16-33.csv`. O workflow de CI executa `npm run test:coverage:csv` e publica os relatórios de `docs/coverages/` como artefato `cobertura-jest-<run_id>`, preservando os arquivos históricos versionados.
+
+A execução mais recente do job `Validar Codigo e Testes` no workflow `46458774542`, commit `23362a6c18927ad08e3d26ff2ee729443759caa3`, em 30/11/2026, aprovou **544 testes em 81 suítes**. A cobertura foi de **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. O artefato `cobertura-jest-46458774542` contém o CSV desta execução.
+
+A auditoria também corrigiu `scripts/test-coverage-csv.sh`: o código de saída do Jest agora é preservado sem depender do status de um pipeline com `tee`. Assim, falhas de testes interrompem o job antes que a publicação do artefato seja considerada bem-sucedida.
 
 Essa medição sucede a execução histórica de 22/11/2026 (workflow `45043861533`, 303 testes em 50 suítes: 96,57% statements, 91,90% branches, 96,21% funções e 97,87% linhas). Os percentuais não devem ser comparados como regressão direta sem considerar a expansão do escopo de testes.
 
 O workflow `46021328819` inclui fixtures não vazias nas seis coleções e aprovou as três execuções E2E após ampliar as asserções de restauração/mesclagem. Também confirmou que o build Android só inicia após o E2E passar. O job de build Android Release iniciou após o E2E, mas foi cancelado durante `assembleRelease`; essa execução não confirmou a geração do APK. A cobertura Jest não é alterada pelo script E2E.
+
+
+A medição atual sucede a execução de 540 testes no workflow `46444778219` (94,41% statements, 87,96% branches, 95,28% functions e 96,26% lines). Os testes complementares da Spec 05 ampliaram a cobertura de alertas de lembretes e de recuperação de escritas pendentes no armazenamento.

@@ -145,4 +145,74 @@ describe('Formulários de comparação de preços', () => {
     expect(AlertService.ok).toHaveBeenCalledTimes(2)
     expect(usePriceComparisonStore.getState().entries).toHaveLength(0)
   })
+
+  it('avança entre os campos do lugar pelo teclado e salva ao concluir a observação', async () => {
+    const screen = await render(<FormMarket buttonTitle="Adicionar lugar" />)
+    const name = screen.getByLabelText('Nome do lugar')
+    const note = screen.getByLabelText('Observação')
+
+    await fireEvent.changeText(name, 'Mercado do Bairro')
+    await fireEvent.changeText(note, 'Unidade Sul')
+    await fireEvent(name, 'submitEditing')
+    await fireEvent(note, 'submitEditing')
+
+    expect(usePriceComparisonStore.getState().places).toEqual([
+      expect.objectContaining({ name: 'Mercado do Bairro', note: 'Unidade Sul' }),
+    ])
+    expect(mockPush).toHaveBeenCalledWith('/price-comparison')
+  })
+
+  it('avança pelos preços de cada lugar e salva pelo teclado no último campo', async () => {
+    usePriceComparisonStore.setState({
+      places: [
+        { id: 'place-1', name: 'Mercado A' },
+        { id: 'place-2', name: 'Mercado B' },
+      ],
+      entries: [],
+    })
+    const screen = await render(<FormCart buttonTitle="Adicionar item" />)
+    const itemName = screen.getByLabelText('Nome do item')
+    const quantity = screen.getByLabelText('Referência de quantidade')
+    const firstPrice = screen.getByLabelText('Preço em Mercado A')
+    const lastPrice = screen.getByLabelText('Preço em Mercado B')
+
+    await fireEvent.changeText(itemName, 'Leite')
+    await fireEvent.changeText(quantity, '1 litro')
+    await fireEvent.changeText(firstPrice, '5,50')
+    await fireEvent.changeText(lastPrice, '5,90')
+    await fireEvent(itemName, 'submitEditing')
+    await fireEvent(quantity, 'submitEditing')
+    await fireEvent(firstPrice, 'submitEditing')
+    await fireEvent(lastPrice, 'submitEditing')
+
+    expect(usePriceComparisonStore.getState().entries).toEqual([
+      expect.objectContaining({
+        itemName: 'Leite',
+        quantityReference: '1 litro',
+        pricesByPlace: [
+          { placeId: 'place-1', price: '5,50' },
+          { placeId: 'place-2', price: '5,90' },
+        ],
+      }),
+    ])
+    expect(mockPush).toHaveBeenCalledWith('/price-comparison')
+  })
+
+  it('permite submeter item sem lugares pelo campo de quantidade', async () => {
+    const screen = await render(<FormCart buttonTitle="Adicionar item" />)
+
+    await fireEvent.changeText(screen.getByLabelText('Nome do item'), 'Feijão')
+    await fireEvent.changeText(screen.getByLabelText('Referência de quantidade'), '1 kg')
+    await fireEvent(screen.getByLabelText('Referência de quantidade'), 'submitEditing')
+
+    expect(usePriceComparisonStore.getState().entries).toEqual([
+      expect.objectContaining({
+        itemName: 'Feijão',
+        quantityReference: '1 kg',
+        pricesByPlace: [],
+      }),
+    ])
+    expect(mockPush).toHaveBeenCalledWith('/price-comparison')
+  })
+
 })
