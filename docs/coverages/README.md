@@ -21,7 +21,9 @@ Observação:
 
 ## Histórico de execuções automatizadas
 
-A última medição numérica publicada é a execução `46458774542` (30/11/2026): 96,48% de cobertura de linhas.
+Cobertura de linhas na última execução: 96,48%.
+
+A medição numérica histórica de referência é a execução `46458774542` (30/11/2026): 96,48% de cobertura de linhas. A linha acima é um marcador consumido por `scripts/update-coverage-docs.js` e deve ser preservada para que o workflow atualize automaticamente o percentual a cada execução.
 
 Os CSVs versionados neste diretório chegam até `2026-06-24_16-33.csv`. O workflow de CI executa `npm run test:coverage:csv` e publica os relatórios de `docs/coverages/` como artefato `cobertura-jest-<run_id>`, preservando os arquivos históricos versionados.
 
