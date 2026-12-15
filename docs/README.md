@@ -61,16 +61,16 @@ Observação:
 - O fluxo não-interativo aceita `npm run new-version -- <tipo|versão> "<texto do changelog>" [n|no|no-commit]`, com `1` (patch), `2` (minor), `3` (major) ou uma versão exata `X.Y.Z`, como `2.1.0`. A opção `4` abre o prompt de versão manual.
 - Quando usado `n`, `no` ou `no-commit`, o script atualiza versão/changelog sem commit e sem push.
 
-## Última execução CI de referência
+## Histórico de validações automatizadas
 
-A execução automatizada de referência é o workflow `46021328819`, no commit `b122f3c43c3326921d6bc4b800cced26435b843e` (27/11/2026), com o projeto na versão `1.13.0`. Os números abaixo descrevem exclusivamente aquela execução histórica, não uma garantia do estado atual da branch.
+A medição numérica de cobertura mais recente publicada é o workflow `46458774542`, no commit `23362a6c18927ad08e3d26ff2ee729443759caa3` (30/11/2026), com o projeto na versão `1.13.1`. Os números abaixo descrevem exclusivamente aquela execução histórica.
 
 | Métrica | Resultado da execução |
 | --- | ---: |
-| Testes | 456 passando (65 suítes) |
-| Cobertura de linhas | 93,38% |
-| Cobertura de branches | 86,00% |
-| Cobertura de statements | 91,81% |
-| Cobertura de funções | 90,00% |
+| Testes | 544 passando (81 suítes) |
+| Cobertura de linhas | 96,48% |
+| Cobertura de branches | 88,08% |
+| Cobertura de statements | 94,61% |
+| Cobertura de funções | 95,28% |
 
-TypeScript, Expo Doctor, CodeQL, verificação de versionamento e as três execuções do E2E Web foram aprovados. O build Android Release iniciou após o E2E aprovado, mas foi cancelado durante `assembleRelease`; essa execução não confirmou a geração do APK. A validação manual Android/Web da Spec 20 foi concluída. Para resultados recentes, consulte a execução do CI e os relatórios versionados em `coverages/`.
+A revalidação de 15/12/2026 ocorreu no workflow `49560045071`, commit `d4fadcee18fdc3a38535caede6edaa499b65b860`: TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL foram aprovados. O job Android `Build and Release` foi cancelado, sem confirmação de APK. Essa validação antecede os commits documentais posteriores desta PR; o HEAD atual ainda precisa de CI aprovado. A execução `46021328819` permanece no histórico como medição anterior. Consulte `coverages/README.md` para a cronologia e os artefatos.
