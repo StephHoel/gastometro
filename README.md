@@ -200,7 +200,7 @@ Cobertura:
 npm run test:coverage
 ```
 
-O Jest bloqueia a execução quando a cobertura global do código runtime fica abaixo de 80% em statements, branches, functions e lines. Na execução do workflow `46458774542` (30/11/2026), passaram **544 testes em 81 suítes**, com **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. TypeScript, Biome, execução isolada das suítes críticas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E Web SPA e CodeQL foram aprovados. O relatório CSV foi publicado como artefato `cobertura-jest-46458774542`. Consulte a [mini-spec 05](docs/specs/done/05-testes-automatizados.md) e o [histórico de cobertura](docs/coverages/README.md) para detalhes e medições anteriores.
+O Jest bloqueia a execução quando a cobertura global do código runtime fica abaixo de 80% em statements, branches, functions e lines. Na medição do workflow `46458774542` (30/11/2026), passaram **544 testes em 81 suítes**, com **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. O relatório CSV foi publicado como artefato `cobertura-jest-46458774542`. A revalidação de código do workflow `49560045071` (15/12/2026, commit `d4fadcee`) aprovou TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL; o build Android foi cancelado, sem confirmação de APK. Essa execução antecede os commits documentais posteriores desta PR e não valida seu HEAD atual. Consulte a [mini-spec 05](docs/specs/done/05-testes-automatizados.md) e o [histórico de cobertura](docs/coverages/README.md) para detalhes e medições anteriores.
 
 Cobertura com exportação CSV:
 
@@ -222,7 +222,7 @@ npm run deps:audit
 
 ## Riscos técnicos atuais
 
-- Cobertura de telas e fluxos de navegação ainda pode evoluir, apesar da boa cobertura de domínio e serviços.
+- A cobertura automatizada de telas e fluxos críticos foi ampliada, mas não substitui a validação exploratória em dispositivos e navegadores reais.
 - A importação de lista depende de um formato de texto rígido do WhatsApp.
 - Fluxos de alerta dependem de referência global inicializada em runtime.
 
