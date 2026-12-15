@@ -719,19 +719,22 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
   })
 
   await run("filtra lembretes por teclado e anuncia resultados vazios", async page => {
-    const timestamp = "2026-11-28T10:00:00.000Z"
-    await page.addInitScript((createdAt: string) => {
+    await page.addInitScript(() => {
+      const now = Date.now()
+      const dateInDays = (days: number) => new Date(now + days * 24 * 60 * 60 * 1000).toISOString()
+      const createdAt = new Date(now).toISOString()
+
       window.localStorage.setItem("gastometro-reminders", JSON.stringify({
         state: {
           reminders: [
-            { id: "reminder-active", title: "Lembrete ativo E2E", datetimeISO: "2026-12-10T10:00:00.000Z", enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
-            { id: "reminder-disabled", title: "Lembrete desativado E2E", datetimeISO: "2026-12-11T10:00:00.000Z", enabled: false, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
-            { id: "reminder-overdue", title: "Lembrete vencido E2E", datetimeISO: "2026-11-01T10:00:00.000Z", enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-active", title: "Lembrete ativo E2E", datetimeISO: dateInDays(2), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-disabled", title: "Lembrete desativado E2E", datetimeISO: dateInDays(3), enabled: false, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-overdue", title: "Lembrete vencido E2E", datetimeISO: dateInDays(-2), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
           ],
         },
         version: 3,
       }))
-    }, timestamp)
+    })
 
     await page.goto(BASE_URL + "/reminders", { waitUntil: "networkidle" })
     await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor()
@@ -757,6 +760,7 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
 
     await activateFilter("Vencidos")
     await page.getByText("Lembrete vencido E2E", { exact: true }).waitFor()
+    await page.getByText("Lembrete ativo E2E", { exact: true }).waitFor({ state: "detached" })
     await page.getByText("Lembrete desativado E2E", { exact: true }).waitFor({ state: "detached" })
 
     await auditWebAccessibility(page)
