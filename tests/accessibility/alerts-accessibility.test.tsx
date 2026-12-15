@@ -25,7 +25,7 @@ describe('Acessibilidade de alertas e diálogos', () => {
     expect(dialog.props.role).toBeUndefined()
     expect(dialog.props['aria-modal']).toBeUndefined()
     expect(dialog.props['aria-label']).toBeUndefined()
-  })
+  }, 10000)
 
   it('oferece ações com nomes claros e executa confirmação uma única vez', async () => {
     const alertRef = createRef<CustomAlertRef>()

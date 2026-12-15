@@ -65,8 +65,29 @@ jobs:
       - name: Verificar tipos TypeScript
         run: npm run check:ts
 
-      - name: Executar testes automatizados com cobertura
-        run: npm run test:coverage
+      - name: Verificar qualidade com Biome
+        run: npm run check:biome
+
+      - name: Verificar execução isolada das suítes críticas
+        run: |
+          for test_file in \
+            tests/app/product-form-routes.test.tsx \
+            tests/app/calculator-screen.test.tsx \
+            tests/stores/reminder-store-recovery.test.ts \
+            tests/components/custom-alert.test.tsx; do
+            echo "Executando $test_file isoladamente..."
+            npm test -- --runInBand "$test_file"
+          done
+
+      - name: Executar testes automatizados e exportar cobertura CSV
+        run: npm run test:coverage:csv
+
+      - name: Publicar relatórios CSV de cobertura
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-jest-${{ github.run_id }}
+          path: docs/coverages/*.csv
+          if-no-files-found: error
 
   accessibility:
     name: Validar Acessibilidade

@@ -170,4 +170,52 @@ describe('Form branch coverage', () => {
       expect(mockPush).toHaveBeenCalledWith(ROUTES.Index)
     })
   })
+
+  it('encaminha o preenchimento pelo teclado e submete ao concluir o preço', async () => {
+    const screen = await render(
+      <Form buttonTitle="Adicionar">
+        <Text>+</Text>
+      </Form>,
+    )
+
+    const item = screen.getByLabelText('Item')
+    const quantity = screen.getByLabelText('Quantidade')
+    const price = screen.getByLabelText('Preço')
+
+    await fireEvent.changeText(item, 'Feijão')
+    await fireEvent.changeText(quantity, '2')
+    await fireEvent.changeText(price, '8,90')
+
+    await fireEvent(item, 'submitEditing')
+    await fireEvent(quantity, 'submitEditing')
+    await fireEvent(price, 'submitEditing')
+
+    await waitFor(() => {
+      expect(useCartStore.getState().products).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ item: 'Feijão', quantity: '2', price: '8.9' }),
+        ]),
+      )
+      expect(mockPush).toHaveBeenCalledWith(ROUTES.Index)
+    })
+  })
+
+  it('rejeita preço negativo sem alterar a lista', async () => {
+    const screen = await render(
+      <Form buttonTitle="Salvar">
+        <Text>+</Text>
+      </Form>,
+    )
+
+    await fireEvent.changeText(screen.getByLabelText('Item'), 'Feijão')
+    await fireEvent.changeText(screen.getByLabelText('Quantidade'), '1')
+    await fireEvent.changeText(screen.getByLabelText('Preço'), '-2,50')
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar produto à lista' }))
+
+    await waitFor(() => {
+      expect(useCartStore.getState().products).toHaveLength(1)
+      expect(mockPush).not.toHaveBeenCalled()
+    })
+  })
+
 })

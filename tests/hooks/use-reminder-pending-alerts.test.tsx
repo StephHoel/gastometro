@@ -160,22 +160,17 @@ describe('useReminderPendingAlerts', () => {
   })
 
 
-  it('pula lembrete inválido da fila e tenta o próximo', async () => {
+  it('descarta lembrete removido enquanto aguardava na fila', async () => {
     const reminders = [
       makeReminder({ id: 'r-1', title: 'Leite' }),
       makeReminder({ id: 'r-2', title: 'Arroz' }),
     ]
-
-    const cartState = {
-      lists: [{ id: 'list-1', name: 'Mercado', products: [] }],
-    }
+    const removedIds = new Set<string>()
     const reminderState = {
       reminders,
-      getById: (id: string) => {
-        if (id === 'r-2') return null
-        return reminders.find((r) => r.id === id)
-      },
+      getById: (id: string) => removedIds.has(id) ? null : reminders.find((r) => r.id === id),
     }
+    const cartState = { lists: [{ id: 'list-1', name: 'Mercado', products: [] }] }
 
     cartStoreMock.mockReturnValue(cartState)
     cartStoreMock.getState.mockReturnValue(cartState)
@@ -185,8 +180,42 @@ describe('useReminderPendingAlerts', () => {
     await render(<HookHarness />)
 
     expect(alertShowMock).toHaveBeenCalledTimes(1)
-    const params = alertShowMock.mock.calls[0][0] as { message: string }
-    expect(params.message).toContain('Leite')
+    const firstAlert = alertShowMock.mock.calls[0][0]
+    expect(firstAlert.message).toContain('Leite')
+
+    removedIds.add('r-2')
+    await act(() => {
+      firstAlert.onClose()
+    })
+
+    expect(alertShowMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('usa o nome padrão quando a lista vinculada ao lembrete não existe', async () => {
+    const reminder = makeReminder({ listId: 'lista-removida' })
+    const cartState = { lists: [] }
+    const reminderState = {
+      reminders: [reminder],
+      getById: (id: string) => id === reminder.id ? reminder : null,
+    }
+
+    cartStoreMock.mockReturnValue(cartState)
+    cartStoreMock.getState.mockReturnValue(cartState)
+    reminderStoreMock.mockReturnValue({ reminders: [reminder] })
+    reminderStoreMock.getState.mockReturnValue(reminderState)
+
+    await render(<HookHarness />)
+
+    expect(alertShowMock).toHaveBeenCalledTimes(1)
+    expect(alertShowMock.mock.calls[0][0].message).toContain('Comprar leite')
+  })
+
+  it('não exibe alerta para lembrete vencido desativado', async () => {
+    applyStores([makeReminder({ enabled: false })])
+
+    await render(<HookHarness />)
+
+    expect(alertShowMock).not.toHaveBeenCalled()
   })
 
   it('limpa IDs obsoletos de shownRef quando reminders é atualizado', async () => {

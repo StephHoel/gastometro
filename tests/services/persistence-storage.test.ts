@@ -37,4 +37,27 @@ describe('PersistenceStorage', () => {
 
     expect(AsyncStorage.setItem).toHaveBeenCalledWith('gastometro', 'estado-atual')
   })
+  it('preserva o valor original lido e o entrega apenas uma vez para recuperação', async () => {
+    jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce('estado-original')
+    const persistence = createRecoveryAwareStorage()
+
+    await expect(persistence.storage.getItem('gastometro')).resolves.toBe('estado-original')
+    expect(persistence.takeOriginalValue('gastometro')).toBe('estado-original')
+    expect(persistence.takeOriginalValue('gastometro')).toBeUndefined()
+  })
+
+  it('mantém as escritas bloqueadas quando a gravação pendente falha e permite nova tentativa', async () => {
+    const persistence = createRecoveryAwareStorage()
+    persistence.blockWrites()
+    await persistence.storage.setItem('gastometro', 'primeiro-estado')
+
+    jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('falha temporária'))
+    await expect(persistence.allowWrites()).rejects.toThrow('falha temporária')
+
+    await persistence.storage.setItem('gastometro', 'estado-atualizado')
+    await persistence.allowWrites()
+
+    expect(AsyncStorage.setItem).toHaveBeenLastCalledWith('gastometro', 'estado-atualizado')
+  })
+
 })

@@ -1,7 +1,7 @@
 # Gastômetro
 
-[![Release](https://img.shields.io/badge/Release-v1.13.0-blue)](docs/CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/active/05-testes-automatizados.md)
+[![Release](https://img.shields.io/badge/Release-v1.13.1-blue)](docs/CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/Tests-automated-green)](docs/specs/done/05-testes-automatizados.md)
 
 Aplicativo mobile para organizar listas de compras de supermercado de forma simples, offline e com foco em uso rápido durante a compra.
 
@@ -200,7 +200,7 @@ Cobertura:
 npm run test:coverage
 ```
 
-O Jest bloqueia a execução quando a cobertura global do código runtime fica abaixo de 80%. Na execução do workflow `46021328819` (27/11/2026), passaram 456 testes em 65 suítes, com 93,38% de cobertura em linhas, 91,81% em statements, 86,00% em branches e 90,00% em funções. TypeScript, Expo Doctor, CodeQL, verificação de versão e as três execuções do E2E Web também foram aprovados. O job de build Android iniciou após o E2E, mas foi cancelado durante `assembleRelease`; portanto, essa execução não produziu confirmação de build Android concluído. A validação manual da Spec 20 em Android e Web foi concluída.
+O Jest bloqueia a execução quando a cobertura global do código runtime fica abaixo de 80% em statements, branches, functions e lines. Na medição do workflow `46458774542` (30/11/2026), passaram **544 testes em 81 suítes**, com **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. O relatório CSV foi publicado como artefato `cobertura-jest-46458774542`. A revalidação de código do workflow `49560045071` (15/12/2026, commit `d4fadcee`) aprovou TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL; o build Android foi cancelado, sem confirmação de APK. Essa execução antecede os commits documentais posteriores desta PR e não valida seu HEAD atual. Consulte a [mini-spec 05](docs/specs/done/05-testes-automatizados.md) e o [histórico de cobertura](docs/coverages/README.md) para detalhes e medições anteriores.
 
 Cobertura com exportação CSV:
 
@@ -222,7 +222,7 @@ npm run deps:audit
 
 ## Riscos técnicos atuais
 
-- Cobertura de telas e fluxos de navegação ainda pode evoluir, apesar da boa cobertura de domínio e serviços.
+- A cobertura automatizada de telas e fluxos críticos foi ampliada, mas não substitui a validação exploratória em dispositivos e navegadores reais.
 - A importação de lista depende de um formato de texto rígido do WhatsApp.
 - Fluxos de alerta dependem de referência global inicializada em runtime.
 
