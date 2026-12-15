@@ -25,7 +25,9 @@ Cobertura de linhas na última execução: 96,48%.
 
 Os CSVs versionados neste diretório chegam até `2026-06-24_16-33.csv`. O workflow de CI executa `npm run test:coverage:csv` e publica os relatórios de `docs/coverages/` como artefato `cobertura-jest-<run_id>`, preservando os arquivos históricos versionados.
 
-A execução mais recente do job `Validar Codigo e Testes` no workflow `46458774542`, commit `23362a6c18927ad08e3d26ff2ee729443759caa3`, em 30/11/2026, aprovou **544 testes em 81 suítes**. A cobertura foi de **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. O artefato `cobertura-jest-46458774542` contém o CSV desta execução.
+A execução de referência que encerrou a implementação, no workflow `46458774542` (30/11/2026), aprovou **544 testes em 81 suítes**. A cobertura foi de **94,61% em statements, 88,08% em branches, 95,28% em funções e 96,48% em linhas**. O artefato `cobertura-jest-46458774542` contém o CSV daquela execução.
+
+A revalidação mais recente ocorreu no workflow `49560045071`, em 15/12/2026, no commit `d4fadcee18fdc3a38535caede6edaa499b65b860`. O job `Validar Codigo e Testes` aprovou novamente TypeScript, Biome, suítes críticas isoladas, Jest completo e exportação CSV. Também foram aprovados acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL. Esta execução confirma a saúde dos checks no estado atual da PR; os percentuais de cobertura detalhados acima permanecem os valores numéricos publicados no artefato de 30/11. O job Android `Build and Release` ainda estava em execução no momento do registro, sem confirmação de APK.
 
 A auditoria também corrigiu `scripts/test-coverage-csv.sh`: o código de saída do Jest agora é preservado sem depender do status de um pipeline com `tee`. Assim, falhas de testes interrompem o job antes que a publicação do artefato seja considerada bem-sucedida.
 

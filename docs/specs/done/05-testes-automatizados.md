@@ -33,7 +33,7 @@ Inventário realizado sobre a árvore de `main` usada como base desta PR:
 
 A auditoria de inventário e cobertura foi concluída. A execução identificada abaixo confirmou o gate global e permitiu priorizar lacunas específicas por risco funcional.
 
-## Resultado final da implementação (2026-11-30)
+## Primeira execução da implementação (2026-11-30)
 
 A execução do job `Validar Codigo e Testes` no workflow `46429224814`, commit `6ac016c0502ba584863a727a781e414328ec30b7`, aprovou 522 testes em 79 suítes.
 
@@ -235,4 +235,4 @@ O workflow também aprovou TypeScript, Biome, execução isolada das suítes cr�
 A cobertura residual de branches do `CustomAlert.tsx` (78,75%) permanece documentada. Os caminhos não cobertos são específicos de foco inicial do Modal, ausência de ações focáveis e retornos antecipados. O critério de aceite é a cobertura global mínima de 80% nas quatro métricas, cumprido nesta execução; não foi estabelecida meta por arquivo.
 
 **Status: concluída.** Todos os critérios de aceite da mini-spec foram atendidos. A especificação permanece em `docs/specs/done/` como registro do escopo, das decisões e das evidências de validação.
-A etapa `Build and Release` do workflow foi cancelada após a aprovação das validações acima. A geração de release Android não é critério de aceite desta mini-spec; por isso, o cancelamento não altera o resultado dos testes automatizados nem a conclusão da Spec 05.
+A execução `49560045071`, no commit `d4fadcee18fdc3a38535caede6edaa499b65b860` (15/12/2026), revalidou no estado atual da PR: TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste, Expo Doctor, validação documental, verificação de versão, E2E web SPA e CodeQL. Todos esses jobs foram aprovados. O job `Build and Release` ainda estava em execução no momento desta atualização; portanto, a geração do APK permanece sem confirmação nesta evidência. O build Android é complementar e não constitui critério de aceite da Spec 05.
