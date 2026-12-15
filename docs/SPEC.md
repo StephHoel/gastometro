@@ -5,7 +5,7 @@
 > **Versão do App:** 1.13.1
 > **Data:** 2026-11-30
 > **Cobertura de Testes:** consulte os relatórios gerados por `npm run test:coverage` e `npm run test:coverage:csv`; percentuais não são mantidos manualmente neste guia.
-> **Última execução CI de referência (workflow `46021328819`, commit `b122f3c43c3326921d6bc4b800cced26435b843e`, 2026-11-27):** TypeScript aprovado; 456 testes em 65 suítes; 91,81% statements, 86,00% branches, 90,00% funções e 93,38% linhas; Expo Doctor aprovado. O build Android foi cancelado durante `assembleRelease`, sem confirmação de artefato concluído. Estes dados são históricos e não substituem a execução atual do CI.
+> **Validação automatizada mais recente registrada (workflow `49560045071`, commit `d4fadcee18fdc3a38535caede6edaa499b65b860`, 2026-12-15):** TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL aprovados. O job Android `Build and Release` foi cancelado, sem confirmação de APK. Esta validação ocorreu antes dos commits documentais posteriores desta PR; a revisão final do HEAD atual ainda depende de CI aprovado. A medição numérica de cobertura mais recente publicada permanece a execução `46458774542`, com 544 testes em 81 suítes.
 
 Este spec orienta futuras interações com ferramentas de IA como Codex, GitHub Copilot, ChatGPT ou agentes similares. Use-o como fonte primária antes de propor código, refatorações, testes, automações ou mudanças de produto.
 
@@ -352,7 +352,7 @@ Estratégia de testes escolhida:
 - testes de integração;
 - testes de contrato/formato.
 
-Observação: o projeto já possui script de teste automatizado configurado (`npm run test`), com gate de cobertura global de 80% sobre o código runtime. A cobertura inicial prioriza funções puras, store e contrato do WhatsApp, e a evolução deve seguir para ampliar cobertura de componentes, integração e fluxos de tela.
+Observação: o projeto possui suíte automatizada com Jest, jest-expo e Testing Library (`npm run test`), gate de cobertura global de 80% nas quatro métricas e testes unitários, de estado, componentes, integração, contratos e fluxos de tela. A Spec 05 registra a auditoria, os cenários adicionados e as evidências de conclusão. As suítes especializadas de acessibilidade e E2E web complementam os testes funcionais.
 
 ## 13. Política de Dependências
 
@@ -473,4 +473,4 @@ Fora de escopo:
 
 ## 13. Acessibilidade e usabilidade assistiva
 
-A mini-spec 21 permanece ativa enquanto a validação manual com TalkBack no Android e leitor de tela no navegador não for registrada. A implementação automatizada inclui uma suíte Jest dedicada em `tests/accessibility/`, separada dos testes unitários funcionais; auditoria axe-core WCAG 2.0/2.1 A e AA nas rotas web principais; cenários E2E de Tab/Shift+Tab, foco visível, alvos de ícone e checkbox de 44 × 44 px e zoom de 200%; e verificação de contraste com combinações explícitas no script `scripts/check-accessibility-contrast.cjs`. Consulte `docs/ACCESSIBILITY.md` para comandos, cobertura e checklist manual. Os testes automatizados não substituem a validação com tecnologias assistivas reais.
+A mini-spec 21 foi concluída após a confirmação da validação manual com TalkBack no Android e leitor de tela no navegador em 29/11/2026. A implementação automatizada inclui uma suíte Jest dedicada em `tests/accessibility/`, separada dos testes unitários funcionais; auditoria axe-core WCAG 2.0/2.1 A e AA nas rotas web principais; cenários E2E de Tab/Shift+Tab, foco visível, alvos de ícone e checkbox de 44 × 44 px e zoom de 200%; e verificação de contraste com combinações explícitas no script `scripts/check-accessibility-contrast.cjs`. Consulte `docs/ACCESSIBILITY.md` para comandos, cobertura e checklist manual. Os testes automatizados não substituem a validação com tecnologias assistivas reais.
