@@ -721,15 +721,14 @@ async function runSuite(browser: any, cycle: number): Promise<void> {
   await run("filtra lembretes por teclado e anuncia resultados vazios", async page => {
     await page.addInitScript(() => {
       const now = Date.now()
-      const dateInDays = (days: number) => new Date(now + days * 24 * 60 * 60 * 1000).toISOString()
       const createdAt = new Date(now).toISOString()
 
       window.localStorage.setItem("gastometro-reminders", JSON.stringify({
         state: {
           reminders: [
-            { id: "reminder-active", title: "Lembrete ativo E2E", datetimeISO: dateInDays(2), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
-            { id: "reminder-disabled", title: "Lembrete desativado E2E", datetimeISO: dateInDays(3), enabled: false, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
-            { id: "reminder-overdue", title: "Lembrete vencido E2E", datetimeISO: dateInDays(-2), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-active", title: "Lembrete ativo E2E", datetimeISO: new Date(now + 2 * 24 * 60 * 60 * 1000).toISOString(), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-disabled", title: "Lembrete desativado E2E", datetimeISO: new Date(now + 3 * 24 * 60 * 60 * 1000).toISOString(), enabled: false, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
+            { id: "reminder-overdue", title: "Lembrete vencido E2E", datetimeISO: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(), enabled: true, listId: "list-e2e", itemId: "product-e2e", createdAt, updatedAt: createdAt },
           ],
         },
         version: 3,
