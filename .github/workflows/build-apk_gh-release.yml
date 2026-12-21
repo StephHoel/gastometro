@@ -189,7 +189,7 @@ jobs:
 
       - name: Publicar evidências de falha
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evidencias-e2e-web
           path: artifacts/web-e2e/
