@@ -15,7 +15,7 @@ const COLORS = {
   close: "#cbd5e1",
 }
 
-function ToastCard({
+export function ToastCard({
   type,
   text1,
   text2,
