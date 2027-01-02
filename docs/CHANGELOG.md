@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0 - 2027-01-02
+
+Adiciona Toast Message.
+
 ## 1.13.1 - 2026-11-30
 
 - Amplia a cobertura automatizada de produtos, calculadora, alertas e recuperação de lembretes.

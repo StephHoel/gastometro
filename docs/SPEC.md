@@ -2,8 +2,8 @@
 
 > Status: rascunho vivo. Este arquivo deve ser atualizado sempre que uma decisão de produto, arquitetura, design ou processo mudar.
 >
-> **Versão do App:** 1.13.1
-> **Data:** 2026-11-30
+> **Versão do App:** 1.14.0
+> **Data:** 2027-01-02
 > **Cobertura de Testes:** consulte os relatórios gerados por `npm run test:coverage` e `npm run test:coverage:csv`; percentuais não são mantidos manualmente neste guia.
 > **Validação automatizada mais recente registrada (workflow `49560045071`, commit `d4fadcee18fdc3a38535caede6edaa499b65b860`, 2026-12-15):** TypeScript, Biome, Jest completo com exportação CSV, suítes críticas isoladas, acessibilidade/contraste WCAG AA, Expo Doctor, consistência documental, verificação de versão, E2E web SPA e CodeQL aprovados. O job Android `Build and Release` foi cancelado, sem confirmação de APK. Esta validação ocorreu antes dos commits documentais posteriores desta PR; a revisão final do HEAD atual ainda depende de CI aprovado. A medição numérica de cobertura mais recente publicada permanece a execução `46458774542`, com 544 testes em 81 suítes.
 

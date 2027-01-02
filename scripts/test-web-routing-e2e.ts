@@ -149,16 +149,31 @@ async function auditWebAccessibility(page: any): Promise<void> {
     throw new Error("axe-core não foi encontrado. Execute a suíte pelo script npm.")
   }
 
-  await page.addScriptTag({ path: axePath })
-  const results = await page.evaluate(async () => {
-    const axe = (window as any).axe
-    return axe.run(document, {
-      runOnly: {
-        type: "tag",
-        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
-      },
-    })
-  })
+  // A navegação pode substituir o contexto entre a injeção do axe e a avaliação.
+  // Reinjeta a biblioteca e repete a auditoria uma vez nesse caso transitório.
+  let results: any
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      if (!(await page.evaluate(() => Boolean((window as any).axe)).catch(() => false))) {
+        await page.addScriptTag({ path: axePath })
+      }
+      results = await page.evaluate(async () => {
+        const axe = (window as any).axe
+        return axe.run(document, {
+          runOnly: {
+            type: "tag",
+            values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+          },
+        })
+      })
+      break
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      if (attempt === 1 || !message.includes("Execution context was destroyed")) throw error
+      await page.waitForLoadState("domcontentloaded").catch(() => undefined)
+    }
+  }
+  assert.ok(results, "Não foi possível concluir a auditoria de acessibilidade.")
 
   const violations = results.violations.map((violation: any) => ({
     id: violation.id,

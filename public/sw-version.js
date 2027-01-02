@@ -1,1 +1,1 @@
-self.__APP_VERSION__ = '1.13.0'
+self.__APP_VERSION__ = '1.14.0'
