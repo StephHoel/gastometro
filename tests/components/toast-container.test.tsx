@@ -1,5 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native"
 import { ToastCard } from "@/components/ToastContainer"
+import { ToastService } from "@/services/ToastService"
 
 describe("ToastCard", () => {
   const baseProps = {
@@ -36,12 +37,13 @@ describe("ToastCard", () => {
   })
 
   it("provides an accessible close button without moving focus", () => {
-    const hide = jest.fn()
-    const { getByRole } = render(<ToastCard {...baseProps} hide={hide} />)
+    const hide = jest.spyOn(ToastService, "hide").mockImplementation(() => {})
+    const { getByRole } = render(<ToastCard {...baseProps} />)
 
     fireEvent.press(getByRole("button", { name: "Fechar notificação" }))
 
     expect(hide).toHaveBeenCalledTimes(1)
+    hide.mockRestore()
   })
 
   it("preserves the toast press callback", () => {
