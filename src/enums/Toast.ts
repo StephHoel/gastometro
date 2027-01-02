@@ -1,5 +1,5 @@
 export enum ToastEnum {
-  "success",
-  "error",
-  "info"
+  success = "success",
+  error = "error",
+  info = "info",
 }
