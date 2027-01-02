@@ -72,7 +72,7 @@ Antes de implementar uma nova funcionalidade, consulte o índice e a mini-spec c
 Use esta seção como verdade atual do repositório.
 
 - Node 24 conforme `.nvmrc` (npm 11).
-- Expo SDK 58 (`expo ~58.1.3`).
+- Expo SDK 58 (`expo ~58.1.5`).
 - React Native `0.88.2`.
 - React `19.3.0`.
 - TypeScript `~6.0.3` com `strict: true`.
