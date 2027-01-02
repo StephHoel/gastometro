@@ -55,6 +55,18 @@ describe("ToastCard", () => {
     hide.mockRestore()
   })
 
+  it("does not render an unnamed action when the toast has no message", async () => {
+    const { queryByRole } = await render(
+      <ToastCard {...baseProps} text1="" text2="" />,
+    )
+
+    expect(
+      queryByRole("button", {
+        name: "",
+      }),
+    ).toBeNull()
+  })
+
   it("preserves the toast press callback", async () => {
     const onPress = jest.fn()
     const { getByRole } = await render(
