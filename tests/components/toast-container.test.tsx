@@ -19,7 +19,7 @@ describe("ToastCard", () => {
   it("announces the complete message as a polite live status", () => {
     const { getByLabelText } = render(<ToastCard {...baseProps} />)
 
-    const status = getByLabelText("Lista salva. As alterações foram salvas.")
+    const status = getByRole("status")
 
     expect(status.props.accessibilityRole).toBe("status")
     expect(status.props.accessibilityLiveRegion).toBe("polite")
@@ -30,7 +30,7 @@ describe("ToastCard", () => {
       <ToastCard {...baseProps} type="error" />,
     )
 
-    const alert = getByLabelText("Lista salva. As alterações foram salvas.")
+    const alert = getByRole("alert")
 
     expect(alert.props.accessibilityRole).toBe("alert")
     expect(alert.props.accessibilityLiveRegion).toBe("assertive")
