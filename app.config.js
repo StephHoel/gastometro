@@ -2,7 +2,7 @@ export default {
   expo: {
     name: "Gastômetro",
     slug: "gastometro",
-    version: "1.13.1",
+    version: "1.14.0",
     orientation: "portrait",
     icon: "./assets/images/icon.png",
     scheme: "gastometro",

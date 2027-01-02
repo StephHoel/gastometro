@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.14.0 - 2027-01-02
+
+### Toast multiplataforma
+
+- Adicionado serviço centralizado de toast com métodos para mensagens de sucesso, erro e informação, além de suporte a mensagens personalizadas e dispensação.
+- Criado container global para exibição de notificações, com posicionamento adaptado para Android e Web.
+- Implementada fila FIFO para apresentar notificações sequencialmente, aguardando a dispensação da mensagem atual antes de exibir a próxima.
+- Adicionados anúncios acessíveis com semântica e prioridade adequadas ao tipo de mensagem, suporte à região viva no Android e botão acessível para fechar a notificação.
+- Toasts sem conteúdo não renderizam uma ação vazia, evitando controles sem nome acessível e falhas na auditoria axe-core.
+- Adicionada cobertura automatizada para serviço, fila, dispensação, acessibilidade, estado sem mensagem, tema escuro e diferenciação visual das categorias de toast.
+- Mantidos `AlertService` e `NotificationService` sem substituição; o novo serviço ainda não foi integrado aos fluxos das telas.
+
 ## 1.13.1 - 2026-11-30
 
 - Amplia a cobertura automatizada de produtos, calculadora, alertas e recuperação de lembretes.
