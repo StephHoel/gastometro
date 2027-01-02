@@ -1,6 +1,6 @@
 import Toast from "react-native-toast-message"
+import { ToastEnum } from "@/enums/Toast"
 import { ToastService } from "@/services/ToastService"
-import { ToastEnum } from '@/enums/Toast'
 
 jest.mock("react-native-toast-message", () => ({
   __esModule: true,
@@ -12,12 +12,21 @@ jest.mock("react-native-toast-message", () => ({
 
 const mockedToast = jest.mocked(Toast)
 
+beforeEach(() => {
+  jest.useFakeTimers()
+})
+
 afterEach(() => {
   let processedCalls = 0
   while (processedCalls < mockedToast.show.mock.calls.length) {
     mockedToast.show.mock.calls[processedCalls][0].onHide?.()
+    jest.runOnlyPendingTimers()
     processedCalls += 1
   }
+
+  mockedToast.show.mockClear()
+  mockedToast.hide.mockClear()
+  jest.useRealTimers()
 })
 
 describe("ToastService", () => {
@@ -30,7 +39,7 @@ describe("ToastService", () => {
     })
 
     expect(mockedToast.show).toHaveBeenCalledWith(expect.objectContaining({
-      type: ToastEnum.success,
+      type: "success",
       text1: "Lista salva",
       text2: "As alterações foram salvas.",
       visibilityTime: 2500,
@@ -41,7 +50,7 @@ describe("ToastService", () => {
     ToastService.show({ type: ToastEnum.info, text1: "Dados atualizados" })
 
     expect(mockedToast.show).toHaveBeenCalledWith(expect.objectContaining({
-      type: ToastEnum.info,
+      type: "info",
       text1: "Dados atualizados",
       visibilityTime: 4000,
     }))
@@ -62,20 +71,51 @@ describe("ToastService", () => {
     }))
   })
 
-  it("queues messages until the current toast is hidden", () => {
+  it("queues messages until the current toast is fully hidden", () => {
     ToastService.show({ type: ToastEnum.success, text1: "Primeira mensagem" })
     ToastService.show({ type: ToastEnum.info, text1: "Segunda mensagem" })
 
     expect(mockedToast.show).toHaveBeenCalledTimes(1)
 
-    const firstToast = mockedToast.show.mock.calls[0][0]
-    firstToast.onHide?.()
+    mockedToast.show.mock.calls[0][0].onHide?.()
+
+    expect(mockedToast.show).toHaveBeenCalledTimes(1)
+
+    jest.runOnlyPendingTimers()
 
     expect(mockedToast.show).toHaveBeenCalledTimes(2)
     expect(mockedToast.show.mock.calls[1][0]).toEqual(expect.objectContaining({
-      type: ToastEnum.info,
+      type: "info",
       text1: "Segunda mensagem",
     }))
+  })
+
+  it("does not advance the queue twice when the current toast is dismissed repeatedly", () => {
+    ToastService.show({ type: ToastEnum.success, text1: "Primeira mensagem" })
+    ToastService.show({ type: ToastEnum.info, text1: "Segunda mensagem" })
+    ToastService.show({ type: ToastEnum.error, text1: "Terceira mensagem" })
+
+    ToastService.hide()
+    ToastService.hide()
+
+    expect(mockedToast.hide).toHaveBeenCalledTimes(1)
+    expect(mockedToast.show).toHaveBeenCalledTimes(1)
+
+    jest.runOnlyPendingTimers()
+
+    expect(mockedToast.show).toHaveBeenCalledTimes(2)
+    expect(mockedToast.show.mock.calls[1][0].text1).toBe("Segunda mensagem")
+  })
+
+  it("keeps queued messages when the visible toast is dismissed by swipe", () => {
+    ToastService.show({ type: ToastEnum.success, text1: "Primeira mensagem" })
+    ToastService.show({ type: ToastEnum.info, text1: "Segunda mensagem" })
+
+    mockedToast.show.mock.calls[0][0].onHide?.()
+    jest.runOnlyPendingTimers()
+
+    expect(mockedToast.show).toHaveBeenCalledTimes(2)
+    expect(mockedToast.show.mock.calls[1][0].text1).toBe("Segunda mensagem")
   })
 
   it("hides the current toast", () => {
