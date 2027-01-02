@@ -81,6 +81,7 @@ describe("ToastCard", () => {
 
     expect(onPress).toHaveBeenCalledTimes(1)
   })
+
   it("uses the app dark theme and readable text colors", async () => {
     const { getByText } = await render(<ToastCard {...baseProps} />)
 
@@ -106,16 +107,18 @@ describe("ToastCard", () => {
     ["success", "#a3e635"],
     ["error", "#ef4444"],
     ["info", "#38bdf8"],
-  ])("keeps the %s toast type visually differentiated", async (type, borderColor) => {
+  ])(
+    "keeps the %s toast type visually differentiated",
+    async (type, borderColor) => {
     const { getByText } = await render(
       <ToastCard {...baseProps} type={type} />,
     )
 
     const cardStyle = getByText("Lista salva").parent?.parent?.props.style
 
-    expect(cardStyle).toEqual(
-      expect.objectContaining({ borderLeftColor: borderColor }),
-    )
-  })
-
+      expect(cardStyle).toEqual(
+        expect.objectContaining({ borderLeftColor: borderColor }),
+      )
+    },
+  )
 })
