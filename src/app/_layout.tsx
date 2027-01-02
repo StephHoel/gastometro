@@ -1,6 +1,7 @@
 import React, { useEffect } from "react"
 import { Stack } from "expo-router"
 import { isWeb } from "@/utils/platform"
+import { ToastContainer } from "@/components/ToastContainer"
 
 export default function RootLayout() {
   useEffect(() => {
