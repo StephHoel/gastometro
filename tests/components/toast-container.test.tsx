@@ -1,6 +1,7 @@
 import React from "react"
 import { fireEvent, render } from "@testing-library/react-native"
 import { ToastCard } from "@/components/ToastContainer"
+import { ToastEnum } from "@/enums/Toast"
 import { ToastService } from "@/services/ToastService"
 
 describe("ToastCard", () => {
@@ -15,7 +16,7 @@ describe("ToastCard", () => {
     hide: jest.fn(),
     onPress: jest.fn(),
     props: {
-      type: "success" as const,
+      type: ToastEnum.success,
       text1: "Lista salva",
     },
   }
