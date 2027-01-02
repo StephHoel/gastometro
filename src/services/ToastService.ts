@@ -8,28 +8,52 @@ export interface ToastOptions {
   text2?: string
   visibilityTime?: number
   onPress?: () => void
+  onHide?: () => void
 }
 
 const DEFAULT_VISIBILITY_TIME = 4000
+const pendingToasts: ToastOptions[] = []
+let isToastVisible = false
+
+function showNext(): void {
+  const nextToast = pendingToasts.shift()
+  if (nextToast) present(nextToast)
+}
+
+function present(options: ToastOptions): void {
+  isToastVisible = true
+
+  Toast.show({
+    ...options,
+    visibilityTime: options.visibilityTime ?? DEFAULT_VISIBILITY_TIME,
+    onHide: () => {
+      options.onHide?.()
+      isToastVisible = false
+      showNext()
+    },
+  })
+}
 
 export const ToastService = {
   show(options: ToastOptions): void {
-    Toast.show({
-      ...options,
-      visibilityTime: options.visibilityTime ?? DEFAULT_VISIBILITY_TIME,
-    })
+    if (isToastVisible) {
+      pendingToasts.push(options)
+      return
+    }
+
+    present(options)
   },
 
   success(text1: string, text2?: string): void {
-    this.show({ type: "success", text1, text2 })
+    ToastService.show({ type: "success", text1, text2 })
   },
 
   error(text1: string, text2?: string): void {
-    this.show({ type: "error", text1, text2 })
+    ToastService.show({ type: "error", text1, text2 })
   },
 
   info(text1: string, text2?: string): void {
-    this.show({ type: "info", text1, text2 })
+    ToastService.show({ type: "info", text1, text2 })
   },
 
   hide(): void {
