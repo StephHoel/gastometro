@@ -69,29 +69,31 @@ export function ToastCard({
           elevation: 5,
         }}
       >
-        <Pressable
-          onPress={onPress}
-          accessibilityRole="button"
-          accessibilityLabel={accessibilityText}
-          style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
-        >
-          {!!text1 && (
-            <Text
-              accessible={false}
-              style={{ color: COLORS.title, fontSize: 14, fontWeight: "700" }}
-            >
-              {text1}
-            </Text>
-          )}
-          {!!text2 && (
-            <Text
-              accessible={false}
-              style={{ color: COLORS.message, fontSize: 13, marginTop: 3 }}
-            >
-              {text2}
-            </Text>
-          )}
-        </Pressable>
+        {!!accessibilityText && (
+          <Pressable
+            onPress={onPress}
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityText}
+            style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
+          >
+            {!!text1 && (
+              <Text
+                accessible={false}
+                style={{ color: COLORS.title, fontSize: 14, fontWeight: "700" }}
+              >
+                {text1}
+              </Text>
+            )}
+            {!!text2 && (
+              <Text
+                accessible={false}
+                style={{ color: COLORS.message, fontSize: 13, marginTop: 3 }}
+              >
+                {text2}
+              </Text>
+            )}
+          </Pressable>
+        )}
         <Pressable
           onPress={ToastService.hide}
           accessibilityRole="button"
