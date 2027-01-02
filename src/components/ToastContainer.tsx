@@ -14,7 +14,7 @@ const toastConfig = {
         paddingRight: isWeb ? 16 : 0,
       }}
     >
-      <SuccessToast {...props} style={[props.style, { width: "92%", maxWidth: 420 }]} />
+      <SuccessToast {...props} style={{ width: "92%", maxWidth: 420 }} />
     </View>
   ),
   error: (props: React.ComponentProps<typeof ErrorToast>) => (
