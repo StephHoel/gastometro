@@ -3,6 +3,7 @@ import { Pressable, Text, View, useWindowDimensions } from "react-native"
 import Toast, { ToastConfigParams } from "react-native-toast-message"
 import { ToastEnum } from "@/enums/Toast"
 import { ToastOptions } from "@/interfaces/ToastOptions"
+import { ToastService } from "@/services/ToastService"
 import { isWeb } from "@/utils/platform"
 
 const COLORS = {
@@ -20,7 +21,6 @@ export function ToastCard({
   text1,
   text2,
   onPress,
-  hide,
 }: ToastConfigParams<ToastOptions>) {
   const isError = type === ToastEnum.error
   const accessibilityText = [text1, text2].filter(Boolean).join(". ")
@@ -33,15 +33,21 @@ export function ToastCard({
 
   return (
     <View
-      accessibilityRole={isError ? "alert" : "status"}
-      accessibilityLabel={accessibilityText}
-      accessibilityLiveRegion={isError ? "assertive" : "polite"}
       style={{
         width: "100%",
         alignItems: isWeb ? "flex-end" : "center",
         paddingHorizontal: isWeb ? 16 : 12,
       }}
     >
+      <View
+        accessible
+        accessibilityRole={isError ? "alert" : "status"}
+        accessibilityLabel={accessibilityText}
+        accessibilityLiveRegion={isError ? "assertive" : "polite"}
+        importantForAccessibility="yes"
+        pointerEvents="none"
+        style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden" }}
+      />
       <View
         style={{
           width: "100%",
@@ -87,7 +93,7 @@ export function ToastCard({
           )}
         </Pressable>
         <Pressable
-          onPress={hide}
+          onPress={ToastService.hide}
           accessibilityRole="button"
           accessibilityLabel="Fechar notificação"
           hitSlop={8}
