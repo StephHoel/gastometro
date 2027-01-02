@@ -101,6 +101,8 @@ describe("ToastService", () => {
     expect(mockedToast.hide).toHaveBeenCalledTimes(1)
     expect(mockedToast.show).toHaveBeenCalledTimes(1)
 
+    // A biblioteca chama onHide depois que a animação de ocultação termina.
+    mockedToast.show.mock.calls[0][0].onHide?.()
     jest.runOnlyPendingTimers()
 
     expect(mockedToast.show).toHaveBeenCalledTimes(2)
