@@ -1,3 +1,4 @@
+import React from "react"
 import { fireEvent, render } from "@testing-library/react-native"
 import { ToastCard } from "@/components/ToastContainer"
 import { ToastService } from "@/services/ToastService"
@@ -13,46 +14,57 @@ describe("ToastCard", () => {
     show: jest.fn(),
     hide: jest.fn(),
     onPress: jest.fn(),
-    props: {},
+    props: {
+      type: "success" as const,
+      text1: "Lista salva",
+    },
   }
 
-  it("announces the complete message as a polite live status", () => {
-    const { getByLabelText } = render(<ToastCard {...baseProps} />)
+  it("announces the complete message as a polite live status", async () => {
+    const { getByRole } = await render(<ToastCard {...baseProps} />)
 
     const status = getByRole("status")
 
-    expect(status.props.accessibilityRole).toBe("status")
+    expect(status.props.accessibilityLabel).toBe(
+      "Lista salva. As alterações foram salvas.",
+    )
     expect(status.props.accessibilityLiveRegion).toBe("polite")
   })
 
-  it("announces errors assertively", () => {
-    const { getByLabelText } = render(
+  it("announces errors assertively", async () => {
+    const { getByRole } = await render(
       <ToastCard {...baseProps} type="error" />,
     )
 
     const alert = getByRole("alert")
 
-    expect(alert.props.accessibilityRole).toBe("alert")
+    expect(alert.props.accessibilityLabel).toBe(
+      "Lista salva. As alterações foram salvas.",
+    )
     expect(alert.props.accessibilityLiveRegion).toBe("assertive")
   })
 
-  it("provides an accessible close button without moving focus", () => {
+  it("provides an accessible close button without moving focus", async () => {
     const hide = jest.spyOn(ToastService, "hide").mockImplementation(() => {})
-    const { getByRole } = render(<ToastCard {...baseProps} />)
+    const { getByRole } = await render(<ToastCard {...baseProps} />)
 
-    fireEvent.press(getByRole("button", { name: "Fechar notificação" }))
+    await fireEvent.press(getByRole("button", { name: "Fechar notificação" }))
 
     expect(hide).toHaveBeenCalledTimes(1)
     hide.mockRestore()
   })
 
-  it("preserves the toast press callback", () => {
+  it("preserves the toast press callback", async () => {
     const onPress = jest.fn()
-    const { getByRole } = render(<ToastCard {...baseProps} onPress={onPress} />)
+    const { getByRole } = await render(
+      <ToastCard {...baseProps} onPress={onPress} />,
+    )
 
-    fireEvent.press(getByRole("button", {
-      name: "Lista salva. As alterações foram salvas.",
-    }))
+    await fireEvent.press(
+      getByRole("button", {
+        name: "Lista salva. As alterações foram salvas.",
+      }),
+    )
 
     expect(onPress).toHaveBeenCalledTimes(1)
   })
