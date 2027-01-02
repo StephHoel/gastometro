@@ -110,11 +110,11 @@ describe("ToastCard", () => {
   ])(
     "keeps the %s toast type visually differentiated",
     async (type, borderColor) => {
-    const { getByText } = await render(
-      <ToastCard {...baseProps} type={type} />,
-    )
+      const { getByText } = await render(
+        <ToastCard {...baseProps} type={type} />,
+      )
 
-    const cardStyle = getByText("Lista salva").parent?.parent?.props.style
+      const cardStyle = getByText("Lista salva").parent?.parent?.props.style
 
       expect(cardStyle).toEqual(
         expect.objectContaining({ borderLeftColor: borderColor }),
