@@ -1,15 +1,6 @@
 import Toast from "react-native-toast-message"
-
-export type ToastType = "success" | "error" | "info"
-
-export interface ToastOptions {
-  type: ToastType
-  text1: string
-  text2?: string
-  visibilityTime?: number
-  onPress?: () => void
-  onHide?: () => void
-}
+import { ToastOptions } from '@/interfaces/ToastOptions'
+import { ToastEnum } from '@/enums/Toast'
 
 const DEFAULT_VISIBILITY_TIME = 4000
 const pendingToasts: ToastOptions[] = []
@@ -25,6 +16,7 @@ function present(options: ToastOptions): void {
 
   Toast.show({
     ...options,
+    type: options.type.toString(),
     visibilityTime: options.visibilityTime ?? DEFAULT_VISIBILITY_TIME,
     onHide: () => {
       try {
@@ -48,15 +40,15 @@ export const ToastService = {
   },
 
   success(text1: string, text2?: string): void {
-    ToastService.show({ type: "success", text1, text2 })
+    ToastService.show({ type: ToastEnum.success, text1, text2 })
   },
 
   error(text1: string, text2?: string): void {
-    ToastService.show({ type: "error", text1, text2 })
+    ToastService.show({ type: ToastEnum.error, text1, text2 })
   },
 
   info(text1: string, text2?: string): void {
-    ToastService.show({ type: "info", text1, text2 })
+    ToastService.show({ type: ToastEnum.info, text1, text2 })
   },
 
   hide(): void {

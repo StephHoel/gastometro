@@ -1,11 +1,10 @@
-import React from "react"
-import { Platform, View, useWindowDimensions } from "react-native"
+import React, { ComponentProps } from "react"
+import { View, useWindowDimensions } from "react-native"
 import Toast, { ErrorToast, InfoToast, SuccessToast } from "react-native-toast-message"
-
-const isWeb = Platform.OS === "web"
+import { isWeb } from '@/utils/platform'
 
 const toastConfig = {
-  success: (props: React.ComponentProps<typeof SuccessToast>) => (
+  success: (props: ComponentProps<typeof SuccessToast>) => (
     <View
       pointerEvents="box-none"
       style={{
@@ -17,7 +16,7 @@ const toastConfig = {
       <SuccessToast {...props} style={{ width: "92%", maxWidth: 420 }} />
     </View>
   ),
-  error: (props: React.ComponentProps<typeof ErrorToast>) => (
+  error: (props: ComponentProps<typeof ErrorToast>) => (
     <View
       pointerEvents="box-none"
       style={{
@@ -29,7 +28,7 @@ const toastConfig = {
       <ErrorToast {...props} style={[props.style, { width: "92%", maxWidth: 420 }]} />
     </View>
   ),
-  info: (props: React.ComponentProps<typeof InfoToast>) => (
+  info: (props: ComponentProps<typeof InfoToast>) => (
     <View
       pointerEvents="box-none"
       style={{
