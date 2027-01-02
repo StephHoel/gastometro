@@ -28,6 +28,7 @@ export default {
       }
     },
     plugins: [
+      "expo-sharing",
       [
         "expo-router",
         {
