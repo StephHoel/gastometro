@@ -27,9 +27,12 @@ function present(options: ToastOptions): void {
     ...options,
     visibilityTime: options.visibilityTime ?? DEFAULT_VISIBILITY_TIME,
     onHide: () => {
-      options.onHide?.()
-      isToastVisible = false
-      showNext()
+      try {
+        options.onHide?.()
+      } finally {
+        isToastVisible = false
+        showNext()
+      }
     },
   })
 }
